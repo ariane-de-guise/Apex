@@ -1,0 +1,100 @@
+package cstjean.mobile2.mobile2_tp1.ui.theme.details
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.AndroidUiModes
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Training
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
+
+/**
+ * Ligne réutilisable "label + valeur", utilisée pour afficher les différents
+ * champs d'une séance sur la fiche détaillée.
+ */
+@Composable
+fun DetailField(label: String, value: String, modifier: Modifier = Modifier) {
+    Text(
+        text = label + value,
+        style = MaterialTheme.typography.bodyLarge,
+        modifier = modifier.padding(vertical = 4.dp)
+    )
+}
+
+/**
+ * Affiche l'intégralité des champs d'une séance : titre, type d'activité,
+ * lieu (avec la mention Extérieur/Intérieur), niveau d'intensité (sur 10)
+ * et notes/consignes.
+ */
+@Composable
+fun TrainingDetailContent(training: Training, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = training.title,
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        DetailField(stringResource(R.string.txt_type_card), training.type.toString())
+        DetailField(
+            stringResource(R.string.txt_place_card),
+            training.place + " (" +
+                    stringResource(if (training.isOutside) R.string.txt_outside else R.string.txt_inside) +
+                    ")"
+        )
+        DetailField(
+            stringResource(R.string.txt_intensity_card),
+            stringResource(R.string.txt_intensity_value, training.intensity)
+        )
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp)
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Text(
+                    text = stringResource(R.string.txt_notes_label),
+                    style = MaterialTheme.typography.labelLarge
+                )
+                Text(
+                    text = training.note,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+    }
+}
+
+@Preview(
+    name = "Détails d'une séance d'entraînement"
+)
+@Preview(
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
+)
+@Composable
+fun TrainingDetailContentPreview() {
+    Mobile2TP1Theme {
+        TrainingDetailContent(
+            Training(
+                "Course à pied",
+                TypeActivity.Course,
+                "Parc",
+                true,
+                7,
+                "Bien s'échauffer avant de partir."
+            )
+        )
+    }
+}
