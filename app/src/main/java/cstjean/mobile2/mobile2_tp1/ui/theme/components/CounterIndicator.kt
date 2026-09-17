@@ -1,0 +1,54 @@
+package cstjean.mobile2.mobile2_tp1.ui.theme.components
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.AndroidUiModes
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.data.Training
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
+import cstjean.mobile2.mobile2_tp1.ui.theme.components.FakeSessions.fullSessions
+
+@Composable
+fun CounterIndicator(sessions: List<Session>) {
+    Card {
+        Text(
+            stringResource(
+                R.string.txt_counter_completed,
+                countCompletedSessions(sessions),
+                sessions.size
+            ),
+            modifier = Modifier.padding(8.dp)
+        )
+    }
+}
+
+fun countCompletedSessions(sessions: List<Session>): Int {
+    var total = 0
+    for (session in sessions) {
+        if (session.completed) {
+            total++
+        }
+    }
+    return total
+}
+
+@Preview(
+    name = "Compteur de nombre de séances complétés sur le total"
+)
+@Preview(
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
+)
+@Composable
+fun CounterIndicatorPreview() {
+    Mobile2TP1Theme() {
+        CounterIndicator()
+    }
+}
