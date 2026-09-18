@@ -11,8 +11,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.data.Training
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
 import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
+import cstjean.mobile2.mobile2_tp1.ui.components.FakeTraining.fullTrainings
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 @Composable
@@ -50,4 +53,17 @@ fun CounterIndicatorPreview() {
     Mobile2TP1Theme() {
         CounterIndicator(FakeSessionData.fullList)
     }
+}
+
+object FakeSessions {
+    val fullSessions = listOf(
+        Session(fullTrainings[0], true),
+        Session(fullTrainings[0], false)
+    )
+}
+
+object FakeTraining {
+    val fullTrainings = listOf(
+        Training(1, "Course à pied", TypeActivity.Course, "Parc", true, 3, "4.4")
+    )
 }

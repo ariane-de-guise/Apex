@@ -14,6 +14,9 @@ local.properties
 # Android Studio / IntelliJ IDEA
 .idea/
 *.iml
+.gradle
+/local.properties
+.idea/*
 *.iws
 *.ipr
 
@@ -22,6 +25,11 @@ local.properties
 
 # Mac OS X
 .DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*/.idea/deploymentTargetSelector.xml
 
 # Android Captures
 captures/

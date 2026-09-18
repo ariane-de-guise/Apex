@@ -5,4 +5,14 @@
     <string name="txt_type_card">"Type: "</string>
     <string name="txt_place_card">"Lieu: "</string>
     <string name="txt_intensity_card">"Intensité: "</string>
+    <string name="txt_notes_label">Notes/Consignes</string>
+    <string name="txt_outside">Extérieur</string>
+    <string name="txt_inside">Intérieur</string>
+    <string name="txt_intensity_value">%1$d/10</string>
+    <string name="txt_completed_switch">Séance complétée</string>
+    <string name="txt_delete_content_description">Supprimer la séance</string>
+    <string name="txt_delete_dialog_title">Supprimer la séance</string>
+    <string name="txt_delete_dialog_message">Êtes-vous sûr de vouloir supprimer cette séance? Cette action est irréversible.</string>
+    <string name="txt_delete_confirm">Supprimer</string>
+    <string name="txt_delete_cancel">Annuler</string>
 </resources>
