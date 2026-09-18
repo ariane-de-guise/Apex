@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,7 +29,8 @@ fun DeleteTrainingAction(onDelete: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = { showDialog = true }, modifier = modifier) {
         Icon(
             imageVector = Icons.Default.Delete,
-            contentDescription = stringResource(R.string.txt_delete_content_description)
+            contentDescription = stringResource(R.string.txt_delete_content_description),
+            tint = MaterialTheme.colorScheme.error
         )
     }
 
