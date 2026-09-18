@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.components
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -31,6 +31,6 @@ fun ActionButton(onActionClick: () -> Unit) {
 @Composable
 fun ActionButtonPreview() {
     Mobile2TP1Theme() {
-        ActionButton(onActionClick = { System.out.println("to fix later") });
+        ActionButton(onActionClick = { System.out.println("I love sport!") });
     }
 }

@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.components
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -9,9 +9,8 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
-import cstjean.mobile2.mobile2_tp1.viewModel.SessionViewModel
 
 
 @Composable
@@ -37,10 +36,6 @@ fun NextSessionCard(
     }
 }
 
-fun cardRedirectionToDetails(session: Session) {
-    // add logic for redirection
-}
-
 @Preview(
     name = "Carte affichant la prochaine scéance à effectuer"
 )
@@ -50,7 +45,13 @@ fun cardRedirectionToDetails(session: Session) {
 )
 @Composable
 fun NextSessionCardPreview() {
+    val nextSession = FakeSessionData.fullList.first()
     Mobile2TP1Theme() {
-        NextSessionCard()
+        NextSessionCard(
+            title = nextSession.training.title,
+            type = nextSession.training.type.toString(),
+            place = nextSession.training.place,
+            intensity = nextSession.training.intensity.toString(),
+            onNextSessionClick = { System.out.println("I love sport!") })
     }
 }

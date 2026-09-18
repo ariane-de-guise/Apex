@@ -1,16 +1,16 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.components
+package cstjean.mobile2.mobile2_tp1.ui.components
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ProgressIndicatorDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 @Composable
@@ -20,8 +20,7 @@ fun ProgressIndicator(sessions: List<Session>) {
     } else {
         0f
     }
-    Column() {
-        Text("Complétion des séances", Modifier.padding(0.dp, 10.dp, 0.dp, 0.dp))
+    Box() {
         LinearProgressIndicator(
             progress = { progression },
             modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 10.dp),
@@ -44,6 +43,6 @@ fun ProgressIndicator(sessions: List<Session>) {
 @Composable
 fun ProgressIndicatorPreview() {
     Mobile2TP1Theme() {
-        ProgressIndicator();
+        ProgressIndicator(FakeSessionData.fullList);
     }
 }

@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.screens
+package cstjean.mobile2.mobile2_tp1.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,10 +22,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cstjean.mobile2.mobile2_tp1.viewModel.SessionViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.ui.theme.components.CounterIndicator
-import cstjean.mobile2.mobile2_tp1.ui.theme.components.LinkAllTrainings
-import cstjean.mobile2.mobile2_tp1.ui.theme.components.NextSessionCard
-import cstjean.mobile2.mobile2_tp1.ui.theme.components.ProgressIndicator
+import cstjean.mobile2.mobile2_tp1.ui.components.CounterIndicator
+import cstjean.mobile2.mobile2_tp1.ui.components.LinkAllTrainings
+import cstjean.mobile2.mobile2_tp1.ui.components.NextSessionCard
+import cstjean.mobile2.mobile2_tp1.ui.components.ProgressIndicator
 import cstjean.mobile2.mobile2_tp1.viewModel.SessionUiState
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
@@ -35,10 +35,9 @@ fun CompleteDashboard(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     CounterIndicator(uiState.sessions)
-    ProgressIndicator(uiState.nextSession!!)
-    LinkAllTrainings()
-    //add redirection
-    DashboardContent(uiState)
+    ProgressIndicator(uiState.sessions)
+    LinkAllTrainings(viewModel::nextSession)
+    DashboardContent()
 }
 
 @Composable

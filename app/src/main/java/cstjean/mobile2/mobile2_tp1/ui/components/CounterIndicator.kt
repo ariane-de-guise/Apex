@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.components
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -11,10 +11,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.data.Training
-import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
+import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
-import cstjean.mobile2.mobile2_tp1.ui.theme.components.FakeSessions.fullSessions
 
 @Composable
 fun CounterIndicator(sessions: List<Session>) {
@@ -49,6 +48,6 @@ fun countCompletedSessions(sessions: List<Session>): Int {
 @Composable
 fun CounterIndicatorPreview() {
     Mobile2TP1Theme() {
-        CounterIndicator()
+        CounterIndicator(FakeSessionData.fullList)
     }
 }
