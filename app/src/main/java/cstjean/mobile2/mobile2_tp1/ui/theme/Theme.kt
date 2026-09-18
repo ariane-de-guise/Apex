@@ -12,32 +12,62 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = PinkPrimaryDark,
+    onPrimary = OnPinkPrimaryDark,
+    primaryContainer = PinkPrimaryContainerDark,
+    onPrimaryContainer = OnPinkPrimaryContainerDark,
+    secondary = RedSecondaryDark,
+    onSecondary = OnRedSecondaryDark,
+    secondaryContainer = RedSecondaryContainerDark,
+    onSecondaryContainer = OnRedSecondaryContainerDark,
+    tertiary = PinkTertiaryDark,
+    onTertiary = OnPinkTertiaryDark,
+    tertiaryContainer = PinkTertiaryContainerDark,
+    onTertiaryContainer = OnPinkTertiaryContainerDark,
+    error = ErrorDark,
+    onError = OnErrorDark,
+    errorContainer = ErrorContainerDark,
+    onErrorContainer = OnErrorContainerDark,
+    background = DarkBackground,
+    onBackground = OnDarkBackground,
+    surface = DarkSurface,
+    onSurface = OnDarkSurface,
+    surfaceVariant = DarkSurfaceVariant,
+    onSurfaceVariant = OnDarkSurfaceVariant,
+    outline = DarkOutline
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = PinkPrimary,
+    onPrimary = OnPinkPrimary,
+    primaryContainer = PinkPrimaryContainer,
+    onPrimaryContainer = OnPinkPrimaryContainer,
+    secondary = RedSecondary,
+    onSecondary = OnRedSecondary,
+    secondaryContainer = RedSecondaryContainer,
+    onSecondaryContainer = OnRedSecondaryContainer,
+    tertiary = PinkTertiary,
+    onTertiary = OnPinkTertiary,
+    tertiaryContainer = PinkTertiaryContainer,
+    onTertiaryContainer = OnPinkTertiaryContainer,
+    error = ErrorLight,
+    onError = OnErrorLight,
+    errorContainer = ErrorContainerLight,
+    onErrorContainer = OnErrorContainerLight,
+    background = LightBackground,
+    onBackground = OnLightBackground,
+    surface = LightSurface,
+    onSurface = OnLightSurface,
+    surfaceVariant = LightSurfaceVariant,
+    onSurfaceVariant = OnLightSurfaceVariant,
+    outline = LightOutline
 )
 
 @Composable
 fun Mobile2TP1Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Dynamic color disabled so the pink/red brand palette is always used
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
