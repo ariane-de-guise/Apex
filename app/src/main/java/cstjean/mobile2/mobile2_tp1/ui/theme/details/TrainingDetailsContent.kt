@@ -88,6 +88,7 @@ fun TrainingDetailContentPreview() {
     Mobile2TP1Theme {
         TrainingDetailContent(
             Training(
+                1,
                 "Course à pied",
                 TypeActivity.Course,
                 "Parc",

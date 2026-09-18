@@ -65,6 +65,6 @@ object FakeSessions {
 
 object FakeTraining {
     val fullTrainings = listOf(
-        Training("Course à pied", TypeActivity.Course, "Parc", true, 3, "4.4")
+        Training(1, "Course à pied", TypeActivity.Course, "Parc", true, 3, "4.4")
     )
 }

@@ -1,6 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.data
 
 class Training (
+    val id: Int,
     val title : String,
     val type : TypeActivity,
     val place : String,
