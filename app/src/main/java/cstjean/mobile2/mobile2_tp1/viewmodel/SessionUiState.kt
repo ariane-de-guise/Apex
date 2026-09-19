@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.viewModel
+package cstjean.mobile2.mobile2_tp1.viewmodel
 
 import cstjean.mobile2.mobile2_tp1.data.Session
 

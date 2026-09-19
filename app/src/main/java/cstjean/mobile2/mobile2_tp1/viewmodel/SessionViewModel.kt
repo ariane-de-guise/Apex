@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.viewModel
+package cstjean.mobile2.mobile2_tp1.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

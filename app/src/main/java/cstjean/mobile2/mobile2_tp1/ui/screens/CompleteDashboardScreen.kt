@@ -19,25 +19,32 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cstjean.mobile2.mobile2_tp1.viewModel.SessionViewModel
+import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.ui.components.CounterIndicator
-import cstjean.mobile2.mobile2_tp1.ui.components.LinkAllTrainings
 import cstjean.mobile2.mobile2_tp1.ui.components.NextSessionCard
 import cstjean.mobile2.mobile2_tp1.ui.components.ProgressIndicator
-import cstjean.mobile2.mobile2_tp1.viewModel.SessionUiState
+import cstjean.mobile2.mobile2_tp1.viewmodel.SessionUiState
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 @Composable
-fun CompleteDashboard(
-    viewModel: SessionViewModel = viewModel()
+fun CompleteDashboardScreen(
+    viewModel: SessionViewModel = viewModel(
+        factory = viewModelFactory {
+            initializer {
+                SessionViewModel()
+            }
+        }
+    ),
+    onNextSessionClick: (Session) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     CounterIndicator(uiState.sessions)
     ProgressIndicator(uiState.sessions)
-    LinkAllTrainings(viewModel::nextSession)
-    DashboardContent()
+    DashboardContent(onNextSessionClick = onNextSessionClick, uiState = uiState)
 }
 
 @Composable
@@ -108,6 +115,6 @@ fun SessionList(
 @Composable
 fun CompleteDashboardPreview() {
     Mobile2TP1Theme() {
-        CompleteDashboard()
+        CompleteDashboardScreen { }
     }
 }

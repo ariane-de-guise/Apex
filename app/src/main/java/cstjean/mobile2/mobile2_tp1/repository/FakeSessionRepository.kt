@@ -26,13 +26,45 @@ class FakeSessionRepository : ISessionRepository {
 
 object FakeSessionData {
     val fullList = listOf(
-        Session(Training("course à pied", TypeActivity.Course, "dehors", true, 5, "2.0"), false),
-        Session(Training("Altérophilie", TypeActivity.Musculation, "gym", false, 8, "8.0"), true),
-        Session(Training("Nage synchro", TypeActivity.Natation, "piscine", false, 3, "9.0"), false),
-        Session(Training("Redressements assis", TypeActivity.Musculation, "partout", true, 4, "2.5"), false),
-        Session(Training("marche", TypeActivity.Musculation, "dehors", true, 1, "1.0"), true),
-        Session(Training("velo de montagne", TypeActivity.Velo, "montagnes", true, 9, "8.0"), true),
-        Session(Training("velo de course", TypeActivity.Velo, "piste cyclables", true, 10, "10.0"), false),
-        Session(Training("velo de promenade", TypeActivity.Velo, "partout", true, 6, "7.0"), true),
+        Session(Training(1, "course à pied", TypeActivity.Course, "dehors", true, 5, "2.0"), false),
+        Session(
+            Training(2, "Altérophilie", TypeActivity.Musculation, "gym", false, 8, "8.0"),
+            true
+        ),
+        Session(
+            Training(3, "Nage synchro", TypeActivity.Natation, "piscine", false, 3, "9.0"),
+            false
+        ),
+        Session(
+            Training(
+                4,
+                "Redressements assis",
+                TypeActivity.Musculation,
+                "partout",
+                true,
+                4,
+                "2.5"
+            ), false
+        ),
+        Session(Training(5, "marche", TypeActivity.Musculation, "dehors", true, 1, "1.0"), true),
+        Session(
+            Training(6, "velo de montagne", TypeActivity.Velo, "montagnes", true, 9, "8.0"),
+            true
+        ),
+        Session(
+            Training(
+                7,
+                "velo de course",
+                TypeActivity.Velo,
+                "piste cyclables",
+                true,
+                10,
+                "10.0"
+            ), false
+        ),
+        Session(
+            Training(8, "velo de promenade", TypeActivity.Velo, "partout", true, 6, "7.0"),
+            true
+        ),
     )
 }
