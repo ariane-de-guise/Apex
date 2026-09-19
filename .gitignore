@@ -1,11 +1,39 @@
+# Built artifacts
+bin/
+gen/
+out/
+build/
+.kotlin/
+
+# Gradle
+.gradle/
+
+# Local configuration files
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
 *.iml
 .gradle
 /local.properties
 .idea/*
+*.iws
+*.ipr
+
+# Log files
+*.log
+
+# Mac OS X
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
 */.idea/deploymentTargetSelector.xml
+
+# Android Captures
+captures/
+
+# NDK
+.externalNativeBuild/
+.cxx/

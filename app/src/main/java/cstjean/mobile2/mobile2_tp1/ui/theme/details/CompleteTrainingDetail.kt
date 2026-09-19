@@ -19,8 +19,8 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.ui.components.FakeSessions.fullSessions
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
-import cstjean.mobile2.mobile2_tp1.ui.theme.dashboard.FakeSessions.fullSessions
 
 /**
  * Assemblage de la fiche détaillée à partir des composants ci-dessus
