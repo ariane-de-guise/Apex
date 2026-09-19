@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 import kotlin.time.Duration.Companion.milliseconds
 
 class FakeTrainingRepository : ITrainingRepository {
-    override suspend fun chargerTrainings() : List<Training> = withContext(Dispatchers.IO) {
+    override suspend fun chargerTrainings(): List<Training> = withContext(Dispatchers.IO) {
         delay(3000.milliseconds)
         FakeTrainingData.fullList
     }

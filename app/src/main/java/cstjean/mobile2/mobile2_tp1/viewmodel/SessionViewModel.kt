@@ -39,6 +39,7 @@ class SessionViewModel(
                         sessions = sessions
                     )
                 }
+                nextSession(_uiState.value.sessions)
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(

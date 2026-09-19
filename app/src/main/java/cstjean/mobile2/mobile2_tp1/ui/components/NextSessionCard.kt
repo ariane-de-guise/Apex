@@ -1,12 +1,21 @@
 package cstjean.mobile2.mobile2_tp1.ui.components
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
@@ -15,24 +24,36 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 @Composable
 fun NextSessionCard(
-    title: String,
-    type: String,
-    place: String,
-    intensity: String,
-    onNextSessionClick: () -> Unit
+    session: Session,
+    modifier: Modifier = Modifier,
+    onNextSessionClick: (Session) -> Unit,
 ) {
 
     Card(
-        onClick = { onNextSessionClick() }
-    ) {
-        Text(
-            "Prochaine scéance",
-            style = MaterialTheme.typography.titleMedium
+        onClick = { onNextSessionClick(session) },
+        modifier = modifier
+            .fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
         )
-        Text(stringResource(R.string.txt_title_card) + title)
-        Text(stringResource(R.string.txt_type_card) + type)
-        Text(stringResource(R.string.txt_place_card) + place)
-        Text(stringResource(R.string.txt_intensity_card) + intensity)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                stringResource(R.string.txt_title_next_session),
+                style = MaterialTheme.typography.titleMedium
+                    .copy(color = MaterialTheme.colorScheme.primary),
+            )
+            Text(stringResource(R.string.txt_title_card) + session.training.title)
+            Text(stringResource(R.string.txt_type_card) + session.training.type)
+            Text(stringResource(R.string.txt_place_card) + session.training.place)
+            Text(stringResource(R.string.txt_intensity_card) + session.training.intensity)
+        }
     }
 }
 
@@ -48,10 +69,8 @@ fun NextSessionCardPreview() {
     val nextSession = FakeSessionData.fullList.first()
     Mobile2TP1Theme() {
         NextSessionCard(
-            title = nextSession.training.title,
-            type = nextSession.training.type.toString(),
-            place = nextSession.training.place,
-            intensity = nextSession.training.intensity.toString(),
-            onNextSessionClick = { System.out.println("I love sport!") })
+            session = nextSession,
+            onNextSessionClick = { System.out.println("I love sport!") },
+        )
     }
 }

@@ -15,4 +15,8 @@
     <string name="txt_delete_dialog_message">Êtes-vous sûr de vouloir supprimer cette séance? Cette action est irréversible.</string>
     <string name="txt_delete_confirm">Supprimer</string>
     <string name="txt_delete_cancel">Annuler</string>
+    <string name="txt_btn_create_session">Créer une séance</string>
+    <string name="txt_no_upcoming_session">Aucune séance à venir</string>
+    <string name="txt_title_next_session">Prochaine scéance</string>
+    <string name="txt_title_dashboard">Dashboard</string>
 </resources>
