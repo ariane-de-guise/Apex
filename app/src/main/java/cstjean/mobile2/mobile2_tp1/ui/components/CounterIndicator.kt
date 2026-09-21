@@ -24,6 +24,13 @@ import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
 import cstjean.mobile2.mobile2_tp1.ui.components.FakeTraining.fullTrainings
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
+/**
+ * Affiche, dans une carte, le nombre de séances complétées sur le nombre
+ * total de séances.
+ *
+ * @param sessions Liste des séances à comptabiliser.
+ * @param modifier Modificateur appliqué à la carte.
+ */
 @Composable
 fun CounterIndicator(
     sessions: List<Session>,
@@ -55,6 +62,12 @@ fun CounterIndicator(
     }
 }
 
+/**
+ * Compte le nombre de séances complétées dans une liste.
+ *
+ * @param sessions Liste des séances à parcourir.
+ * @return Le nombre de séances dont le statut est complété.
+ */
 fun countCompletedSessions(sessions: List<Session>): Int {
     var total = 0
     for (session in sessions) {
@@ -66,7 +79,7 @@ fun countCompletedSessions(sessions: List<Session>): Int {
 }
 
 @Preview(
-    name = "Compteur de nombre de séances complétés sur le total"
+    name = "Completed session count vs total"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
@@ -78,15 +91,17 @@ fun CounterIndicatorPreview() {
     }
 }
 
+/** Jeu de séances factices limité, utilisé pour des aperçus (@Preview). */
 object FakeSessions {
     val fullSessions = listOf(
-        Session(fullTrainings[0], true),
-        Session(fullTrainings[0], false)
+        Session(1, fullTrainings[0], true),
+        Session(2, fullTrainings[0], false)
     )
 }
 
+/** Jeu d'entraînements factices limité, utilisé pour des aperçus (@Preview). */
 object FakeTraining {
     val fullTrainings = listOf(
-        Training(1, "Course à pied", TypeActivity.Course, "Parc", true, 3, "4.4")
+        Training(1, "Course à pied", TypeActivity.Cardio, "Parc", true, 3, "4.4")
     )
 }

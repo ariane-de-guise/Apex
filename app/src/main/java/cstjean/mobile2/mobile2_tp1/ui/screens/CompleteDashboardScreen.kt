@@ -1,12 +1,8 @@
 package cstjean.mobile2.mobile2_tp1.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -16,45 +12,46 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
-import cstjean.mobile2.mobile2_tp1.ui.components.ActionButton
-import cstjean.mobile2.mobile2_tp1.ui.components.CounterIndicator
 import cstjean.mobile2.mobile2_tp1.ui.components.DashboardContent
-import cstjean.mobile2.mobile2_tp1.ui.components.NextSessionCard
-import cstjean.mobile2.mobile2_tp1.ui.components.ProgressIndicator
-import cstjean.mobile2.mobile2_tp1.viewmodel.SessionUiState
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
-import cstjean.mobile2.mobile2_tp1.ui.theme.details.CompletionSwitch
-import cstjean.mobile2.mobile2_tp1.ui.theme.details.DeleteTrainingAction
-import cstjean.mobile2.mobile2_tp1.ui.theme.details.TrainingDetailContent
-import cstjean.mobile2.mobile2_tp1.ui.theme.details.deleteSessionFromViewModel
-import cstjean.mobile2.mobile2_tp1.ui.theme.details.updateCompletionInViewModel
 
+/**
+ * Écran du tableau de bord affichant un résumé des séances (compteur,
+ * progression) ainsi que la prochaine séance à effectuer.
+ *
+ * @param modifier Modificateur appliqué à l'écran.
+ * @param viewModel ViewModel fournissant les données des séances.
+ * @param onNextSessionClick Action à exécuter lors d'un clic sur la prochaine séance.
+ * @param onAllTrainingsClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
+ * @param onCreateSessionClick Action à exécuter lors d'un clic sur le bouton "Créer une séance".
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CompleteDashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: SessionViewModel = viewModel(),
-    onNextSessionClick: (Session) -> Unit = { }
+    onNextSessionClick: (Session) -> Unit = { },
+    onAllTrainingsClick: () -> Unit = {},
+    onCreateSessionClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+    }
 
     Surface {
         Scaffold(
@@ -69,7 +66,11 @@ fun CompleteDashboardScreen(
                 )
             }
         ) { innerPadding ->
-            Column(modifier = Modifier.padding(innerPadding)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(innerPadding)
+            ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier
@@ -85,11 +86,13 @@ fun CompleteDashboardScreen(
                             .padding(top = 16.dp)
                     )
                 }
-                if (uiState.sessions.isNotEmpty()) {
+                if (!uiState.isLoading && uiState.sessions.isNotEmpty()) {
                     DashboardContent(
                         sessions = uiState.sessions,
                         nextSession = uiState.nextSession,
-                        onNextSessionClick = onNextSessionClick
+                        onNextSessionClick = onNextSessionClick,
+                        onAllTrainingsClick = onAllTrainingsClick,
+                        onCreateSessionClick = onCreateSessionClick
                     )
                 }
             }
@@ -98,7 +101,7 @@ fun CompleteDashboardScreen(
 }
 
 @Preview(
-    name = "Page d'accueil complète"
+    name = "Complete home page"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES

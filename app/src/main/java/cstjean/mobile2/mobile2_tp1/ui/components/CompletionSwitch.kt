@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.details
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -26,8 +26,12 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
  * Commutateur "Séance complétée". Le composant est purement UI : il expose
- * l'état courant et notifie le changement via [onCompletedChange], à charger
- * de répercuter la mise à jour dans le ViewModel lors de l'intégration.
+ * l'état courant et notifie le changement via [onCompletedChange], laissant
+ * à l'appelant la responsabilité de répercuter la mise à jour dans le ViewModel.
+ *
+ * @param completed État courant du commutateur.
+ * @param onCompletedChange Action à exécuter lorsque l'état change.
+ * @param modifier Modificateur appliqué au commutateur.
  */
 @Composable
 fun CompletionSwitch(
@@ -70,7 +74,7 @@ fun CompletionSwitch(
 }
 
 @Preview(
-    name = "Commutateur de complétion de la séance"
+    name = "Session completion switch"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES

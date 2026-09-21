@@ -22,6 +22,14 @@ import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 
+/**
+ * Carte cliquable affichant les détails de la prochaine séance à effectuer
+ * (titre, type d'activité, lieu et intensité).
+ *
+ * @param session Séance à afficher.
+ * @param modifier Modificateur appliqué à la carte.
+ * @param onNextSessionClick Action à exécuter lors d'un clic sur la carte.
+ */
 @Composable
 fun NextSessionCard(
     session: Session,
@@ -58,7 +66,7 @@ fun NextSessionCard(
 }
 
 @Preview(
-    name = "Carte affichant la prochaine scéance à effectuer"
+    name = "Card showing the next session to complete"
 )
 
 @Preview(

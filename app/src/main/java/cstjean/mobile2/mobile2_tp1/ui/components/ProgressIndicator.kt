@@ -15,6 +15,12 @@ import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
+/**
+ * Barre de progression affichant le pourcentage de séances complétées.
+ *
+ * @param sessions Liste des séances utilisée pour calculer la progression.
+ * @param modifier Modificateur appliqué à la barre de progression.
+ */
 @Composable
 fun ProgressIndicator(
     sessions: List<Session>,
@@ -43,7 +49,7 @@ fun ProgressIndicator(
 
 
 @Preview(
-    name = "Barre de progrès de la scéance"
+    name = "Session progress bar"
 )
 
 @Preview(

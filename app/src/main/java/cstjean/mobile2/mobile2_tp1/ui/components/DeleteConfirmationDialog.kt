@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.details
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -19,6 +19,10 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 /**
  * Boîte de dialogue de confirmation avant suppression d'une séance.
  * Contient uniquement les boutons "Annuler" et "Supprimer" demandés.
+ *
+ * @param show Indique si la boîte de dialogue doit être affichée.
+ * @param onConfirm Action à exécuter lorsque la suppression est confirmée.
+ * @param onDismiss Action à exécuter lorsque la boîte de dialogue est fermée sans confirmation.
  */
 @Composable
 fun DeleteConfirmationDialog(
@@ -51,7 +55,7 @@ fun DeleteConfirmationDialog(
 }
 
 @Preview(
-    name = "Boîte de dialogue de confirmation de suppression"
+    name = "Delete confirmation dialog"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES

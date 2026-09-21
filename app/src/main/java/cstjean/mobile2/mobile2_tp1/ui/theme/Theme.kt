@@ -1,6 +1,5 @@
 package cstjean.mobile2.mobile2_tp1.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -63,6 +62,14 @@ private val LightColorScheme = lightColorScheme(
     outline = LightOutline
 )
 
+/**
+ * Thème Material de l'application, appliquant la palette de couleurs rose/rouge
+ * et la typographie propres à l'application selon le mode clair ou sombre.
+ *
+ * @param darkTheme Indique si le thème sombre doit être utilisé.
+ * @param dynamicColor Indique si les couleurs dynamiques du système doivent être utilisées.
+ * @param content Contenu composable auquel appliquer le thème.
+ */
 @Composable
 fun Mobile2TP1Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
