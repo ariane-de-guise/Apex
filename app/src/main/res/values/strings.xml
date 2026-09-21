@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">mobile2-TP1</string>
-    <string name="txt_counter_completed">Completed: %1$d/%2$d</string>
+    <string name="txt_counter_completed">Terminé: %1$d/%2$d</string>
     <string name="txt_title_card">"Titre: "</string>
     <string name="txt_type_card">"Type: "</string>
     <string name="txt_place_card">"Lieu: "</string>
@@ -17,6 +17,17 @@
     <string name="txt_delete_cancel">Annuler</string>
     <string name="txt_btn_create_session">Créer une séance</string>
     <string name="txt_no_upcoming_session">Aucune séance à venir</string>
-    <string name="txt_title_next_session">Prochaine scéance</string>
-    <string name="txt_title_dashboard">Dashboard</string>
+    <string name="txt_all_trainings_link">Tous les entraînements</string>
+    <string name="txt_title_next_session">Prochaine séance</string>
+    <string name="txt_title_dashboard">Tableau de bord</string>
+    <string name="txt_title_session_list">Entraînements</string>
+    <string name="txt_search_placeholder">Rechercher une séance</string>
+    <string name="txt_filter_favorites">Favoris</string>
+    <string name="txt_filter_all">Tous</string>
+    <string name="txt_favorite_content_description">Favori</string>
+    <string name="txt_no_session_found">Aucune séance ne correspond à la recherche</string>
+    <string name="txt_fab_create_session_content_description">Créer une séance</string>
+    <string name="txt_bottom_nav_list">Entraînements</string>
+    <string name="txt_bottom_nav_dashboard">Accueil</string>
+    <string name="txt_bottom_nav_create">Créer</string>
 </resources>

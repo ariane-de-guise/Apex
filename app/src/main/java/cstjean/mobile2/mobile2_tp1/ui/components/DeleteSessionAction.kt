@@ -1,4 +1,4 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.details
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -21,9 +21,12 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
  * Icône de suppression (poubelle) destinée à la barre supérieure de la fiche
  * détaillée. Gère elle-même l'affichage de la boîte de dialogue de
  * confirmation ; [onDelete] n'est appelé qu'après confirmation.
+ *
+ * @param onDelete Action à exécuter après confirmation de la suppression.
+ * @param modifier Modificateur appliqué à l'icône.
  */
 @Composable
-fun DeleteTrainingAction(onDelete: () -> Unit, modifier: Modifier = Modifier) {
+fun DeleteSessionAction(onDelete: () -> Unit, modifier: Modifier = Modifier) {
     var showDialog by remember { mutableStateOf(false) }
 
     IconButton(onClick = { showDialog = true }, modifier = modifier) {
@@ -44,20 +47,15 @@ fun DeleteTrainingAction(onDelete: () -> Unit, modifier: Modifier = Modifier) {
     )
 }
 
-fun deleteSessionFromViewModel() {
-    // à brancher sur le ViewModel (suppression de la séance) et sur la
-    // navigation de retour lors de l'intégration dans MainActivity
-}
-
 @Preview(
-    name = "Icône de suppression avec confirmation"
+    name = "Delete icon with confirmation"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
 )
 @Composable
-fun DeleteTrainingActionPreview() {
+fun DeleteSessionActionPreview() {
     Mobile2TP1Theme {
-        DeleteTrainingAction(onDelete = { deleteSessionFromViewModel() })
+        DeleteSessionAction(onDelete = { println("Delete action triggered") })
     }
 }
