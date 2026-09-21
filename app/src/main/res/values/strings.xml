@@ -30,4 +30,5 @@
     <string name="txt_bottom_nav_list">Entraînements</string>
     <string name="txt_bottom_nav_dashboard">Accueil</string>
     <string name="txt_bottom_nav_create">Créer</string>
+    <string name="txt_voir_plus">Voir plus</string>
 </resources>

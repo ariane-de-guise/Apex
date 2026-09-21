@@ -12,6 +12,7 @@ composeBom = "2026.02.01"
 roomKtx = "2.8.5"
 navigationCompose = "2.8.8"
 kotlinxSerialization = "1.7.3"
+firebasePerfKtx = "22.0.6"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

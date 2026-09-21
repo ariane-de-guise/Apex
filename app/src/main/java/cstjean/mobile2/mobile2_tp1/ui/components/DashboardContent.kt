@@ -1,6 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -47,8 +48,10 @@ fun DashboardContent(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CounterIndicator(sessions)
-        ProgressIndicator(sessions)
+        CounterIndicator(
+            sessions,
+            modifier = modifier.padding(0.dp, 16.dp)
+        )
         if (nextSession == null) {
             Text(
                 stringResource(R.string.txt_no_upcoming_session),
@@ -62,11 +65,17 @@ fun DashboardContent(
                 onNextSessionClick = onNextSessionClick,
             )
         }
-        TextButton(onClick = onAllTrainingsClick) {
-            Text(stringResource(R.string.txt_all_trainings_link))
-        }
-        Button(onClick = onCreateSessionClick) {
-            Text(stringResource(R.string.txt_btn_create_session))
+        Row(
+            modifier.fillMaxWidth().padding(8.dp)
+        ) {
+            Button(onClick = onCreateSessionClick,
+                modifier.padding(0.dp,0.dp,16.dp,0.dp)
+            ) {
+                Text(stringResource(R.string.txt_btn_create_session))
+            }
+            TextButton(onClick = onAllTrainingsClick) {
+                Text(stringResource(R.string.txt_all_trainings_link))
+            }
         }
     }
 }
@@ -79,10 +88,11 @@ fun DashboardContent(
 )
 @Composable
 fun CompleteDashboardPreview() {
-    Mobile2TP1Theme() {
+    Mobile2TP1Theme {
         DashboardContent(
             sessions = FakeSessionData.fullList,
             nextSession = null,
-            onNextSessionClick = {})
+            onNextSessionClick = {}
+        )
     }
 }
