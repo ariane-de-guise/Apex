@@ -5,4 +5,5 @@
     <string name="txt_type_card">"Type: "</string>
     <string name="txt_place_card">"Lieu: "</string>
     <string name="txt_intensity_card">"Intensité: "</string>
+    <string name="txt_save">Sauvegarder</string>
 </resources>

@@ -1,0 +1,35 @@
+package cstjean.mobile2.mobile2_tp1.ui.theme.form
+
+
+
+import android.content.pm.PackageManager
+import android.widget.Button
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
+
+@Composable
+fun BtnSave(
+    enabled: Boolean = true,
+    onClick : () -> Unit
+){
+    Button(
+        onClick = onClick
+    ){
+        Text(stringResource(R.string.txt_save))
+    }
+}
+
+@Preview
+@Composable
+fun BtnSavePreview(){
+    Mobile2TP1Theme{
+        BtnSave (
+            onClick = { System.out.println("save") }
+        )
+    }
+}
