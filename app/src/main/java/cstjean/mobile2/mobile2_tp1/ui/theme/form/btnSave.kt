@@ -4,11 +4,14 @@ package cstjean.mobile2.mobile2_tp1.ui.theme.form
 
 import android.content.pm.PackageManager
 import android.widget.Button
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
@@ -18,7 +21,8 @@ fun BtnSave(
     onClick : () -> Unit
 ){
     Button(
-        onClick = onClick
+        onClick = onClick,
+        modifier = Modifier.padding(0.dp,20.dp)
     ){
         Text(stringResource(R.string.txt_save))
     }

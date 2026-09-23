@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -19,8 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.data.Training
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
@@ -41,21 +44,26 @@ fun FormScreen(){
 
     val isFormValide = isTitleTooShort && isNoteEmpty
 
+
     Column(
 
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
             .background(Color.White)
             .padding(20.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.Start,
 
     ) {
-        Text("Nouvel entrainement")
+        Text("Nouvel entrainement",
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(0.dp, 40.dp))
 
         OutlinedTextField(
             value = newTitle,
             onValueChange = { newTitle = it },
-            label = { Text("Lieu") },
+            label = { Text("Nouvel entrainement") },
             placeholder = {Text("Nouvel entrainement")},
             isError = isTitleTooShort,
             supportingText = {
@@ -92,7 +100,8 @@ fun FormScreen(){
             horizontalArrangement = Arrangement.SpaceBetween, // Pushes text to left, switch to right
             verticalAlignment = Alignment.CenterVertically    // Centers them vertically alignment-wise
         ) {
-            Text("Activité extérieure")
+            Text("Activité extérieure",
+                fontSize = 20.sp)
 
             Switch(
                 checked = newOutsideField,
@@ -114,6 +123,7 @@ fun FormScreen(){
 
         BtnSave(
             enabled = isFormValide
+
         ){
             Training(newTitle, newTrainingType, newLocation,newOutsideField, newIntensity, newNote )
         }
