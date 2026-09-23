@@ -101,6 +101,19 @@ class FakeSessionRepository : ISessionRepository {
         }
     }
 
+    override suspend fun addTraining(training: Training) {
+        withContext(Dispatchers.IO){
+            val newSession = Session(
+                id = 1,
+                training = training,
+                isFavorite = false,
+                completed = false
+            )
+            FakeSessionData.fullList.add(newSession)
+
+        }
+    }
+
 }
 
 /**
@@ -110,36 +123,36 @@ class FakeSessionRepository : ISessionRepository {
 object FakeSessionData {
     /** Liste mutable des séances factices affichées dans l'application. */
     val fullList = mutableListOf(
-        Session(1, Training(1, "Course à pied", TypeActivity.Cardio, "À l'extérieur", true, 5, "2.0"), false),
+        Session(1, Training(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"), false),
         Session(
-            2, Training(2, "Haltérophilie", TypeActivity.Musculation, "Gym", false, 8, "8.0"),
+            2, Training(2, "Haltérophilie", TypeActivity.MUSCILATION, "Gym", false, 8, "8.0"),
             true
         ),
         Session(
-            3, Training(3, "Nage synchronisée", TypeActivity.Natation, "Piscine", false, 3, "9.0"),
+            3, Training(3, "Nage synchronisée", TypeActivity.NATATION, "Piscine", false, 3, "9.0"),
             false
         ),
         Session(
             4, Training(
                 4,
                 "Redressements assis",
-                TypeActivity.Musculation,
+                TypeActivity.MUSCILATION,
                 "Partout",
                 true,
                 4,
                 "2.5"
             ), false
         ),
-        Session(5, Training(5, "Marche", TypeActivity.Cardio, "À l'extérieur", true, 1, "1.0"), true),
+        Session(5, Training(5, "Marche", TypeActivity.COURSE, "À l'extérieur", true, 1, "1.0"), true),
         Session(
-            6, Training(6, "Vélo de montagne", TypeActivity.Velo, "Montagnes", true, 9, "8.0"),
+            6, Training(6, "Vélo de montagne", TypeActivity.VELO, "Montagnes", true, 9, "8.0"),
             true
         ),
         Session(
             7, Training(
                 7,
                 "Vélo de course",
-                TypeActivity.Velo,
+                TypeActivity.VELO,
                 "Piste cyclables",
                 true,
                 10,
@@ -147,7 +160,7 @@ object FakeSessionData {
             ), false
         ),
         Session(
-            8, Training(8, "Vélo de promenade", TypeActivity.Velo, "Partout", true, 6, "7.0"),
+            8, Training(8, "Vélo de promenade", TypeActivity.VELO, "Partout", true, 6, "7.0"),
             true
         ),
     )

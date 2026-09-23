@@ -1,6 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.repository
 
 import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.data.Training
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -52,4 +53,11 @@ interface ISessionRepository {
      * @param completed Nouveau statut de complétion.
      */
     suspend fun updateCompletion(id: Int, completed: Boolean)
+
+    /**
+     * Ajouter un nouvel entrainement
+     *
+     * @param training
+     */
+    suspend fun addTraining(training: Training)
 }

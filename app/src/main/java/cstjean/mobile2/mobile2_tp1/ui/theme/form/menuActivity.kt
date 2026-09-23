@@ -34,10 +34,14 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuDropDownActivity(){
+fun MenuDropDownActivity(
+    selectedActivity: TypeActivity,
+    onActivitySelected: (TypeActivity) -> Unit
+){
     var expanded by remember { mutableStateOf(false) }
     val listActivities : Array<TypeActivity> = TypeActivity.entries.toTypedArray();
-    var selectedActivity : TypeActivity? = null;
+    //var selectedActivity : TypeActivity? = null;
+
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = it },
@@ -48,7 +52,7 @@ fun MenuDropDownActivity(){
                 .menuAnchor()
                 .fillMaxWidth(),
             readOnly = true,
-            value = selectedActivity?.name ?: "",
+            value = selectedActivity.display,
             onValueChange = {},
             label = { Text("Type d'activité") },
             placeholder = { Text("Sélectionner une activité") },
@@ -63,9 +67,9 @@ fun MenuDropDownActivity(){
         ) {
             listActivities.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(text = option.name) },
+                    text = { Text(text = option.display) },
                     onClick = {
-                        //onActivitySelected(option)
+                        onActivitySelected(option)
                         expanded = false
                     },
                     contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
@@ -80,6 +84,9 @@ fun MenuDropDownActivity(){
 @Composable
 fun MenuDropDownActivityPreview(){
     Mobile2TP1Theme() {
-        MenuDropDownActivity()
+        MenuDropDownActivity(
+            selectedActivity = TypeActivity.COURSE,
+            onActivitySelected = {}
+        )
     }
 }

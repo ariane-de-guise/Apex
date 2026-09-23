@@ -4,6 +4,7 @@ package cstjean.mobile2.mobile2_tp1.ui.theme.form
 
 import android.content.pm.PackageManager
 import android.widget.Button
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -22,7 +23,10 @@ fun BtnSave(
 ){
     Button(
         onClick = onClick,
-        modifier = Modifier.padding(0.dp,20.dp)
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth()
+            .padding(0.dp,20.dp)
+
     ){
         Text(stringResource(R.string.txt_save))
     }
@@ -33,7 +37,8 @@ fun BtnSave(
 fun BtnSavePreview(){
     Mobile2TP1Theme{
         BtnSave (
-            onClick = { System.out.println("save") }
+            enabled = true,
+            onClick = { println("save") }
         )
     }
 }

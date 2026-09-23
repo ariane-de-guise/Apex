@@ -58,13 +58,13 @@ fun CounterIndicatorPreview() {
 
 object FakeSessions {
     val fullSessions = listOf(
-        Session(fullTrainings[0], true),
-        Session(fullTrainings[0], false)
+        Session(fullTrainings[0].id, fullTrainings[0], true),
+        Session(fullTrainings[0].id, fullTrainings[0],false)
     )
 }
 
 object FakeTraining {
     val fullTrainings = listOf(
-        Training("Course à pied", TypeActivity.COURSE, "Parc", true, 3, "4.4")
+        Training(1,"Course à pied", TypeActivity.COURSE, "Parc", true, 3, "4.4")
     )
 }

@@ -120,7 +120,7 @@ fun SessionDetailContentPreview() {
                 Training(
                     1,
                     "Course à pied",
-                    TypeActivity.Cardio,
+                    TypeActivity.COURSE,
                     "Parc",
                     true,
                     7,

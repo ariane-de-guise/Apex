@@ -20,12 +20,18 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import kotlin.math.roundToInt
 
 @Composable
-fun SliderIntensite(){
+fun SliderIntensite(
+    intensity: Int,
+    onIntensityChange: (Int) -> Unit,
+){
     var sliderPosition by remember { mutableIntStateOf(0) }
     Column (){
+        Text(text = "Intensité")
         Slider(
             value = sliderPosition.toFloat(),
-            onValueChange = { floatValue -> sliderPosition = floatValue.roundToInt() },
+            onValueChange = { floatValue ->
+                onIntensityChange(floatValue.roundToInt())
+            },
             colors = SliderDefaults.colors(
                 thumbColor = MaterialTheme.colorScheme.secondary,
                 activeTrackColor = MaterialTheme.colorScheme.secondary,
@@ -34,7 +40,7 @@ fun SliderIntensite(){
             steps = 9,
             valueRange = 0f..10f
         )
-        Text(text = sliderPosition.toString())
+        Text(text = intensity.toString())
     }
 }
 
@@ -42,7 +48,9 @@ fun SliderIntensite(){
 @Composable
 fun SliderIntensitePreview(){
     Mobile2TP1Theme{
-        SliderIntensite()
+        SliderIntensite(
+            intensity = 3,
+            onIntensityChange = {})
     }
 }
 
