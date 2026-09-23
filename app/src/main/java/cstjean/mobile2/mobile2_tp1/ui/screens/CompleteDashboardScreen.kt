@@ -1,0 +1,114 @@
+package cstjean.mobile2.mobile2_tp1.ui.screens
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.AndroidUiModes
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.ui.components.DashboardContent
+import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
+
+/**
+ * Écran du tableau de bord affichant un résumé des séances (compteur,
+ * progression) ainsi que la prochaine séance à effectuer.
+ *
+ * @param modifier Modificateur appliqué à l'écran.
+ * @param viewModel ViewModel fournissant les données des séances.
+ * @param onNextSessionClick Action à exécuter lors d'un clic sur la prochaine séance.
+ * @param onAllTrainingsClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
+ * @param onCreateSessionClick Action à exécuter lors d'un clic sur le bouton "Créer une séance".
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CompleteDashboardScreen(
+    modifier: Modifier = Modifier,
+    viewModel: SessionViewModel = viewModel(),
+    onNextSessionClick: (Session) -> Unit = { },
+    onAllTrainingsClick: () -> Unit = {},
+    onCreateSessionClick: () -> Unit = {}
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+    }
+
+    Surface {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text(stringResource(R.string.txt_title_dashboard)) },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                )
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(innerPadding)
+            ) {
+                if (uiState.isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(top = 16.dp)
+                    )
+                }
+                if (uiState.error != null) {
+                    Text(
+                        text = uiState.error!!,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(top = 16.dp)
+                    )
+                }
+                if (!uiState.isLoading && uiState.sessions.isNotEmpty()) {
+                    DashboardContent(
+                        sessions = uiState.sessions,
+                        nextSession = uiState.nextSession,
+                        onNextSessionClick = onNextSessionClick,
+                        onAllTrainingsClick = onAllTrainingsClick,
+                        onCreateSessionClick = onCreateSessionClick
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Preview(
+    name = "Complete home page"
+)
+@Preview(
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
+)
+@Composable
+fun CompleteDashboardPreview() {
+    Mobile2TP1Theme() {
+        CompleteDashboardScreen()
+    }
+}
