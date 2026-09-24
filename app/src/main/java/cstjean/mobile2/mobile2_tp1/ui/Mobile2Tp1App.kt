@@ -106,6 +106,11 @@ private fun Mobile2Tp1NavHost(
                         launchSingleTop = true
                     }
                 },
+                onCreateSessionClick = {
+                    navController.navigate(CreateTrainingRoute) {
+                        launchSingleTop = true
+                    }
+                }
             )
         }
         composable<NextSessionRoute> { backStackEntry ->
