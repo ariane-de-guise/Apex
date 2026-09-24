@@ -1,22 +1,15 @@
 package cstjean.mobile2.mobile2_tp1.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -32,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,23 +33,18 @@ import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Training
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
-import cstjean.mobile2.mobile2_tp1.ui.theme.form.BtnSave
-import cstjean.mobile2.mobile2_tp1.ui.theme.form.MenuDropDownActivity
-import cstjean.mobile2.mobile2_tp1.ui.theme.form.SliderIntensite
+import cstjean.mobile2.mobile2_tp1.ui.components.BtnSave
+import cstjean.mobile2.mobile2_tp1.ui.components.MenuDropDownActivity
+import cstjean.mobile2.mobile2_tp1.ui.components.SliderIntensite
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionTrainingViewModel
-import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
 
 var minCharTitle : Int = 3
-var compteurID : Int = 0
-
-fun CreateId(): Int {
-    return compteurID++
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormScreen(
-    viewModel: SessionTrainingViewModel = viewModel()
+    viewModel: SessionTrainingViewModel = viewModel(),
+    onSaveSuccess: () -> Unit = {}
 ){
 
     var newTitle by remember { mutableStateOf("") }
@@ -76,7 +63,7 @@ fun FormScreen(
         Scaffold(
             topBar = {
             TopAppBar(
-                title = { Text("Nouvel entrainement") },
+                title = { Text(stringResource(R.string.title_page)) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -91,12 +78,13 @@ fun FormScreen(
                     OutlinedTextField(
                         value = newTitle,
                         onValueChange = { newTitle = it },
-                        label = { Text("Nouvel entrainement") },
-                        placeholder = {Text("Nouvel entrainement")},
+                        label = { Text(stringResource(R.string.title_newTrainingTitle)) },
+                        placeholder = {Text(stringResource(R.string.txt_newTraining))},
                         isError = isTitleTooShort,
                         supportingText = {
                             if (isTitleTooShort) {
-                                Text("*Le titre doit contenir au moins $minCharTitle caractères.",
+                                Text(
+                                    stringResource(R.string.error_title, minCharTitle),
                                     color = Color.Red)
                             }
                         },
@@ -111,12 +99,13 @@ fun FormScreen(
                     OutlinedTextField(
                         value = newLocation,
                         onValueChange = { newLocation = it },
-                        label = { Text("Lieu") },
-                        placeholder = {Text("30, Bd du Séminaire N, St-Jean-sur-Richelieu")},
+                        label = { Text(stringResource(R.string.title_place)) },
+                        placeholder = {Text(stringResource(R.string.txt_place))},
                         isError = isLocationEmpty,
                         supportingText = {
                             if (isLocationEmpty) {
-                                Text("*Le lieu est obligatoire.",
+                                Text(
+                                    stringResource(R.string.error_place),
                                     color = Color.Red)
                             }
                         },
@@ -131,7 +120,8 @@ fun FormScreen(
                         horizontalArrangement = Arrangement.SpaceBetween, // Pushes text to left, switch to right
                         verticalAlignment = Alignment.CenterVertically    // Centers them vertically alignment-wise
                     ) {
-                        Text("Activité extérieure",
+                        Text(
+                            stringResource(R.string.title_outside),
                             fontSize = 20.sp)
 
                         Switch(
@@ -148,7 +138,7 @@ fun FormScreen(
                     OutlinedTextField(
                         value = newNote,
                         onValueChange = { newNote = it },
-                        label = { Text("Notes/Consignes") },
+                        label = { Text(stringResource(R.string.title_note)) },
                         modifier = Modifier.fillMaxWidth(),
                         minLines = 5,
                         maxLines = 8,
@@ -159,8 +149,9 @@ fun FormScreen(
                         enabled = isFormValide
 
                     ) {
+                        val temporaryId = System.currentTimeMillis().toInt()
                         val trainingCreated = Training(
-                            CreateId(),
+                            temporaryId,
                             newTitle,
                             newTrainingType,
                             newLocation,
@@ -171,13 +162,7 @@ fun FormScreen(
                         println("Successfully created: $trainingCreated")
                         viewModel.addTraining(trainingCreated)
 
-                        newTitle = ""
-                        newLocation = ""
-                        newNote = ""
-                        newOutsideField = false
-                        newIntensity = 0
-                        newTrainingType = TypeActivity.COURSE
-
+                        onSaveSuccess()
                     }
                 }
 

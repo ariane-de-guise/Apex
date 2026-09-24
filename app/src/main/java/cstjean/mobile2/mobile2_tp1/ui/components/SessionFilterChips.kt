@@ -55,7 +55,7 @@ fun SessionFilterChips(
             FilterChip(
                 selected = selectedType == type,
                 onClick = { onTypeSelected(type) },
-                label = { Text(type.name) }
+                label = { Text(type.display) }
             )
         }
     }

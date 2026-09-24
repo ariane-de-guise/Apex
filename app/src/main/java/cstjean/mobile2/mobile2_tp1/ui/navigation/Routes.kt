@@ -17,3 +17,6 @@ object DashboardRoute
 /** Route vers l'écran de liste et de recherche des séances. */
 @Serializable
 object SessionListRoute
+
+@Serializable
+object CreateTrainingRoute

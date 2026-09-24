@@ -100,7 +100,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_type_card) + session.training.type,
+                        text = stringResource(R.string.txt_type_card) + session.training.type.display,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }

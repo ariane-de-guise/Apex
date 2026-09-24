@@ -71,7 +71,7 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 8.dp)
         )
-        DetailField(stringResource(R.string.txt_type_card), session.training.type.toString())
+        DetailField(stringResource(R.string.txt_type_card), session.training.type.display)
         DetailField(
             stringResource(R.string.txt_place_card),
             session.training.place + " (" +

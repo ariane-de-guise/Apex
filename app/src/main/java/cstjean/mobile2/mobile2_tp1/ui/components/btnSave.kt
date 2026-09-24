@@ -1,9 +1,7 @@
-package cstjean.mobile2.mobile2_tp1.ui.theme.form
+package cstjean.mobile2.mobile2_tp1.ui.components
 
 
 
-import android.content.pm.PackageManager
-import android.widget.Button
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
