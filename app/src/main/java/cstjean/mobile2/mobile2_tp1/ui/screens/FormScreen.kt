@@ -2,10 +2,14 @@ package cstjean.mobile2.mobile2_tp1.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -19,8 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,12 +57,12 @@ fun FormScreen(
     onSaveSuccess: () -> Unit = {}
 ){
 
-    var newTitle by remember { mutableStateOf("") }
-    var newTrainingType by remember { mutableStateOf(TypeActivity.COURSE) }
-    var newLocation by remember { mutableStateOf("") }
-    var newNote by remember { mutableStateOf("") }
-    var newOutsideField by remember { mutableStateOf(false) }
-    var newIntensity by remember { mutableIntStateOf(0) }
+    var newTitle by rememberSaveable { mutableStateOf("") }
+    var newTrainingType by rememberSaveable { mutableStateOf(TypeActivity.COURSE) }
+    var newLocation by rememberSaveable { mutableStateOf("") }
+    var newNote by rememberSaveable { mutableStateOf("") }
+    var newOutsideField by rememberSaveable { mutableStateOf(false) }
+    var newIntensity by rememberSaveable { mutableIntStateOf(0) }
 
     val isTitleTooShort = newTitle.isNotEmpty() && newTitle.length < minCharTitle
     val isLocationEmpty = newLocation.isEmpty()
@@ -78,8 +82,9 @@ fun FormScreen(
             )
         }){ innerPadding ->
                 Column(modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .padding(innerPadding)
+                    .verticalScroll(rememberScrollState())
                     .padding(16.dp)) {
                     OutlinedTextField(
                         value = newTitle,
@@ -155,9 +160,8 @@ fun FormScreen(
                         enabled = isFormValide
 
                     ) {
-                        val temporaryId = System.currentTimeMillis().toInt()
                         val trainingCreated = Training(
-                            temporaryId,
+                            0,
                             newTitle,
                             newTrainingType,
                             newLocation,

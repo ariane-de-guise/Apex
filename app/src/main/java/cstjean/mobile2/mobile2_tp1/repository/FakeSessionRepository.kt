@@ -105,14 +105,20 @@ class FakeSessionRepository : ISessionRepository {
      * Création d'un nouvel entrainement. Puis l'ajoute à la FakeList.
      */
     override suspend fun addTraining(training: Training) {
-        withContext(Dispatchers.IO){
-            val newSession = Session(
-                id = 1,
-                training = training,
-                isFavorite = false,
-                completed = false
-            )
-            FakeSessionData.fullList.add(newSession)
+        withContext(Dispatchers.IO) {
+            synchronized(FakeSessionData.fullList) {
+                val newId = FakeSessionData.fullList.maxOfOrNull { session ->
+                    maxOf(session.id, session.training.id)
+                }?.plus(1) ?: 1
+
+                val newSession = Session(
+                    id = newId,
+                    training = training.copy(id = newId),
+                    isFavorite = false,
+                    completed = false
+                )
+                FakeSessionData.fullList.add(newSession)
+            }
         }
     }
 
