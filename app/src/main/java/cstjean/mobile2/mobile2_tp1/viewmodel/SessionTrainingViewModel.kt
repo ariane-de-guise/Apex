@@ -12,6 +12,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * ViewModel de l'écran de création d'un nouvel entrainement.
+ *
+ * @property repository Source de données utilisée pour charger et modifier la séance.
+ */
 class SessionTrainingViewModel (
     private val repository: ISessionRepository = FakeSessionRepository()
 ) : ViewModel(){

@@ -14,6 +14,12 @@ import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
+/**
+ * Bouton sauvegarder pour la création d'un nouvel entrainement.
+ *
+ * @param enabled Permet de vérifier si le bouton est actif ou non.
+ * @param onClick Action à exécuter lorsque le formulaire est complèté.
+ */
 @Composable
 fun BtnSave(
     enabled: Boolean = true,

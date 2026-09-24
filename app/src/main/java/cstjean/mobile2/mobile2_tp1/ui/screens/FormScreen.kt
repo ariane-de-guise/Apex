@@ -40,6 +40,12 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionTrainingViewModel
 
 var minCharTitle : Int = 3
 
+/**
+ * Écran de création d'un nouvel entrainement.
+ *
+ * @param viewModel ViewModel permet d'ajouter le nouvel entrainement.
+ * @param onSaveSuccess Action a effectuer lorsque le bouton est appuyer.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormScreen(

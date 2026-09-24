@@ -22,7 +22,12 @@ import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
-
+/**
+ * Menu déroulant pour le choix du type d'activité.
+ *
+ * @param selectedActivity Activité choisi lors de la création.
+ * @param onActivitySelected Action à exécuter lorque le choix du type d'activité est choisi.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuDropDownActivity(

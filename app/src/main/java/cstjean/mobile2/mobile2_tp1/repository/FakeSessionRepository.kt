@@ -101,6 +101,9 @@ class FakeSessionRepository : ISessionRepository {
         }
     }
 
+    /**
+     * Création d'un nouvel entrainement. Puis l'ajoute à la FakeList.
+     */
     override suspend fun addTraining(training: Training) {
         withContext(Dispatchers.IO){
             val newSession = Session(
@@ -110,7 +113,6 @@ class FakeSessionRepository : ISessionRepository {
                 completed = false
             )
             FakeSessionData.fullList.add(newSession)
-
         }
     }
 
