@@ -8,8 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
@@ -27,7 +27,7 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
  */
 @Composable
 fun DeleteSessionAction(onDelete: () -> Unit, modifier: Modifier = Modifier) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
 
     IconButton(onClick = { showDialog = true }, modifier = modifier) {
         Icon(

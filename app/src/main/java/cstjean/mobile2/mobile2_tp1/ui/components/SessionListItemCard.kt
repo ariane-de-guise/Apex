@@ -56,7 +56,7 @@ fun SessionListItemCard(
                     text = session.training.title,
                     style = MaterialTheme.typography.titleMedium
                 )
-                Text(text = session.training.type.name)
+                Text(text = session.training.type.display)
                 Text(text = session.training.place)
             }
             IconButton(onClick = { onFavoriteClick(session) }) {

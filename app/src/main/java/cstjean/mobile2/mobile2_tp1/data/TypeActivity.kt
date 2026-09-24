@@ -1,8 +1,8 @@
 package cstjean.mobile2.mobile2_tp1.data
 
-/**
- * Énumère les différents types d'activité physique proposés par l'application.
- */
-enum class TypeActivity {
-    Musculation, Cardio, Velo, Natation, Autres
+enum class TypeActivity (val display: String) {
+    MUSCILATION("Musculation"),
+    COURSE("Course"),
+    VELO("Vélo"),
+    NATATION("Natation")
 }

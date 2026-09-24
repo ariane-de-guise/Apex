@@ -14,10 +14,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import cstjean.mobile2.mobile2_tp1.ui.components.AppBottomNavigationBar
 import cstjean.mobile2.mobile2_tp1.ui.components.BottomNavDestination
+import cstjean.mobile2.mobile2_tp1.ui.navigation.CreateTrainingRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DashboardRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.NextSessionRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.SessionListRoute
 import cstjean.mobile2.mobile2_tp1.ui.screens.CompleteDashboardScreen
+import cstjean.mobile2.mobile2_tp1.ui.screens.FormScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.SessionDetailScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.SessionListScreen
 
@@ -41,6 +43,8 @@ fun Mobile2Tp1App() {
                         BottomNavDestination.DASHBOARD
                     currentDestination?.hasRoute<SessionListRoute>() == true ->
                         BottomNavDestination.LIST
+                    currentDestination?.hasRoute<CreateTrainingRoute>() == true ->
+                        BottomNavDestination.CREATE
                     else -> null
                 },
                 onListClick = {
@@ -55,7 +59,12 @@ fun Mobile2Tp1App() {
                         launchSingleTop = true
                     }
                 },
-                onCreateClick = { /* TODO: session creation form not implemented yet */ }
+                onCreateClick = {
+                    navController.navigate(CreateTrainingRoute){
+                        popUpTo<DashboardRoute>()
+                        launchSingleTop = true
+                    }
+                }
             )
         }
     ) { innerPadding ->
@@ -97,7 +106,11 @@ private fun Mobile2Tp1NavHost(
                         launchSingleTop = true
                     }
                 },
-                onCreateSessionClick = { /* TODO: session creation form not implemented yet */ }
+                onCreateSessionClick = {
+                    navController.navigate(CreateTrainingRoute) {
+                        launchSingleTop = true
+                    }
+                }
             )
         }
         composable<NextSessionRoute> { backStackEntry ->
@@ -113,6 +126,13 @@ private fun Mobile2Tp1NavHost(
                     navController.navigate(
                         NextSessionRoute(idSession = session.id)
                     )
+                }
+            )
+        }
+        composable<CreateTrainingRoute> {
+            FormScreen(
+                onSaveSuccess = {
+                    navController.popBackStack()
                 }
             )
         }
