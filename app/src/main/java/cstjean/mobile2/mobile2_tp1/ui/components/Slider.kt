@@ -7,6 +7,7 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
@@ -43,6 +44,9 @@ fun SliderIntensite(
 }
 
 @Preview(name = "Slider")
+@Preview(
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
+)
 @Composable
 fun SliderIntensitePreview(){
     Mobile2TP1Theme{
