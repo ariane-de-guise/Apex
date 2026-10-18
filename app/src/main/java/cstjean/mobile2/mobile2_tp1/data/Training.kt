@@ -1,5 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.data
 
+import kotlinx.serialization.Serializable
+
 /**
  * Représente les caractéristiques d'un entraînement.
  *
@@ -11,6 +13,7 @@ package cstjean.mobile2.mobile2_tp1.data
  * @property intensity Niveau d'intensité de l'entraînement (ex. : 1 à 10).
  * @property note Notes ou consignes supplémentaires pour l'entraînement.
  */
+@Serializable
 data class Training (
     val id: Int,
     val title: String,

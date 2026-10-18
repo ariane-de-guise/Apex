@@ -47,11 +47,11 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionDetailScreen(
-    idSession: Int,
+    idSession: Int?,
     modifier: Modifier = Modifier,
     viewModel: SessionDetailsViewModel = viewModel(
         factory = viewModelFactory {
-            initializer { SessionDetailsViewModel(idSession = idSession) }
+            initializer { SessionDetailsViewModel(idSession = idSession ?: 0) }
         }
     ),
     onBackClick: () -> Unit = {}

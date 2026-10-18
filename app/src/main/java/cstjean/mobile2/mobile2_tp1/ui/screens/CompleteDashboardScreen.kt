@@ -50,7 +50,6 @@ fun CompleteDashboardScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
-        viewModel.refresh()
     }
 
     Surface {

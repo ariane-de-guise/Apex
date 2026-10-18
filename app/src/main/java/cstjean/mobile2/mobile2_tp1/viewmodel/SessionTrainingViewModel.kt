@@ -3,7 +3,6 @@ package cstjean.mobile2.mobile2_tp1.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cstjean.mobile2.mobile2_tp1.data.Training
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -15,7 +14,7 @@ import kotlinx.coroutines.launch
  * @property repository Source de données utilisée pour charger et modifier la séance.
  */
 class SessionTrainingViewModel (
-    private val repository: ISessionRepository = FakeSessionRepository()
+    private val repository: ISessionRepository
 ) : ViewModel(){
     private val _uiState = MutableStateFlow(SessionTrainingUiState())
 

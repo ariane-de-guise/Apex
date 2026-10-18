@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
  * @property repository Source de données utilisée pour charger et modifier les séances.
  */
 class SessionListViewModel(
-    private val repository: ISessionRepository = FakeSessionRepository()
+    private val repository: ISessionRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SessionListUiState())

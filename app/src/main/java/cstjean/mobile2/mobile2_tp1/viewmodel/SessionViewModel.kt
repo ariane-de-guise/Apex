@@ -2,14 +2,14 @@ package cstjean.mobile2.mobile2_tp1.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlin.collections.emptyList
 
 
 /**
@@ -18,48 +18,29 @@ import kotlinx.coroutines.launch
  *
  * @property repository Source de données utilisée pour charger les séances.
  */
-class SessionViewModel(
-    private val repository: ISessionRepository = FakeSessionRepository()
-) : ViewModel() {
+class SessionViewModel(private val repository: ISessionRepository) : ViewModel() {
+    private val _errorMessage = MutableStateFlow<String?>(null)
 
-    private val _uiState = MutableStateFlow(SessionUiState())
-    val uiState: StateFlow<SessionUiState> = _uiState.asStateFlow()
+    // On combine le Flow de Room avec nos états locaux de tri et de sélection
+    val uiState: StateFlow<SessionUiState> = repository.observeSessions()
+        .catch { e ->
+            _errorMessage.value = e.message
+            emit(emptyList())
+        }.map { sessions ->
+        val nextSession = sessions.firstOrNull { !it.completed }
+        SessionUiState(
+            sessions = sessions,
+            nextSession = nextSession,
+            isLoading = false,
+            error = _errorMessage.value
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = SessionUiState(isLoading = true)
+    )
 
-    /**
-     * Détermine la prochaine séance non complétée et met à jour l'état.
-     *
-     * @param sessions Liste des séances à partir de laquelle chercher.
-     */
-    fun nextSession(sessions: List<Session>) {
-        val nextSession: Session? = _uiState.value.sessions.firstOrNull { !it.completed }
-        _uiState.update { it.copy(nextSession = nextSession) }
-    }
-
-    /**
-     * Recharge les séances depuis le repository. Appelé à l'entrée sur
-     * l'écran (y compris lors d'un retour depuis la fiche détaillée) afin de
-     * refléter les changements faits ailleurs (complétion, suppression, ...).
-     */
-    fun refresh() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            try {
-                val sessions = repository.loadSessions()
-                _uiState.update {
-                    it.copy(
-                        sessions = sessions,
-                        isLoading = false
-                    )
-                }
-                nextSession(_uiState.value.sessions)
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        error = e.message
-                    )
-                }
-            }
-        }
+    fun eraseError() {
+        _errorMessage.value = null
     }
 }
