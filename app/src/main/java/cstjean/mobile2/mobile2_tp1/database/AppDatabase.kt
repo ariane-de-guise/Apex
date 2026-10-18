@@ -1,6 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.database
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -12,7 +13,10 @@ import cstjean.mobile2.mobile2_tp1.database.entity.SessionEntity
 
 @Database(
     entities = [SessionEntity::class, ExerciseEntity::class],
-    version = 1,
+    version = 2,
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2)
+    ],
     exportSchema = true
 )
 @TypeConverters(Converters::class)

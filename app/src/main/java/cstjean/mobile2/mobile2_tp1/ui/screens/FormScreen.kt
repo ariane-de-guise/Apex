@@ -1,14 +1,18 @@
 package cstjean.mobile2.mobile2_tp1.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -32,66 +36,123 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import cstjean.mobile2.mobile2_tp1.ui.components.BtnSave
+import cstjean.mobile2.mobile2_tp1.ui.components.ExerciseSearchBar
 import cstjean.mobile2.mobile2_tp1.ui.components.MenuDropDownActivity
+import cstjean.mobile2.mobile2_tp1.ui.components.SessionExerciseItem
 import cstjean.mobile2.mobile2_tp1.ui.components.SliderIntensite
+import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchUiState
+import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchViewModel
+import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseUiState
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseViewModel
 
 var minCharTitle : Int = 3
 
 /**
- * Écran de création d'un nouvel exercice.
+ * Écran de création/modification d'une séance.
  *
- * @param viewModel ViewModel permet d'ajouter le nouvel exercice.
- * @param onSaveSuccess Action a effectuer lorsque le bouton est appuyer.
+ * @param viewModel ViewModel permettant de charger et sauvegarder la séance.
+ * @param searchViewModel ViewModel de la recherche d'exercices MoveBase.
+ * @param isEditing Indique si l'écran modifie une séance existante.
+ * @param onSaveSuccess Action à effectuer une fois la séance enregistrée.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormScreen(
     viewModel: SessionExerciseViewModel = viewModel(),
+    searchViewModel: ExerciseSearchViewModel = viewModel(),
+    isEditing: Boolean = false,
     onSaveSuccess: () -> Unit = {}
 ){
-    FormContent(
-        onSave = { exercise ->
-            viewModel.addSession(exercise)
-            onSaveSuccess()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val searchState by searchViewModel.uiState.collectAsStateWithLifecycle()
+
+    if (uiState.isLoading) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
         }
-    )
+    } else {
+        FormContent(
+            uiState = uiState,
+            searchState = searchState,
+            isEditing = isEditing,
+            onQueryChange = searchViewModel::onQueryChange,
+            onSearchClick = searchViewModel::searchExercises,
+            onExerciseSelected = { exercise ->
+                viewModel.addExercise(exercise)
+                searchViewModel.reset()
+            },
+            onSetsChange = viewModel::updateSets,
+            onRepsChange = viewModel::updateReps,
+            onLoadChange = viewModel::updateLoad,
+            onRemoveExercise = viewModel::removeExercise,
+            onSave = { exercise -> viewModel.saveSession(exercise, onSaveSuccess) }
+        )
+    }
 }
 
 /**
- * Formulaire de création d'un nouvel exercice.
+ * Formulaire de création/modification d'une séance. En musculation, il
+ * permet aussi d'ajouter des exercices MoveBase et de préciser leurs séries,
+ * répétitions et charge.
  *
- * @param onSave Action à effectuer avec l'exercice créé lorsque le bouton est appuyé.
+ * @param uiState État du formulaire (séance chargée et exercices ajoutés).
+ * @param searchState État de la recherche MoveBase.
+ * @param isEditing Indique si le formulaire modifie une séance existante.
+ * @param onQueryChange Action à exécuter lorsque le mot-clé de recherche change.
+ * @param onSearchClick Action à exécuter pour lancer la recherche.
+ * @param onExerciseSelected Action à exécuter lors de la sélection d'un exercice MoveBase.
+ * @param onSetsChange Action à exécuter lorsque les séries d'un exercice changent.
+ * @param onRepsChange Action à exécuter lorsque les répétitions d'un exercice changent.
+ * @param onLoadChange Action à exécuter lorsque la charge d'un exercice change.
+ * @param onRemoveExercise Action à exécuter pour retirer un exercice.
+ * @param onSave Action à effectuer avec l'exercice du formulaire lorsque le bouton est appuyé.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FormContent(
+    uiState: SessionExerciseUiState,
+    searchState: ExerciseSearchUiState,
+    isEditing: Boolean,
+    onQueryChange: (String) -> Unit,
+    onSearchClick: () -> Unit,
+    onExerciseSelected: (Exercise) -> Unit,
+    onSetsChange: (Int, String) -> Unit,
+    onRepsChange: (Int, String) -> Unit,
+    onLoadChange: (Int, String) -> Unit,
+    onRemoveExercise: (Int) -> Unit,
     onSave: (Exercise) -> Unit
 ){
+    // En modification, les champs sont pré-remplis avec le 1er exercice de la séance
+    val initial = uiState.exercise
 
-    var newTitle by rememberSaveable { mutableStateOf("") }
-    var newExerciseType by rememberSaveable { mutableStateOf(TypeActivity.COURSE) }
-    var newLocation by rememberSaveable { mutableStateOf("") }
-    var newNote by rememberSaveable { mutableStateOf("") }
-    var newOutsideField by rememberSaveable { mutableStateOf(false) }
-    var newIntensity by rememberSaveable { mutableIntStateOf(0) }
+    var newTitle by rememberSaveable { mutableStateOf(initial?.title ?: "") }
+    var newExerciseType by rememberSaveable { mutableStateOf(initial?.type ?: TypeActivity.COURSE) }
+    var newLocation by rememberSaveable { mutableStateOf(initial?.place ?: "") }
+    var newNote by rememberSaveable { mutableStateOf(initial?.note ?: "") }
+    var newOutsideField by rememberSaveable { mutableStateOf(initial?.isOutside ?: false) }
+    var newIntensity by rememberSaveable { mutableIntStateOf(initial?.intensity ?: 0) }
+    var showSearch by rememberSaveable { mutableStateOf(false) }
+    val isMusculation = newExerciseType == TypeActivity.MUSCILATION
 
     val isTitleTooShort = newTitle.isNotEmpty() && newTitle.length < minCharTitle
-    val isLocationEmpty = newLocation.isEmpty()
+    // L'erreur du lieu s'affiche seulement après une tentative de sauvegarde
+    var triedToSave by rememberSaveable { mutableStateOf(false) }
+    val isLocationEmpty = triedToSave && newLocation.isEmpty()
 
-    val isFormValide = newTitle.length >= minCharTitle && newLocation.isNotEmpty()
+    val isFormValide = newTitle.length >= minCharTitle &&
+        (!isMusculation || uiState.areExercisesValid)
 
     Surface{
         Scaffold(
             topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.title_page)) },
+                title = { Text(stringResource(if (isEditing) R.string.title_edit_page else R.string.title_page)) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -102,6 +163,7 @@ private fun FormContent(
                 Column(modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)) {
                     OutlinedTextField(
@@ -174,10 +236,61 @@ private fun FormContent(
                         shape = RoundedCornerShape(10.dp)
                     )
 
+                    // Champs et fonctionnalités propres aux séances de musculation
+                    if (isMusculation) {
+                        Text(
+                            stringResource(R.string.title_exercises),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                        )
+                        uiState.exercises.forEachIndexed { index, input ->
+                            SessionExerciseItem(
+                                input = input,
+                                onSetsChange = { onSetsChange(index, it) },
+                                onRepsChange = { onRepsChange(index, it) },
+                                onLoadChange = { onLoadChange(index, it) },
+                                onRemoveClick = { onRemoveExercise(index) },
+                                modifier = Modifier.padding(vertical = 4.dp)
+                            )
+                        }
+                        if (showSearch) {
+                            ExerciseSearchBar(
+                                query = searchState.query,
+                                isSearching = searchState.isSearching,
+                                error = searchState.error,
+                                results = searchState.results,
+                                onQueryChange = onQueryChange,
+                                onSearchClick = onSearchClick,
+                                onExerciseSelected = {
+                                    onExerciseSelected(it)
+                                    showSearch = false
+                                },
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        } else {
+                            Button(
+                                onClick = { showSearch = true },
+                                modifier = Modifier.padding(top = 8.dp)
+                            ) {
+                                Text(stringResource(R.string.txt_btn_add_exercise))
+                            }
+                        }
+                    }
+
+                    if (uiState.error != null) {
+                        Text(
+                            text = uiState.error,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+
                     BtnSave(
                         enabled = isFormValide
 
                     ) {
+                        triedToSave = true
+                        if (newLocation.isEmpty()) return@BtnSave
                         val exerciseCreated = Exercise(
                             0,
                             newTitle,
@@ -203,6 +316,18 @@ private fun FormContent(
 @Composable
 fun FormScreenPreview(){
     Mobile2TP1Theme() {
-        FormContent(onSave = {})
+        FormContent(
+            uiState = SessionExerciseUiState(),
+            searchState = ExerciseSearchUiState(),
+            isEditing = false,
+            onQueryChange = {},
+            onSearchClick = {},
+            onExerciseSelected = {},
+            onSetsChange = { _, _ -> },
+            onRepsChange = { _, _ -> },
+            onLoadChange = { _, _ -> },
+            onRemoveExercise = {},
+            onSave = {}
+        )
     }
 }

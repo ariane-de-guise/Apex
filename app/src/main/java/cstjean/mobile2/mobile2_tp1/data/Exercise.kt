@@ -26,6 +26,7 @@ package cstjean.mobile2.mobile2_tp1.data
  * @property sets Nombre de séries.
  * @property reps Nombre de répétitions.
  * @property load Charge utilisée (en kg).
+ * @property completed Indique si l'exercice a été fait pendant la séance.
  */
 data class Exercise(
     val id: Int = 0,
@@ -47,4 +48,5 @@ data class Exercise(
     val sets: Int? = null,
     val reps: Int? = null,
     val load: Double? = null,
+    val completed: Boolean = false,
 )

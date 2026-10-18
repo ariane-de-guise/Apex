@@ -33,7 +33,8 @@ fun ExerciseEntity.toModel(): Exercise = Exercise(
     gifUrl = gifUrl,
     sets = sets,
     reps = reps,
-    load = load
+    load = load,
+    completed = completed
 )
 
 fun Exercise.toEntity(sessionId: Int): ExerciseEntity = ExerciseEntity(
@@ -56,7 +57,8 @@ fun Exercise.toEntity(sessionId: Int): ExerciseEntity = ExerciseEntity(
     gifUrl = gifUrl,
     sets = sets,
     reps = reps,
-    load = load
+    load = load,
+    completed = completed
 )
 
 // Mapper : Convertit le DTO réseau vers l'objet du modèle

@@ -46,5 +46,16 @@
     <string name="error_place">*Le lieu est obligatoire.</string>
     <string name="title_outside">Activité extérieure</string>
     <string name="title_note">Notes/Consignes</string>
+    <string name="txt_sets_reps_load">%1$d séries × %2$d répétitions · %3$s kg</string>
+    <string name="title_edit_page">Modifier la séance</string>
+    <string name="txt_edit_content_description">Modifier la séance</string>
+    <string name="title_exercises">Exercices</string>
+    <string name="txt_btn_add_exercise">Ajouter un exercice</string>
+    <string name="txt_search_exercise">Rechercher un exercice (ex. : squat)</string>
+    <string name="txt_search_content_description">Lancer la recherche</string>
+    <string name="txt_sets">Séries</string>
+    <string name="txt_reps">Répétitions</string>
+    <string name="txt_load">Charge (kg)</string>
+    <string name="txt_remove_exercise_content_description">Retirer l\'exercice</string>
 
 </resources>

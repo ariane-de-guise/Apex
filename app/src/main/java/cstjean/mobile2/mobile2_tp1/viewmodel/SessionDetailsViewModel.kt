@@ -27,10 +27,6 @@ class SessionDetailsViewModel(
     val uiState =
         _uiState.asStateFlow()
 
-    init {
-        loadSession()
-    }
-
     /** Supprime la séance affichée. */
     fun deleteSession() {
         viewModelScope.launch {
@@ -52,8 +48,11 @@ class SessionDetailsViewModel(
         }
     }
 
-    /** Charge la séance depuis le repository à partir de [idSession]. */
-    private fun loadSession() {
+    /**
+     * Charge la séance depuis le repository à partir de [idSession]. Appelé à
+     * l'entrée sur l'écran (y compris au retour de la modification).
+     */
+    fun loadSession() {
 
         viewModelScope.launch {
 

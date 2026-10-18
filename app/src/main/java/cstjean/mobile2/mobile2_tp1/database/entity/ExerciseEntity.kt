@@ -1,5 +1,6 @@
 package cstjean.mobile2.mobile2_tp1.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -48,5 +49,8 @@ data class ExerciseEntity(
     // Informations propres à la séance
     val sets: Int?,
     val reps: Int?,
-    val load: Double?
+    val load: Double?,
+    // Nouvelle colonne (version 2)
+    @ColumnInfo(defaultValue = "0")
+    val completed: Boolean = false
 )

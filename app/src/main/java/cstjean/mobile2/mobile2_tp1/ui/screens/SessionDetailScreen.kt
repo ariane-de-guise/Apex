@@ -3,8 +3,12 @@ package cstjean.mobile2.mobile2_tp1.ui.screens
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -12,16 +16,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
@@ -43,6 +50,7 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
  * @param modifier Modificateur appliqué à l'écran.
  * @param viewModel ViewModel fournissant les détails de la séance.
  * @param onBackClick Action à exécuter pour revenir à l'écran précédent.
+ * @param onEditClick Action à exécuter pour modifier la séance.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,9 +58,15 @@ fun SessionDetailScreen(
     idSession: Int?,
     modifier: Modifier = Modifier,
     viewModel: SessionDetailsViewModel,
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    onEditClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.loadSession()
+    }
+
     val session = uiState.session
     var completed by rememberSaveable(session?.id) {
         mutableStateOf(session?.completed ?: false)
@@ -64,6 +78,12 @@ fun SessionDetailScreen(
                 TopAppBar(
                     title = { Text(session?.firstExercise?.title.orEmpty()) },
                     actions = {
+                        IconButton(onClick = onEditClick) {
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = stringResource(R.string.txt_edit_content_description)
+                            )
+                        }
                         DeleteSessionAction(
                             onDelete = {
                                 viewModel.deleteSession()

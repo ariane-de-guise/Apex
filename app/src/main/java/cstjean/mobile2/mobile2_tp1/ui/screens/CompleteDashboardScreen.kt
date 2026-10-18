@@ -31,23 +31,19 @@ import cstjean.mobile2.mobile2_tp1.ui.components.DashboardContent
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
- * Écran du tableau de bord affichant un résumé des séances (compteur,
- * progression) ainsi que la prochaine séance à effectuer.
+ * Écran du tableau de bord affichant le compteur de séances complétées et
+ * la liste de toutes les séances.
  *
  * @param modifier Modificateur appliqué à l'écran.
  * @param viewModel ViewModel fournissant les données des séances.
- * @param onNextSessionClick Action à exécuter lors d'un clic sur la prochaine séance.
- * @param onAllExercisesClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
- * @param onCreateSessionClick Action à exécuter lors d'un clic sur le bouton "Créer une séance".
+ * @param onSessionClick Action à exécuter lors d'un clic sur une séance.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CompleteDashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: SessionViewModel = viewModel(),
-    onNextSessionClick: (Session) -> Unit = { },
-    onAllExercisesClick: () -> Unit = {},
-    onCreateSessionClick: () -> Unit = {}
+    onSessionClick: (Session) -> Unit = { }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -100,10 +96,8 @@ fun CompleteDashboardScreen(
                 if (!uiState.isLoading && uiState.sessions.isNotEmpty()) {
                     DashboardContent(
                         sessions = uiState.sessions,
-                        nextSession = uiState.nextSession,
-                        onNextSessionClick = onNextSessionClick,
-                        onAllExercisesClick = onAllExercisesClick,
-                        onCreateSessionClick = onCreateSessionClick
+                        onSessionClick = onSessionClick,
+                        onFavoriteClick = viewModel::toggleFavorite
                     )
                 }
             }
@@ -127,8 +121,8 @@ fun CompleteDashboardPreview() {
         )
         DashboardContent(
             sessions = sessions,
-            nextSession = sessions.first(),
-            onNextSessionClick = {}
+            onSessionClick = {},
+            onFavoriteClick = {}
         )
     }
 }
