@@ -22,9 +22,9 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
+import cstjean.mobile2.mobile2_tp1.data.Exercise
+import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.components.CompletionSwitch
 import cstjean.mobile2.mobile2_tp1.ui.components.DeleteSessionAction
 import cstjean.mobile2.mobile2_tp1.ui.components.SessionDetailContent
@@ -49,11 +49,7 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 fun SessionDetailScreen(
     idSession: Int,
     modifier: Modifier = Modifier,
-    viewModel: SessionDetailsViewModel = viewModel(
-        factory = viewModelFactory {
-            initializer { SessionDetailsViewModel(idSession = idSession) }
-        }
-    ),
+    viewModel: SessionDetailsViewModel,
     onBackClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -66,7 +62,7 @@ fun SessionDetailScreen(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(session?.training?.title.orEmpty()) },
+                    title = { Text(session?.firstExercise?.title.orEmpty()) },
                     actions = {
                         DeleteSessionAction(
                             onDelete = {
@@ -128,6 +124,6 @@ fun SessionDetailScreen(
 @Composable
 fun SessionDetailScreenPreview() {
     Mobile2TP1Theme {
-        SessionDetailScreen(idSession = 1)
+        SessionDetailContent(Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))))
     }
 }

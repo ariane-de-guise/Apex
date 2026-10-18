@@ -3,7 +3,6 @@ package cstjean.mobile2.mobile2_tp1.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,10 +18,10 @@ import kotlinx.coroutines.launch
  * @property repository Source de données utilisée pour charger les séances.
  */
 class SessionViewModel(
-    private val repository: ISessionRepository = FakeSessionRepository()
+    private val repository: ISessionRepository
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(SessionUiState())
+    private val _uiState = MutableStateFlow(SessionUiState(isLoading = true))
     val uiState: StateFlow<SessionUiState> = _uiState.asStateFlow()
 
     /**

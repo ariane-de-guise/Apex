@@ -20,8 +20,9 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
@@ -53,11 +54,11 @@ fun SessionListItemCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = session.training.title,
+                    text = session.firstExercise?.title.orEmpty(),
                     style = MaterialTheme.typography.titleMedium
                 )
-                Text(text = session.training.type.display)
-                Text(text = session.training.place)
+                Text(text = session.firstExercise?.type?.display.orEmpty())
+                Text(text = session.firstExercise?.place.orEmpty())
             }
             IconButton(onClick = { onFavoriteClick(session) }) {
                 Icon(
@@ -84,7 +85,7 @@ fun SessionListItemCard(
 fun SessionListItemCardPreview() {
     Mobile2TP1Theme {
         SessionListItemCard(
-            session = FakeSessionData.fullList.first(),
+            session = Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))),
             onClick = {},
             onFavoriteClick = {}
         )

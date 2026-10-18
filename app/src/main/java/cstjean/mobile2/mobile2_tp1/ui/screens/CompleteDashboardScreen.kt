@@ -24,7 +24,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.components.DashboardContent
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
@@ -35,7 +37,7 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
  * @param modifier Modificateur appliqué à l'écran.
  * @param viewModel ViewModel fournissant les données des séances.
  * @param onNextSessionClick Action à exécuter lors d'un clic sur la prochaine séance.
- * @param onAllTrainingsClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
+ * @param onAllExercisesClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
  * @param onCreateSessionClick Action à exécuter lors d'un clic sur le bouton "Créer une séance".
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,7 +46,7 @@ fun CompleteDashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: SessionViewModel = viewModel(),
     onNextSessionClick: (Session) -> Unit = { },
-    onAllTrainingsClick: () -> Unit = {},
+    onAllExercisesClick: () -> Unit = {},
     onCreateSessionClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -86,12 +88,22 @@ fun CompleteDashboardScreen(
                             .padding(top = 16.dp)
                     )
                 }
+                if (!uiState.isLoading && uiState.error == null && uiState.sessions.isEmpty()) {
+                    Text(
+                        stringResource(R.string.txt_no_session),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(top = 16.dp)
+                    )
+                }
                 if (!uiState.isLoading && uiState.sessions.isNotEmpty()) {
                     DashboardContent(
                         sessions = uiState.sessions,
                         nextSession = uiState.nextSession,
                         onNextSessionClick = onNextSessionClick,
-                        onAllTrainingsClick = onAllTrainingsClick,
+                        onAllExercisesClick = onAllExercisesClick,
                         onCreateSessionClick = onCreateSessionClick
                     )
                 }
@@ -109,6 +121,15 @@ fun CompleteDashboardScreen(
 @Composable
 fun CompleteDashboardPreview() {
     Mobile2TP1Theme() {
-        CompleteDashboardScreen()
+        val sessions = listOf(
+            Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))),
+            Session(2, true, exercises = listOf(Exercise(2, "Haltérophilie", TypeActivity.MUSCILATION, "Gym", false, 8, "8.0"))),
+            Session(3, false, exercises = listOf(Exercise(3, "Nage synchronisée", TypeActivity.NATATION, "Piscine", false, 3, "9.0"))),
+        )
+        DashboardContent(
+            sessions = sessions,
+            nextSession = sessions.first(),
+            onNextSessionClick = {}
+        )
     }
 }

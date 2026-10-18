@@ -16,8 +16,9 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
@@ -30,7 +31,7 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
  * @param nextSession Prochaine séance non complétée à afficher, ou `null`.
  * @param modifier Modificateur appliqué au contenu.
  * @param onNextSessionClick Action à exécuter lors d'un clic sur la prochaine séance.
- * @param onAllTrainingsClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
+ * @param onAllExercisesClick Action à exécuter lors d'un clic sur le lien "Tous les entraînements".
  * @param onCreateSessionClick Action à exécuter lors d'un clic sur le bouton "Créer une séance".
  */
 @Composable
@@ -39,7 +40,7 @@ fun DashboardContent(
     nextSession: Session?,
     modifier: Modifier = Modifier,
     onNextSessionClick: (Session) -> Unit,
-    onAllTrainingsClick: () -> Unit = {},
+    onAllExercisesClick: () -> Unit = {},
     onCreateSessionClick: () -> Unit = {}
 ) {
     Column(
@@ -73,7 +74,7 @@ fun DashboardContent(
             ) {
                 Text(stringResource(R.string.txt_btn_create_session))
             }
-            TextButton(onClick = onAllTrainingsClick) {
+            TextButton(onClick = onAllExercisesClick) {
                 Text(stringResource(R.string.txt_all_trainings_link))
             }
         }
@@ -90,7 +91,11 @@ fun DashboardContent(
 fun CompleteDashboardPreview() {
     Mobile2TP1Theme {
         DashboardContent(
-            sessions = FakeSessionData.fullList,
+            sessions = listOf(
+                Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))),
+                Session(2, true, exercises = listOf(Exercise(2, "Haltérophilie", TypeActivity.MUSCILATION, "Gym", false, 8, "8.0"))),
+                Session(3, false, exercises = listOf(Exercise(3, "Nage synchronisée", TypeActivity.NATATION, "Piscine", false, 3, "9.0"))),
+            ),
             nextSession = null,
             onNextSessionClick = {}
         )

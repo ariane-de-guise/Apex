@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.components.SessionFilterChips
@@ -174,6 +175,19 @@ private fun SessionListContent(
 @Composable
 fun SessionListScreenPreview() {
     Mobile2TP1Theme {
-        SessionListScreen()
+        SessionListContent(
+            uiState = SessionListUiState(
+                sessions = listOf(
+                    Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))),
+                    Session(2, true, exercises = listOf(Exercise(2, "Haltérophilie", TypeActivity.MUSCILATION, "Gym", false, 8, "8.0"))),
+                    Session(3, false, exercises = listOf(Exercise(3, "Nage synchronisée", TypeActivity.NATATION, "Piscine", false, 3, "9.0"))),
+                )
+            ),
+            onSearchQueryChange = {},
+            onFavoritesOnlyChange = {},
+            onTypeSelected = {},
+            onSessionClick = {},
+            onFavoriteClick = {}
+        )
     }
 }
