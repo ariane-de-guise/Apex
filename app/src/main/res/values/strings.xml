@@ -17,6 +17,7 @@
     <string name="txt_delete_cancel">Annuler</string>
     <string name="txt_btn_create_session">Créer une séance</string>
     <string name="txt_no_upcoming_session">Aucune séance à venir</string>
+    <string name="txt_no_session">Aucune séance enregistrée</string>
     <string name="txt_all_trainings_link">Tous les entraînements</string>
     <string name="txt_title_next_session">Prochaine séance</string>
     <string name="txt_title_dashboard">Tableau de bord</string>

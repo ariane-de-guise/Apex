@@ -18,6 +18,6 @@ object DashboardRoute
 @Serializable
 object SessionListRoute
 
-/** Route vers l'écran de création d'un entrainement. */
+/** Route vers l'écran de création d'un exercice. */
 @Serializable
-object CreateTrainingRoute
+object CreateExerciseRoute

@@ -27,8 +27,8 @@ data class SessionListUiState(
      */
     val filteredSessions: List<Session>
         get() = sessions.filter { session ->
-            session.training.title.contains(searchQuery, ignoreCase = true) &&
+            session.exercises.any { it.title.contains(searchQuery, ignoreCase = true) } &&
                 (!favoritesOnly || session.isFavorite) &&
-                (selectedType == null || session.training.type == selectedType)
+                (selectedType == null || session.exercises.any { it.type == selectedType })
         }
 }

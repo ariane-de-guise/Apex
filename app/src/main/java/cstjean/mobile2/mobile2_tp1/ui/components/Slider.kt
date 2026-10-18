@@ -14,7 +14,7 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import kotlin.math.roundToInt
 
 /**
- * Slider pour choisir l'intensité de l'entrainement. Puis elle affiche l'intensité choisi.
+ * Slider pour choisir l'intensité de l'exercice. Puis elle affiche l'intensité choisi.
  *
  * @param intensity Choix de l'intensité.
  * @param onIntensityChange Action à exécuter lorsque le curseur de l'intensité change.

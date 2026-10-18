@@ -19,7 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.data.Training
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
@@ -60,27 +60,28 @@ fun DetailField(label: String, value: String, modifier: Modifier = Modifier) {
  */
 @Composable
 fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
+    val exercise = session.firstExercise
     Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(16.dp)
     ) {
         Text(
-            text = session.training.title,
+            text = exercise?.title.orEmpty(),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 8.dp)
         )
-        DetailField(stringResource(R.string.txt_type_card), session.training.type.display)
+        DetailField(stringResource(R.string.txt_type_card), exercise?.type?.display.orEmpty())
         DetailField(
             stringResource(R.string.txt_place_card),
-            session.training.place + " (" +
-                    stringResource(if (session.training.isOutside) R.string.txt_outside else R.string.txt_inside) +
+            exercise?.place.orEmpty() + " (" +
+                    stringResource(if (exercise?.isOutside == true) R.string.txt_outside else R.string.txt_inside) +
                     ")"
         )
         DetailField(
             stringResource(R.string.txt_intensity_card),
-            stringResource(R.string.txt_intensity_value, session.training.intensity)
+            stringResource(R.string.txt_intensity_value, exercise?.intensity ?: 0)
         )
         Card(
             modifier = Modifier
@@ -98,7 +99,7 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = session.training.note,
+                    text = exercise?.note.orEmpty(),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -107,7 +108,7 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
 }
 
 @Preview(
-    name = "Details of a training session"
+    name = "Details of an exercise session"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
@@ -116,17 +117,18 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
 fun SessionDetailContentPreview() {
     Mobile2TP1Theme {
         SessionDetailContent(
-            Session(1,
-                Training(
-                    1,
-                    "Course à pied",
-                    TypeActivity.COURSE,
-                    "Parc",
-                    true,
-                    7,
-                    "Bien s'échauffer avant de partir."
-                ),
-                false
+            Session(1, false,
+                exercises = listOf(
+                    Exercise(
+                        1,
+                        "Course à pied",
+                        TypeActivity.COURSE,
+                        "Parc",
+                        true,
+                        7,
+                        "Bien s'échauffer avant de partir."
+                    )
+                )
             )
         )
     }
