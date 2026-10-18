@@ -21,16 +21,22 @@ import cstjean.mobile2.mobile2_tp1.ui.components.AppBottomNavigationBar
 import cstjean.mobile2.mobile2_tp1.ui.components.BottomNavDestination
 import cstjean.mobile2.mobile2_tp1.ui.navigation.CreateExerciseRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DashboardRoute
+import cstjean.mobile2.mobile2_tp1.ui.navigation.EditSessionRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.NextSessionRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.SessionListRoute
+import cstjean.mobile2.mobile2_tp1.ui.navigation.WorkoutRoute
 import cstjean.mobile2.mobile2_tp1.ui.screens.CompleteDashboardScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.FormScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.SessionDetailScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.SessionListScreen
+import cstjean.mobile2.mobile2_tp1.ui.screens.WorkoutScreen
+import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionListViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
+import cstjean.mobile2.mobile2_tp1.viewmodel.WorkoutViewModel
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 
 
 /**
@@ -111,23 +117,22 @@ private fun Mobile2Tp1NavHost(
                 viewModel = viewModel(factory = viewModelFactory {
                     initializer { SessionViewModel(repository) }
                 }),
-                onNextSessionClick = { session ->
-                    navController.navigate(
-                        NextSessionRoute(
-                            idSession = session.id
-                        )
-                    )
-                },
-                onAllExercisesClick = {
-                    navController.navigate(SessionListRoute) {
-                        launchSingleTop = true
-                    }
-                },
-                onCreateSessionClick = {
-                    navController.navigate(CreateExerciseRoute) {
-                        launchSingleTop = true
+                onSessionClick = { session ->
+                    // Musculation : écran pour cocher les exercices; sinon, la fiche détaillée
+                    if (session.firstExercise?.type == TypeActivity.MUSCILATION) {
+                        navController.navigate(WorkoutRoute(idSession = session.id))
+                    } else {
+                        navController.navigate(NextSessionRoute(idSession = session.id))
                     }
                 }
+            )
+        }
+        composable<WorkoutRoute> { backStackEntry ->
+            val route: WorkoutRoute = backStackEntry.toRoute()
+            WorkoutScreen(
+                viewModel = viewModel(factory = viewModelFactory {
+                    initializer { WorkoutViewModel(repository, route.idSession) }
+                })
             )
         }
         composable<NextSessionRoute> { backStackEntry ->
@@ -137,7 +142,21 @@ private fun Mobile2Tp1NavHost(
                     initializer { SessionDetailsViewModel(repository, route.idSession) }
                 }),
                 idSession = route.idSession,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() },
+                onEditClick = { navController.navigate(EditSessionRoute(idSession = route.idSession)) }
+            )
+        }
+        composable<EditSessionRoute> { backStackEntry ->
+            val route: EditSessionRoute = backStackEntry.toRoute()
+            FormScreen(
+                viewModel = viewModel(factory = viewModelFactory {
+                    initializer { SessionExerciseViewModel(repository, route.idSession) }
+                }),
+                searchViewModel = viewModel(factory = viewModelFactory {
+                    initializer { ExerciseSearchViewModel(repository) }
+                }),
+                isEditing = true,
+                onSaveSuccess = { navController.popBackStack() }
             )
         }
         composable<SessionListRoute> {
@@ -161,6 +180,9 @@ private fun Mobile2Tp1NavHost(
             FormScreen(
                 viewModel = viewModel(factory = viewModelFactory {
                     initializer { SessionExerciseViewModel(repository) }
+                }),
+                searchViewModel = viewModel(factory = viewModelFactory {
+                    initializer { ExerciseSearchViewModel(repository) }
                 }),
                 onSaveSuccess = {
                     navController.popBackStack()

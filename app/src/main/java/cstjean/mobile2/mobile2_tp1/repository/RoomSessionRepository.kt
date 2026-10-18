@@ -27,6 +27,9 @@ class RoomSessionRepository(
     override fun observeSessions(): Flow<List<Session>> =
         sessionDao.observeSessionsWithExercises().map { sessions -> sessions.map { it.toModel() } }
 
+    override fun observeSession(id: Int): Flow<Session?> =
+        sessionDao.observeSessionWithExercises(id).map { it?.toModel() }
+
     override suspend fun findSession(id: Int): Session? =
         sessionDao.getSessionWithExercises(id)?.toModel()
 
@@ -38,11 +41,28 @@ class RoomSessionRepository(
     override suspend fun updateCompletion(id: Int, completed: Boolean) =
         sessionDao.updateCompletion(id, completed)
 
-    override suspend fun addSession(exercise: Exercise) {
-        // La séance et son exercice sont enregistrés dans une seule transaction.
+    override suspend fun addSession(exercises: List<Exercise>) {
+        // La séance et ses exercices sont enregistrés dans une seule transaction.
         database.withTransaction {
             val sessionId = sessionDao.insertSession(SessionEntity()).toInt()
-            exerciseDao.insertExercise(exercise.toEntity(sessionId))
+            exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(sessionId)) }
+        }
+    }
+
+    override suspend fun updateSession(id: Int, exercises: List<Exercise>) {
+        // Les anciens exercices sont remplacés par les nouveaux dans une seule transaction.
+        database.withTransaction {
+            exerciseDao.deleteExercisesForSession(id)
+            exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(id)) }
+        }
+    }
+
+    override suspend fun updateExerciseCompletion(sessionId: Int, exerciseId: Int, completed: Boolean) {
+        database.withTransaction {
+            exerciseDao.updateCompletion(exerciseId, completed)
+            // Le 1er exercice contient les champs du formulaire : seuls les suivants se cochent
+            val exercises = sessionDao.getSessionWithExercises(sessionId)?.toModel()?.exercises.orEmpty().drop(1)
+            sessionDao.updateCompletion(sessionId, exercises.all { it.completed })
         }
     }
 

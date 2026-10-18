@@ -25,6 +25,14 @@ interface ISessionRepository {
     fun observeSessions(): Flow<List<Session>>
 
     /**
+     * Observe une séance (avec ses exercices) sous forme de flux continu.
+     *
+     * @param id Identifiant de la séance observée.
+     * @return Un [Flow] émettant la séance à chaque mise à jour.
+     */
+    fun observeSession(id: Int): Flow<Session?>
+
+    /**
      * Recherche une séance à partir de son identifiant.
      *
      * @param id Identifiant de la séance recherchée.
@@ -55,11 +63,29 @@ interface ISessionRepository {
     suspend fun updateCompletion(id: Int, completed: Boolean)
 
     /**
-     * Crée une nouvelle séance contenant un premier exercice.
+     * Crée une nouvelle séance avec ses exercices.
      *
-     * @param exercise Exercice de la nouvelle séance.
+     * @param exercises Exercices de la nouvelle séance (le premier contient les champs du formulaire).
      */
-    suspend fun addSession(exercise: Exercise)
+    suspend fun addSession(exercises: List<Exercise>)
+
+    /**
+     * Remplace les exercices d'une séance existante.
+     *
+     * @param id Identifiant de la séance à modifier.
+     * @param exercises Nouveaux exercices de la séance.
+     */
+    suspend fun updateSession(id: Int, exercises: List<Exercise>)
+
+    /**
+     * Coche ou décoche un exercice d'une séance. La séance est complétée
+     * lorsque tous ses exercices MoveBase sont cochés.
+     *
+     * @param sessionId Identifiant de la séance.
+     * @param exerciseId Identifiant de l'exercice.
+     * @param completed Nouveau statut de l'exercice.
+     */
+    suspend fun updateExerciseCompletion(sessionId: Int, exerciseId: Int, completed: Boolean)
 
     /**
      * Recherche des exercices dans le catalogue MoveBase (résultats en français).

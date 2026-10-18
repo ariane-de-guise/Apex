@@ -10,6 +10,14 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class NextSessionRoute(val idSession: Int)
 
+/**
+ * Route vers l'écran où l'on coche les exercices d'une séance de musculation.
+ *
+ * @property idSession Identifiant de la séance.
+ */
+@Serializable
+data class WorkoutRoute(val idSession: Int)
+
 /** Route vers l'écran du tableau de bord (écran de démarrage de l'application). */
 @Serializable
 object DashboardRoute
@@ -17,6 +25,14 @@ object DashboardRoute
 /** Route vers l'écran de liste et de recherche des séances. */
 @Serializable
 object SessionListRoute
+
+/**
+ * Route vers l'écran de modification d'une séance.
+ *
+ * @property idSession Identifiant de la séance à modifier.
+ */
+@Serializable
+data class EditSessionRoute(val idSession: Int)
 
 /** Route vers l'écran de création d'un exercice. */
 @Serializable

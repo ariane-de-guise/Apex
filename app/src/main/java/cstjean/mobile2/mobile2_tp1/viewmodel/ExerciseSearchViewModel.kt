@@ -50,4 +50,9 @@ class ExerciseSearchViewModel(
     fun clearError() {
         _uiState.update { it.copy(error = null) }
     }
+
+    /** Réinitialise la recherche (mot-clé, résultats et erreur). */
+    fun reset() {
+        _uiState.value = ExerciseSearchUiState()
+    }
 }
