@@ -28,8 +28,9 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionData
+import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
@@ -89,7 +90,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_title_card) + session.training.title,
+                        text = stringResource(R.string.txt_title_card) + session.firstExercise?.title.orEmpty(),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -100,7 +101,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_type_card) + session.training.type.display,
+                        text = stringResource(R.string.txt_type_card) + session.firstExercise?.type?.display.orEmpty(),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -111,7 +112,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_place_card) + session.training.place,
+                        text = stringResource(R.string.txt_place_card) + session.firstExercise?.place.orEmpty(),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -122,7 +123,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_intensity_card) + session.training.intensity,
+                        text = stringResource(R.string.txt_intensity_card) + (session.firstExercise?.intensity ?: 0),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -154,7 +155,7 @@ fun NextSessionCard(
 )
 @Composable
 fun NextSessionCardPreview() {
-    val nextSession = FakeSessionData.fullList.first()
+    val nextSession = Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0")))
     Mobile2TP1Theme() {
         NextSessionCard(
             session = nextSession,

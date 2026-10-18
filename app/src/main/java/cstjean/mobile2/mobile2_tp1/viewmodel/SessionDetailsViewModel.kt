@@ -2,7 +2,6 @@ package cstjean.mobile2.mobile2_tp1.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cstjean.mobile2.mobile2_tp1.repository.FakeSessionRepository
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,7 +17,7 @@ import kotlinx.coroutines.launch
  * @property idSession Identifiant de la séance à afficher.
  */
 class SessionDetailsViewModel(
-    private val repository: ISessionRepository = FakeSessionRepository(),
+    private val repository: ISessionRepository,
     private val idSession: Int
 ) : ViewModel() {
 

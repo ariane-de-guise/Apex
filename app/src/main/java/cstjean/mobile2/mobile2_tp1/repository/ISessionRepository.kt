@@ -1,7 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.repository
 
+import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
-import cstjean.mobile2.mobile2_tp1.data.Training
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -55,9 +55,18 @@ interface ISessionRepository {
     suspend fun updateCompletion(id: Int, completed: Boolean)
 
     /**
-     * Ajouter un nouvel entrainement
+     * Crée une nouvelle séance contenant un premier exercice.
      *
-     * @param training
+     * @param exercise Exercice de la nouvelle séance.
      */
-    suspend fun addTraining(training: Training)
+    suspend fun addSession(exercise: Exercise)
+
+    /**
+     * Recherche des exercices dans le catalogue MoveBase (résultats en français).
+     *
+     * @param keyword Mot-clé fourni par l'utilisateur.
+     * @param apiKey Clé RapidAPI.
+     * @return Les exercices trouvés, ou un échec (ex. : absence de connexion).
+     */
+    suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>>
 }

@@ -1,33 +1,36 @@
 package cstjean.mobile2.mobile2_tp1.database
 
 import android.content.Context
-import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import cstjean.mobile2.mobile2_tp1.database.dao.ExerciseDao
 import cstjean.mobile2.mobile2_tp1.database.dao.SessionDao
+import cstjean.mobile2.mobile2_tp1.database.entity.ExerciseEntity
 import cstjean.mobile2.mobile2_tp1.database.entity.SessionEntity
 
 @Database(
-    entities = [SessionEntity::class],
+    entities = [SessionEntity::class, ExerciseEntity::class],
     version = 1,
     exportSchema = true
 )
-@TypeConverters(SessionTypeConverters::class)
-abstract class SessionDatabase : RoomDatabase() {
+@TypeConverters(Converters::class)
+abstract class AppDatabase : RoomDatabase() {
 
     abstract fun sessionDao(): SessionDao
+    abstract fun exerciseDao(): ExerciseDao
+
     companion object {
         @Volatile
-        private var INSTANCE: SessionDatabase? = null
+        private var INSTANCE: AppDatabase? = null
 
-        fun getInstance(context: Context): SessionDatabase {
+        fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                Room.databaseBuilder(
+                INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
-                    SessionDatabase::class.java,
-                    "sessions_database.db"
+                    AppDatabase::class.java,
+                    "app_database.db"
                 ).build().also { INSTANCE = it }
             }
         }
