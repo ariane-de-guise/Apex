@@ -46,6 +46,7 @@
     <string name="error_place">*Le lieu est obligatoire.</string>
     <string name="title_outside">Activité extérieure</string>
     <string name="title_note">Notes/Consignes</string>
+    <string name="txt_no_exercise">Aucun exercice dans cette séance</string>
     <string name="txt_sets_reps_load">%1$d séries × %2$d répétitions · %3$s kg</string>
     <string name="title_edit_page">Modifier la séance</string>
     <string name="txt_edit_content_description">Modifier la séance</string>
