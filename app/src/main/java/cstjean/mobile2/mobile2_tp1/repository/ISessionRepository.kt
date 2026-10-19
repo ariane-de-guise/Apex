@@ -55,7 +55,7 @@ interface ISessionRepository {
     suspend fun toggleFavorite(id: Int)
 
     /**
-     * Met à jour le statut de complétion d'une séance.
+     * Met à jour le statut de complétion d'une séance et de tous ses exercices.
      *
      * @param id Identifiant de la séance à modifier.
      * @param completed Nouveau statut de complétion.
