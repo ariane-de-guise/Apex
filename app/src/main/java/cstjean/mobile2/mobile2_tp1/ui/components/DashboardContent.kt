@@ -1,7 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -38,44 +38,46 @@ fun DashboardContent(
     onFavoriteClick: (Session) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(16.dp),
+    // Les séances complétées n'apparaissent plus (le compteur les compte toujours)
+    val upcomingSessions = sessions.filter { !it.completed }
+    val nextSession = upcomingSessions.firstOrNull()
+
+    // Toute la page est une seule LazyColumn pour que tout défile ensemble
+    LazyColumn(
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CounterIndicator(
-            sessions,
-            modifier = Modifier.padding(0.dp, 16.dp)
-        )
-        // Les séances complétées n'apparaissent plus (le compteur les compte toujours)
-        val upcomingSessions = sessions.filter { !it.completed }
-        val nextSession = upcomingSessions.firstOrNull()
-        if (nextSession == null) {
-            Text(
-                stringResource(R.string.txt_no_upcoming_session),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-        } else {
-            NextSessionCard(
-                session = nextSession,
-                onNextSessionClick = onSessionClick
+        item {
+            CounterIndicator(
+                sessions,
+                modifier = Modifier.padding(0.dp, 16.dp)
             )
         }
-        // La prochaine séance est déjà dans la carte : la liste montre les suivantes
-        LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 16.dp)
-        ) {
-            items(upcomingSessions.drop(1), key = { it.id }) { session ->
-                SessionListItemCard(
-                    session = session,
-                    onClick = onSessionClick,
-                    onFavoriteClick = onFavoriteClick
+        item {
+            if (nextSession == null) {
+                Text(
+                    stringResource(R.string.txt_no_upcoming_session),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+            } else {
+                NextSessionCard(
+                    session = nextSession,
+                    onNextSessionClick = onSessionClick,
+                    modifier = Modifier.padding(bottom = 8.dp)
                 )
             }
+        }
+        // La prochaine séance est déjà dans la carte : la liste montre les suivantes
+        items(upcomingSessions.drop(1), key = { it.id }) { session ->
+            SessionListItemCard(
+                session = session,
+                onClick = onSessionClick,
+                onFavoriteClick = onFavoriteClick
+            )
         }
     }
 }
