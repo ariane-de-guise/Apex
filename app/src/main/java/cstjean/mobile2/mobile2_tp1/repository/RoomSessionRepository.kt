@@ -38,8 +38,13 @@ class RoomSessionRepository(
 
     override suspend fun toggleFavorite(id: Int) = sessionDao.toggleFavorite(id)
 
-    override suspend fun updateCompletion(id: Int, completed: Boolean) =
-        sessionDao.updateCompletion(id, completed)
+    override suspend fun updateCompletion(id: Int, completed: Boolean) {
+        // Cocher/décocher la séance coche/décoche aussi tous ses exercices
+        database.withTransaction {
+            sessionDao.updateCompletion(id, completed)
+            exerciseDao.updateCompletionForSession(id, completed)
+        }
+    }
 
     override suspend fun addSession(exercises: List<Exercise>) {
         // La séance et ses exercices sont enregistrés dans une seule transaction.

@@ -25,6 +25,9 @@ interface ExerciseDao {
     @Query("UPDATE exercises SET completed = :completed WHERE id = :id")
     suspend fun updateCompletion(id: Int, completed: Boolean)
 
+    @Query("UPDATE exercises SET completed = :completed WHERE sessionId = :sessionId")
+    suspend fun updateCompletionForSession(sessionId: Int, completed: Boolean)
+
     @Query("DELETE FROM exercises WHERE sessionId = :sessionId")
     suspend fun deleteExercisesForSession(sessionId: Int)
 }
