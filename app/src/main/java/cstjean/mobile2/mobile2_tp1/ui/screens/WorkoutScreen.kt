@@ -55,11 +55,23 @@ fun WorkoutScreen(viewModel: WorkoutViewModel) {
             }
         ) { innerPadding ->
             // Le 1er exercice contient les champs du formulaire : on affiche les exercices MoveBase
-            WorkoutContent(
-                exercises = session?.exercises.orEmpty().drop(1),
-                onExerciseClick = viewModel::toggleExercise,
-                modifier = Modifier.padding(innerPadding)
-            )
+            val exercises = session?.exercises.orEmpty().drop(1)
+            if (session != null && exercises.isEmpty()) {
+                Text(
+                    stringResource(R.string.txt_no_exercise),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .padding(innerPadding)
+                        .padding(16.dp)
+                )
+            } else {
+                WorkoutContent(
+                    exercises = exercises,
+                    onExerciseClick = viewModel::toggleExercise,
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
         }
     }
 }

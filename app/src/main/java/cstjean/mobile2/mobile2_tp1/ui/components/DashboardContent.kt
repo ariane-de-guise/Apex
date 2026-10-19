@@ -22,8 +22,9 @@ import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
- * Contenu principal du tableau de bord : compteur de séances complétées
- * puis la liste des séances qui ne sont pas encore complétées.
+ * Contenu principal du tableau de bord : compteur de séances complétées,
+ * carte de la prochaine séance, puis la liste des autres séances qui ne sont
+ * pas encore complétées.
  *
  * @param sessions Liste complète des séances.
  * @param onSessionClick Action à exécuter lors d'un clic sur une séance.
@@ -47,18 +48,28 @@ fun DashboardContent(
             sessions,
             modifier = Modifier.padding(0.dp, 16.dp)
         )
-        // Les séances complétées n'apparaissent plus dans la liste (le compteur les compte toujours)
+        // Les séances complétées n'apparaissent plus (le compteur les compte toujours)
         val upcomingSessions = sessions.filter { !it.completed }
-        if (upcomingSessions.isEmpty()) {
+        val nextSession = upcomingSessions.firstOrNull()
+        if (nextSession == null) {
             Text(
                 stringResource(R.string.txt_no_upcoming_session),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(vertical = 8.dp)
             )
+        } else {
+            NextSessionCard(
+                session = nextSession,
+                onNextSessionClick = onSessionClick
+            )
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(upcomingSessions, key = { it.id }) { session ->
+        // La prochaine séance est déjà dans la carte : la liste montre les suivantes
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(top = 16.dp)
+        ) {
+            items(upcomingSessions.drop(1), key = { it.id }) { session ->
                 SessionListItemCard(
                     session = session,
                     onClick = onSessionClick,
