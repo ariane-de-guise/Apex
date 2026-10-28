@@ -1,6 +1,7 @@
 package cstjean.mobile2.mobile2_tp1.viewmodel
 
 import cstjean.mobile2.mobile2_tp1.data.Exercise
+import cstjean.mobile2.mobile2_tp1.data.Session
 
 
 /**
@@ -26,13 +27,13 @@ data class ExerciseInput(
 /**
  * État de l'interface de l'écran de création/modification d'une séance.
  *
- * @property exercise Premier exercice de la séance (champs du formulaire) chargé en modification, ou null.
+ * @property session Séance chargée en modification (champs du formulaire), ou null.
  * @property exercises Exercices MoveBase ajoutés à la séance (musculation).
  * @property isLoading Indique si la séance à modifier est en cours de chargement.
  * @property error Message d'erreur à afficher.
  */
 data class SessionExerciseUiState (
-    val exercise : Exercise? = null,
+    val session: Session? = null,
     val exercises: List<ExerciseInput> = emptyList(),
     val isLoading: Boolean = false,
     val error: String? = null

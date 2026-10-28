@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Exercise
+import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import cstjean.mobile2.mobile2_tp1.ui.components.BtnSave
@@ -91,7 +92,7 @@ fun FormScreen(
             onRepsChange = viewModel::updateReps,
             onLoadChange = viewModel::updateLoad,
             onRemoveExercise = viewModel::removeExercise,
-            onSave = { exercise -> viewModel.saveSession(exercise, onSaveSuccess) }
+            onSave = { session -> viewModel.saveSession(session, onSaveSuccess) }
         )
     }
 }
@@ -111,7 +112,7 @@ fun FormScreen(
  * @param onRepsChange Action à exécuter lorsque les répétitions d'un exercice changent.
  * @param onLoadChange Action à exécuter lorsque la charge d'un exercice change.
  * @param onRemoveExercise Action à exécuter pour retirer un exercice.
- * @param onSave Action à effectuer avec l'exercice du formulaire lorsque le bouton est appuyé.
+ * @param onSave Action à effectuer avec la séance du formulaire lorsque le bouton est appuyé.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,10 +127,10 @@ private fun FormContent(
     onRepsChange: (Int, String) -> Unit,
     onLoadChange: (Int, String) -> Unit,
     onRemoveExercise: (Int) -> Unit,
-    onSave: (Exercise) -> Unit
+    onSave: (Session) -> Unit
 ){
-    // En modification, les champs sont pré-remplis avec le 1er exercice de la séance
-    val initial = uiState.exercise
+    // En modification, les champs sont pré-remplis avec la séance chargée
+    val initial = uiState.session
 
     var newTitle by rememberSaveable { mutableStateOf(initial?.title ?: "") }
     var newExerciseType by rememberSaveable { mutableStateOf(initial?.type ?: TypeActivity.COURSE) }
@@ -291,17 +292,16 @@ private fun FormContent(
                     ) {
                         triedToSave = true
                         if (newLocation.isEmpty()) return@BtnSave
-                        val exerciseCreated = Exercise(
-                            0,
-                            newTitle,
-                            newExerciseType,
-                            newLocation,
-                            newOutsideField,
-                            newIntensity,
-                            newNote
+                        onSave(
+                            Session(
+                                title = newTitle,
+                                type = newExerciseType,
+                                place = newLocation,
+                                isOutside = newOutsideField,
+                                intensity = newIntensity,
+                                note = newNote
+                            )
                         )
-                        println("Successfully created: $exerciseCreated")
-                        onSave(exerciseCreated)
                     }
                 }
 

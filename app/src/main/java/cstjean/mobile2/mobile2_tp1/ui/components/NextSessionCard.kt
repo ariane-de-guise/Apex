@@ -90,7 +90,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_title_card) + session.firstExercise?.title.orEmpty(),
+                        text = stringResource(R.string.txt_title_card) + session.title,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -101,7 +101,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_type_card) + session.firstExercise?.type?.display.orEmpty(),
+                        text = stringResource(R.string.txt_type_card) + session.type.display,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -112,7 +112,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_place_card) + session.firstExercise?.place.orEmpty(),
+                        text = stringResource(R.string.txt_place_card) + session.place,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -123,7 +123,7 @@ fun NextSessionCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = stringResource(R.string.txt_intensity_card) + (session.firstExercise?.intensity ?: 0),
+                        text = stringResource(R.string.txt_intensity_card) + session.intensity,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -155,7 +155,7 @@ fun NextSessionCard(
 )
 @Composable
 fun NextSessionCardPreview() {
-    val nextSession = Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0")))
+    val nextSession = Session(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0", false)
     Mobile2TP1Theme() {
         NextSessionCard(
             session = nextSession,

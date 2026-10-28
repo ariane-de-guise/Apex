@@ -13,7 +13,7 @@ import cstjean.mobile2.mobile2_tp1.database.entity.SessionEntity
 
 @Database(
     entities = [SessionEntity::class, ExerciseEntity::class],
-    version = 2,
+    version = 3,
     autoMigrations = [
         AutoMigration(from = 1, to = 2)
     ],
@@ -35,7 +35,10 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "app_database.db"
-                ).build().also { INSTANCE = it }
+                )
+                    .addMigrations(MIGRATION_2_3)
+                    .build()
+                    .also { INSTANCE = it }
             }
         }
     }

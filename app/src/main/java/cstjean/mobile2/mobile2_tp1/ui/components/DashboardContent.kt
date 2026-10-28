@@ -93,9 +93,9 @@ fun CompleteDashboardPreview() {
     Mobile2TP1Theme {
         DashboardContent(
             sessions = listOf(
-                Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))),
-                Session(2, true, exercises = listOf(Exercise(2, "Haltérophilie", TypeActivity.MUSCILATION, "Gym", false, 8, "8.0"))),
-                Session(3, false, exercises = listOf(Exercise(3, "Nage synchronisée", TypeActivity.NATATION, "Piscine", false, 3, "9.0"))),
+                Session(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0", false),
+                Session(2, "Haltérophilie", TypeActivity.MUSCILATION, "Gym", false, 8, "8.0", true),
+                Session(3, "Nage synchronisée", TypeActivity.NATATION, "Piscine", false, 3, "9.0", false),
             ),
             onSessionClick = {},
             onFavoriteClick = {}

@@ -1,6 +1,8 @@
 package cstjean.mobile2.mobile2_tp1.ui.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -76,7 +78,7 @@ fun SessionDetailScreen(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(session?.firstExercise?.title.orEmpty()) },
+                    title = { Text(session?.title.orEmpty()) },
                     actions = {
                         IconButton(onClick = onEditClick) {
                             Icon(
@@ -103,6 +105,7 @@ fun SessionDetailScreen(
                 modifier = modifier
                     .fillMaxWidth()
                     .padding(innerPadding)
+                    .verticalScroll(rememberScrollState())
             ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
@@ -144,6 +147,6 @@ fun SessionDetailScreen(
 @Composable
 fun SessionDetailScreenPreview() {
     Mobile2TP1Theme {
-        SessionDetailContent(Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))))
+        SessionDetailContent(Session(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0", false))
     }
 }

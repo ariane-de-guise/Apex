@@ -4,17 +4,25 @@ package cstjean.mobile2.mobile2_tp1.data
  * Représente une séance d'entraînement planifiée.
  *
  * @property id Identifiant unique de la séance.
+ * @property title Titre de la séance.
+ * @property type Type d'activité de la séance.
+ * @property place Lieu où se déroule la séance.
+ * @property isOutside Indique si la séance se déroule à l'extérieur.
+ * @property intensity Niveau d'intensité de la séance (ex. : 1 à 10).
+ * @property note Notes ou consignes supplémentaires pour la séance.
  * @property completed Indique si la séance a été complétée.
  * @property isFavorite Indique si la séance est marquée comme favorite (faux par défaut).
- * @property exercises Exercices de la séance (vide par défaut).
+ * @property exercises Exercices MoveBase de la séance (musculation seulement, vide par défaut).
  */
 data class Session(
-    val id: Int,
-    val completed: Boolean,
+    val id: Int = 0,
+    val title: String,
+    val type: TypeActivity,
+    val place: String = "",
+    val isOutside: Boolean = false,
+    val intensity: Int = 0,
+    val note: String = "",
+    val completed: Boolean = false,
     val isFavorite: Boolean = false,
     val exercises: List<Exercise> = emptyList(),
-) {
-    /** Premier exercice de la séance, utilisé pour l'affichage (titre, type, lieu...). */
-    val firstExercise: Exercise?
-        get() = exercises.firstOrNull()
-}
+)

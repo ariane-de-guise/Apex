@@ -65,21 +65,20 @@ interface ISessionRepository {
     /**
      * Crée une nouvelle séance avec ses exercices.
      *
-     * @param exercises Exercices de la nouvelle séance (le premier contient les champs du formulaire).
+     * @param session Séance à créer, avec ses exercices MoveBase.
      */
-    suspend fun addSession(exercises: List<Exercise>)
+    suspend fun addSession(session: Session)
 
     /**
-     * Remplace les exercices d'une séance existante.
+     * Modifie une séance existante et remplace ses exercices.
      *
-     * @param id Identifiant de la séance à modifier.
-     * @param exercises Nouveaux exercices de la séance.
+     * @param session Séance modifiée, avec ses nouveaux exercices MoveBase.
      */
-    suspend fun updateSession(id: Int, exercises: List<Exercise>)
+    suspend fun updateSession(session: Session)
 
     /**
      * Coche ou décoche un exercice d'une séance. La séance est complétée
-     * lorsque tous ses exercices MoveBase sont cochés.
+     * lorsque tous ses exercices sont cochés.
      *
      * @param sessionId Identifiant de la séance.
      * @param exerciseId Identifiant de l'exercice.

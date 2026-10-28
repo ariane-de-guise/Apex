@@ -52,36 +52,35 @@ fun DetailField(label: String, value: String, modifier: Modifier = Modifier) {
 
 /**
  * Affiche l'intégralité des champs d'une séance : titre, type d'activité,
- * lieu (avec la mention Extérieur/Intérieur), niveau d'intensité (sur 10)
- * et notes/consignes.
+ * lieu (avec la mention Extérieur/Intérieur), niveau d'intensité (sur 10),
+ * notes/consignes et, pour la musculation, la liste des exercices.
  *
  * @param session Séance dont les détails sont affichés.
  * @param modifier Modificateur appliqué au contenu.
  */
 @Composable
 fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
-    val exercise = session.firstExercise
     Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(16.dp)
     ) {
         Text(
-            text = exercise?.title.orEmpty(),
+            text = session.title,
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 8.dp)
         )
-        DetailField(stringResource(R.string.txt_type_card), exercise?.type?.display.orEmpty())
+        DetailField(stringResource(R.string.txt_type_card), session.type.display)
         DetailField(
             stringResource(R.string.txt_place_card),
-            exercise?.place.orEmpty() + " (" +
-                    stringResource(if (exercise?.isOutside == true) R.string.txt_outside else R.string.txt_inside) +
+            session.place + " (" +
+                    stringResource(if (session.isOutside) R.string.txt_outside else R.string.txt_inside) +
                     ")"
         )
         DetailField(
             stringResource(R.string.txt_intensity_card),
-            stringResource(R.string.txt_intensity_value, exercise?.intensity ?: 0)
+            stringResource(R.string.txt_intensity_value, session.intensity)
         )
         Card(
             modifier = Modifier
@@ -99,9 +98,41 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = exercise?.note.orEmpty(),
+                    text = session.note,
                     style = MaterialTheme.typography.bodyMedium
                 )
+            }
+        }
+
+        // Exercices MoveBase rattachés à une séance de musculation
+        if (session.type == TypeActivity.MUSCILATION) {
+            Text(
+                text = stringResource(R.string.title_exercises),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+            )
+            if (session.exercises.isEmpty()) {
+                Text(stringResource(R.string.txt_no_exercise))
+            }
+            session.exercises.forEach { exercise ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text(exercise.title, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            stringResource(
+                                R.string.txt_sets_reps_load,
+                                exercise.sets ?: 0,
+                                exercise.reps ?: 0,
+                                exercise.load?.toString() ?: "-"
+                            ),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
             }
         }
     }
@@ -117,17 +148,16 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
 fun SessionDetailContentPreview() {
     Mobile2TP1Theme {
         SessionDetailContent(
-            Session(1, false,
+            Session(
+                id = 1,
+                title = "Jambes",
+                type = TypeActivity.MUSCILATION,
+                place = "Gym",
+                intensity = 7,
+                note = "Bien s'échauffer avant de commencer.",
                 exercises = listOf(
-                    Exercise(
-                        1,
-                        "Course à pied",
-                        TypeActivity.COURSE,
-                        "Parc",
-                        true,
-                        7,
-                        "Bien s'échauffer avant de partir."
-                    )
+                    Exercise(1, "Squat à la barre", sets = 4, reps = 10, load = 62.5),
+                    Exercise(2, "Fente avant", sets = 3, reps = 12)
                 )
             )
         )

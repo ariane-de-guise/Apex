@@ -119,7 +119,7 @@ private fun Mobile2Tp1NavHost(
                 }),
                 onSessionClick = { session ->
                     // Musculation : écran pour cocher les exercices; sinon, la fiche détaillée
-                    if (session.firstExercise?.type == TypeActivity.MUSCILATION) {
+                    if (session.type == TypeActivity.MUSCILATION) {
                         navController.navigate(WorkoutRoute(idSession = session.id))
                     } else {
                         navController.navigate(NextSessionRoute(idSession = session.id))

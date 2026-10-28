@@ -4,7 +4,6 @@ import androidx.room.withTransaction
 import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.database.AppDatabase
-import cstjean.mobile2.mobile2_tp1.database.entity.SessionEntity
 import cstjean.mobile2.mobile2_tp1.database.toEntity
 import cstjean.mobile2.mobile2_tp1.database.toModel
 import cstjean.mobile2.mobile2_tp1.network.MoveBaseApiService
@@ -33,40 +32,36 @@ class RoomSessionRepository(
     override suspend fun findSession(id: Int): Session? =
         sessionDao.getSessionWithExercises(id)?.toModel()
 
-    // Les exercices de la séance sont supprimés en cascade (clé étrangère)
     override suspend fun deleteSession(id: Int) = sessionDao.deleteSessionById(id)
 
     override suspend fun toggleFavorite(id: Int) = sessionDao.toggleFavorite(id)
 
     override suspend fun updateCompletion(id: Int, completed: Boolean) {
-        // Cocher/décocher la séance coche/décoche aussi tous ses exercices
         database.withTransaction {
             sessionDao.updateCompletion(id, completed)
             exerciseDao.updateCompletionForSession(id, completed)
         }
     }
 
-    override suspend fun addSession(exercises: List<Exercise>) {
-        // La séance et ses exercices sont enregistrés dans une seule transaction.
+    override suspend fun addSession(session: Session) {
         database.withTransaction {
-            val sessionId = sessionDao.insertSession(SessionEntity()).toInt()
-            exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(sessionId)) }
+            val sessionId = sessionDao.insertSession(session.copy(id = 0).toEntity()).toInt()
+            session.exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(sessionId)) }
         }
     }
 
-    override suspend fun updateSession(id: Int, exercises: List<Exercise>) {
-        // Les anciens exercices sont remplacés par les nouveaux dans une seule transaction.
+    override suspend fun updateSession(session: Session) {
         database.withTransaction {
-            exerciseDao.deleteExercisesForSession(id)
-            exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(id)) }
+            sessionDao.updateSession(session.toEntity())
+            exerciseDao.deleteExercisesForSession(session.id)
+            session.exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(session.id)) }
         }
     }
 
     override suspend fun updateExerciseCompletion(sessionId: Int, exerciseId: Int, completed: Boolean) {
         database.withTransaction {
             exerciseDao.updateCompletion(exerciseId, completed)
-            // Le 1er exercice contient les champs du formulaire : seuls les suivants se cochent
-            val exercises = sessionDao.getSessionWithExercises(sessionId)?.toModel()?.exercises.orEmpty().drop(1)
+            val exercises = sessionDao.getSessionWithExercises(sessionId)?.exercises.orEmpty()
             sessionDao.updateCompletion(sessionId, exercises.all { it.completed })
         }
     }
