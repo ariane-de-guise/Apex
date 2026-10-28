@@ -46,7 +46,7 @@ fun WorkoutScreen(viewModel: WorkoutViewModel) {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(session?.firstExercise?.title.orEmpty()) },
+                    title = { Text(session?.title.orEmpty()) },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -55,7 +55,7 @@ fun WorkoutScreen(viewModel: WorkoutViewModel) {
             }
         ) { innerPadding ->
             // Le 1er exercice contient les champs du formulaire : on affiche les exercices MoveBase
-            val exercises = session?.exercises.orEmpty().drop(1)
+            val exercises = session?.exercises.orEmpty()
             if (session != null && exercises.isEmpty()) {
                 Text(
                     stringResource(R.string.txt_no_exercise),
@@ -128,8 +128,8 @@ fun WorkoutContentPreview() {
         Surface {
             WorkoutContent(
                 exercises = listOf(
-                    Exercise(1, "barbell bench squat", TypeActivity.MUSCILATION, sets = 4, reps = 10, load = 62.5, completed = true),
-                    Exercise(2, "barbell full squat", TypeActivity.MUSCILATION, sets = 2, reps = 20, load = 35.0),
+                    Exercise(1, "barbell bench squat", sets = 4, reps = 10, load = 62.5, completed = true),
+                    Exercise(2, "barbell full squat", sets = 2, reps = 20, load = 35.0),
                 ),
                 onExerciseClick = {}
             )

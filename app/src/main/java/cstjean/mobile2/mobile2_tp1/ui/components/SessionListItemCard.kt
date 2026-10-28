@@ -54,11 +54,11 @@ fun SessionListItemCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = session.firstExercise?.title.orEmpty(),
+                    text = session.title,
                     style = MaterialTheme.typography.titleMedium
                 )
-                Text(text = session.firstExercise?.type?.display.orEmpty())
-                Text(text = session.firstExercise?.place.orEmpty())
+                Text(text = session.type.display)
+                Text(text = session.place)
             }
             IconButton(onClick = { onFavoriteClick(session) }) {
                 Icon(
@@ -85,7 +85,7 @@ fun SessionListItemCard(
 fun SessionListItemCardPreview() {
     Mobile2TP1Theme {
         SessionListItemCard(
-            session = Session(1, false, exercises = listOf(Exercise(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0"))),
+            session = Session(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0", false),
             onClick = {},
             onFavoriteClick = {}
         )

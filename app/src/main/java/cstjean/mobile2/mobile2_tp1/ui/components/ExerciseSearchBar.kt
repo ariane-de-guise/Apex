@@ -125,8 +125,8 @@ fun ExerciseSearchBarPreview() {
             isSearching = false,
             error = null,
             results = listOf(
-                Exercise(title = "Squat à la barre", type = TypeActivity.MUSCILATION, moveBaseId = "0043"),
-                Exercise(title = "Squat avant", type = TypeActivity.MUSCILATION, moveBaseId = "0042"),
+                Exercise(title = "Squat à la barre", moveBaseId = "0043"),
+                Exercise(title = "Squat avant", moveBaseId = "0042"),
             ),
             onQueryChange = {},
             onSearchClick = {},

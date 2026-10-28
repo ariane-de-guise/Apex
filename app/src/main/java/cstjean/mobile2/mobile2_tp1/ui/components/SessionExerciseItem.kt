@@ -108,7 +108,7 @@ fun SessionExerciseItemPreview() {
     Mobile2TP1Theme {
         SessionExerciseItem(
             input = ExerciseInput(
-                exercise = Exercise(title = "Squat à la barre", type = TypeActivity.MUSCILATION, moveBaseId = "0043"),
+                exercise = Exercise(title = "Squat à la barre", moveBaseId = "0043"),
                 sets = "4",
                 reps = "10",
                 load = "60"

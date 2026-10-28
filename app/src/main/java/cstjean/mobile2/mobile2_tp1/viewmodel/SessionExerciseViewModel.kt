@@ -3,6 +3,7 @@ package cstjean.mobile2.mobile2_tp1.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cstjean.mobile2.mobile2_tp1.data.Exercise
+import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,15 +29,15 @@ class SessionExerciseViewModel (
         if (idSession != null) loadSession(idSession)
     }
 
-    /** Charge la séance à modifier : le 1er exercice remplit le formulaire, les autres la liste. */
+    /** Charge la séance à modifier : ses champs remplissent le formulaire, ses exercices la liste. */
     private fun loadSession(id: Int) {
         viewModelScope.launch {
             try {
                 val session = repository.findSession(id)
                 _uiState.update {
                     it.copy(
-                        exercise = session?.firstExercise,
-                        exercises = session?.exercises.orEmpty().drop(1).map { exercise ->
+                        session = session,
+                        exercises = session?.exercises.orEmpty().map { exercise ->
                             ExerciseInput(
                                 exercise = exercise,
                                 sets = exercise.sets?.toString().orEmpty(),
@@ -79,11 +80,11 @@ class SessionExerciseViewModel (
      * Sauvegarde la séance (création ou modification) avec ses exercices.
      * Les exercices MoveBase sont gardés seulement pour une séance de musculation.
      *
-     * @param exercise Exercice contenant les champs du formulaire.
+     * @param session Séance contenant les champs du formulaire.
      * @param onSuccess Action à effectuer une fois la séance enregistrée.
      */
-    fun saveSession(exercise: Exercise, onSuccess: () -> Unit) {
-        val moveBaseExercises = if (exercise.type == TypeActivity.MUSCILATION) {
+    fun saveSession(session: Session, onSuccess: () -> Unit) {
+        val exercises = if (session.type == TypeActivity.MUSCILATION) {
             _uiState.value.exercises.map { input ->
                 input.exercise.copy(
                     sets = input.sets.toIntOrNull(),
@@ -94,14 +95,22 @@ class SessionExerciseViewModel (
         } else {
             emptyList()
         }
-        val exercises = listOf(exercise) + moveBaseExercises
 
         viewModelScope.launch {
             try {
                 if (idSession == null) {
-                    repository.addSession(exercises)
+                    repository.addSession(session.copy(exercises = exercises))
                 } else {
-                    repository.updateSession(idSession, exercises)
+                    // On garde le statut complété/favori de la séance existante
+                    val existing = _uiState.value.session
+                    repository.updateSession(
+                        session.copy(
+                            id = idSession,
+                            completed = existing?.completed ?: false,
+                            isFavorite = existing?.isFavorite ?: false,
+                            exercises = exercises
+                        )
+                    )
                 }
                 onSuccess()
             } catch (e: Exception) {

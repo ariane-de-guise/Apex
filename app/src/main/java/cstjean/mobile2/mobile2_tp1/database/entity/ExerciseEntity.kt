@@ -5,7 +5,6 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 
 /**
  * Table des exercices. Chaque exercice appartient à une séance et conserve
@@ -19,7 +18,6 @@ import cstjean.mobile2.mobile2_tp1.data.TypeActivity
             entity = SessionEntity::class,
             parentColumns = ["id"],
             childColumns = ["sessionId"],
-            // La suppression d'une séance supprime ses exercices
             onDelete = ForeignKey.CASCADE
         )
     ],
@@ -30,27 +28,18 @@ data class ExerciseEntity(
     val id: Int = 0,
     val sessionId: Int,
     val title: String,
-    val type: TypeActivity,
-    val place: String,
-    val isOutside: Boolean,
-    val intensity: Int,
-    val note: String,
-    // Informations MoveBase (null si l'exercice ne provient pas du catalogue)
     val moveBaseId: String?,
     val category: String?,
     val equipment: String?,
     val target: String?,
     val muscleGroup: String?,
-    // Listes converties en texte par Converters
     val secondaryMuscles: List<String>,
     val instructionSteps: List<String>,
     val imageUrl: String?,
     val gifUrl: String?,
-    // Informations propres à la séance
     val sets: Int?,
     val reps: Int?,
     val load: Double?,
-    // Nouvelle colonne (version 2)
     @ColumnInfo(defaultValue = "0")
     val completed: Boolean = false
 )
