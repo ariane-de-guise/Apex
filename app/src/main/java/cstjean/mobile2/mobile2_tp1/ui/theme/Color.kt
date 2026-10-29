@@ -2,7 +2,6 @@ package cstjean.mobile2.mobile2_tp1.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-/** Couleurs principales et couleurs de contenu du thème clair. */
 val PinkPrimary = Color(0xFFC2185B)
 val OnPinkPrimary = Color(0xFFFFFFFF)
 val PinkPrimaryContainer = Color(0xFFFFD9E3)
@@ -26,7 +25,6 @@ val LightSurfaceVariant = Color(0xFFF4DDE1)
 val OnLightSurfaceVariant = Color(0xFF524347)
 val LightOutline = Color(0xFF857377)
 
-/** Couleurs principales et couleurs de contenu du thème sombre. */
 val PinkPrimaryDark = Color(0xFFFF4D6D)
 val OnPinkPrimaryDark = Color(0xFFFFFFFF)
 val PinkPrimaryContainerDark = Color(0xFF5C1029)
@@ -50,7 +48,6 @@ val DarkSurfaceVariant = Color(0xFF322F35)
 val OnDarkSurfaceVariant = Color(0xFFD5C5CB)
 val DarkOutline = Color(0xFF8A747A)
 
-/** Couleurs d'erreur partagées, déclinées pour les thèmes clair et sombre. */
 val ErrorLight = Color(0xFFBA1A1A)
 val OnErrorLight = Color(0xFFFFFFFF)
 val ErrorContainerLight = Color(0xFFFFDAD6)
