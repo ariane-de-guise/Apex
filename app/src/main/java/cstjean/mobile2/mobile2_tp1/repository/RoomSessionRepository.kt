@@ -13,6 +13,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
+/**
+ * Implémente l'accès aux séances avec Room et la recherche d'exercices via MoveBase.
+ *
+ * Les opérations qui modifient une séance et ses exercices sont exécutées dans
+ * une transaction afin de conserver leur cohérence.
+ */
 class RoomSessionRepository(
     private val database: AppDatabase,
     private val apiService: MoveBaseApiService = RetrofitInstance.api
@@ -46,7 +52,11 @@ class RoomSessionRepository(
     override suspend fun addSession(session: Session) {
         database.withTransaction {
             val sessionId = sessionDao.insertSession(session.copy(id = 0).toEntity()).toInt()
-            session.exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(sessionId)) }
+            session.exercises.forEach {
+                exerciseDao.insertExercise(
+                    it.copy(id = 0).toEntity(sessionId)
+                )
+            }
         }
     }
 
@@ -54,11 +64,19 @@ class RoomSessionRepository(
         database.withTransaction {
             sessionDao.updateSession(session.toEntity())
             exerciseDao.deleteExercisesForSession(session.id)
-            session.exercises.forEach { exerciseDao.insertExercise(it.copy(id = 0).toEntity(session.id)) }
+            session.exercises.forEach {
+                exerciseDao.insertExercise(
+                    it.copy(id = 0).toEntity(session.id)
+                )
+            }
         }
     }
 
-    override suspend fun updateExerciseCompletion(sessionId: Int, exerciseId: Int, completed: Boolean) {
+    override suspend fun updateExerciseCompletion(
+        sessionId: Int,
+        exerciseId: Int,
+        completed: Boolean
+    ) {
         database.withTransaction {
             exerciseDao.updateCompletion(exerciseId, completed)
             val exercises = sessionDao.getSessionWithExercises(sessionId)?.exercises.orEmpty()
@@ -68,18 +86,22 @@ class RoomSessionRepository(
 
     override suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>> {
         if (keyword.isBlank()) return Result.failure(IllegalArgumentException("Saisissez un mot-clé."))
-        if (apiKey.isBlank()) return Result.failure(IllegalStateException(
-            "Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l'application."
-        ))
+        if (apiKey.isBlank()) return Result.failure(
+            IllegalStateException(
+                "Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l'application."
+            )
+        )
         return try {
             val response = apiService.searchExercises(keyword.trim(), apiKey.trim())
             Result.success(response.data.map { it.toModel() })
         } catch (e: CancellationException) {
             throw e
         } catch (e: IOException) {
-            Result.failure(IOException(
-                "Aucune connexion Internet. Vos séances enregistrées restent accessibles.", e
-            ))
+            Result.failure(
+                IOException(
+                    "Aucune connexion Internet. Vos séances enregistrées restent accessibles.", e
+                )
+            )
         } catch (e: Exception) {
             Result.failure(e)
         }

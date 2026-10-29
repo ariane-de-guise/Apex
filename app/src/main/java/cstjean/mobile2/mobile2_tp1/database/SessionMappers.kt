@@ -7,6 +7,7 @@ import cstjean.mobile2.mobile2_tp1.database.entity.SessionEntity
 import cstjean.mobile2.mobile2_tp1.database.relation.SessionWithExercises
 import cstjean.mobile2.mobile2_tp1.network.MoveBaseExerciseDto
 
+/** Convertit une séance Room et ses exercices en modèle utilisé par l'application. */
 fun SessionWithExercises.toModel(): Session = Session(
     id = session.id,
     title = session.title,
@@ -20,6 +21,7 @@ fun SessionWithExercises.toModel(): Session = Session(
     exercises = exercises.map { it.toModel() }
 )
 
+/** Convertit un modèle de séance en entité Room, sans ses exercices associés. */
 fun Session.toEntity(): SessionEntity = SessionEntity(
     id = id,
     title = title,
@@ -32,6 +34,7 @@ fun Session.toEntity(): SessionEntity = SessionEntity(
     isFavorite = isFavorite
 )
 
+/** Convertit une entité Room d'exercice en modèle utilisé par l'application. */
 fun ExerciseEntity.toModel(): Exercise = Exercise(
     id = id,
     title = title,
@@ -50,6 +53,11 @@ fun ExerciseEntity.toModel(): Exercise = Exercise(
     completed = completed
 )
 
+/**
+ * Convertit un modèle d'exercice en entité Room rattachée à une séance.
+ *
+ * @param sessionId Identifiant de la séance propriétaire de l'exercice.
+ */
 fun Exercise.toEntity(sessionId: Int): ExerciseEntity = ExerciseEntity(
     id = id,
     sessionId = sessionId,
@@ -69,6 +77,7 @@ fun Exercise.toEntity(sessionId: Int): ExerciseEntity = ExerciseEntity(
     completed = completed
 )
 
+/** Convertit un exercice reçu de MoveBase en modèle utilisé par l'application. */
 fun MoveBaseExerciseDto.toModel(): Exercise = Exercise(
     title = name.trim(),
     moveBaseId = id,
