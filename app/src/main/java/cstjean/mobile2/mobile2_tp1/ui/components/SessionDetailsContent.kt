@@ -104,8 +104,6 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
 
             }
         }
-
-        // Exercices MoveBase rattachés à une séance de musculation
         if (session.type == TypeActivity.MUSCILATION) {
             Text(
                 text = stringResource(R.string.title_exercises),
@@ -132,7 +130,6 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
                             ),
                             style = MaterialTheme.typography.bodyMedium
                         )
-                        // Affichage du muscle ciblé et de l'équipement
                         val details = listOfNotNull(
                             exercise.target?.ifBlank { null }?.let { "Cible : $it" },
                             exercise.equipment?.ifBlank { null }?.let { "Équipement : $it" }
@@ -145,8 +142,6 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
                                 modifier = Modifier.padding(top = 4.dp)
                             )
                         }
-
-// Consignes d'exécution (MoveBase en français)
                         if (exercise.instructionSteps.isNotEmpty()) {
                             Text(
                                 text = "Consignes :",
