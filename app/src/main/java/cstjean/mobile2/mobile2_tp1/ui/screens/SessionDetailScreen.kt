@@ -65,14 +65,7 @@ fun SessionDetailScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(Unit) {
-        viewModel.loadSession()
-    }
-
     val session = uiState.session
-    var completed by rememberSaveable(session?.id) {
-        mutableStateOf(session?.completed ?: false)
-    }
 
     Surface {
         Scaffold(
@@ -125,9 +118,8 @@ fun SessionDetailScreen(
                 if (session != null) {
                     SessionDetailContent(session)
                     CompletionSwitch(
-                        completed = completed,
+                        completed = session.completed,
                         onCompletedChange = {
-                            completed = it
                             viewModel.updateCompletion(it)
                         },
                         modifier = Modifier.padding(horizontal = 16.dp)

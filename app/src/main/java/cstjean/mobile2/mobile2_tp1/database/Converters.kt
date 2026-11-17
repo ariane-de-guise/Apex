@@ -2,6 +2,9 @@ package cstjean.mobile2.mobile2_tp1.database
 
 import androidx.room.TypeConverter
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import java.time.LocalDateTime
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Convertisseurs entre les types Kotlin utilisés par l'application et les types
@@ -50,5 +53,26 @@ class Converters {
     @TypeConverter
     fun toTypeActivity(value: String?): TypeActivity? {
         return value?.let { TypeActivity.valueOf(it) }
+    }
+    @TypeConverter
+    fun fromLocalDateTime(value: LocalDateTime?): String? {
+        return value?.toString()
+    }
+
+    @TypeConverter
+    fun toLocalDateTime(value: String?): LocalDateTime? {
+        return value?.let { LocalDateTime.parse(it) }
+    }
+
+
+    // 2. Duration <-> Long (stored as seconds)
+    @TypeConverter
+    fun fromDuration(duration: Duration?): Long? {
+        return duration?.inWholeSeconds
+    }
+
+    @TypeConverter
+    fun toDuration(seconds: Long?): Duration? {
+        return seconds?.seconds
     }
 }

@@ -18,6 +18,11 @@ fun SessionWithExercises.toModel(): Session = Session(
     note = session.note,
     completed = session.completed,
     isFavorite = session.isFavorite,
+    scheduledAt = session.scheduledAt,
+    isReminderEnabled = session.isReminderEnabled,
+    isReminderSent = session.isReminderSent,
+    distanceMeters = session.distanceMeters,
+    duration = session.duration,
     exercises = exercises.map { it.toModel() }
 )
 
@@ -31,7 +36,12 @@ fun Session.toEntity(): SessionEntity = SessionEntity(
     intensity = intensity,
     note = note,
     completed = completed,
-    isFavorite = isFavorite
+    isFavorite = isFavorite,
+    scheduledAt = scheduledAt,
+    isReminderEnabled = isReminderEnabled,
+    isReminderSent = isReminderSent,
+    distanceMeters = distanceMeters,
+    duration = duration
 )
 
 /** Convertit une entité Room d'exercice en modèle utilisé par l'application. */

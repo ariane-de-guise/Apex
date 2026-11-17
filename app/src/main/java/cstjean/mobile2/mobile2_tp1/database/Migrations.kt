@@ -49,5 +49,11 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
         db.execSQL("INSERT INTO `exercises` SELECT * FROM `exercises_tmp`")
         db.execSQL("DROP TABLE `exercises_tmp`")
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_exercises_sessionId` ON `exercises` (`sessionId`)")
+
+        db.execSQL("ALTER TABLE `sessions` ADD COLUMN `scheduledAt` TEXT")
+        db.execSQL("ALTER TABLE `sessions` ADD COLUMN `isReminderEnabled` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `sessions` ADD COLUMN `isReminderSent` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `sessions` ADD COLUMN `distanceMeters` REAL")
+        db.execSQL("ALTER TABLE `sessions` ADD COLUMN `duration` INTEGER")
     }
 }

@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 3,
-    "identityHash": "5dac02eefa4d060f40440cf562545f3c",
+    "identityHash": "f86732c781c0910db45d69490131002d",
     "entities": [
       {
         "tableName": "sessions",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `type` TEXT NOT NULL, `place` TEXT NOT NULL, `isOutside` INTEGER NOT NULL, `intensity` INTEGER NOT NULL, `note` TEXT NOT NULL, `completed` INTEGER NOT NULL, `isFavorite` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `type` TEXT NOT NULL, `place` TEXT NOT NULL, `isOutside` INTEGER NOT NULL, `intensity` INTEGER NOT NULL, `note` TEXT NOT NULL, `completed` INTEGER NOT NULL, `isFavorite` INTEGER NOT NULL, `scheduledAt` TEXT, `isReminderEnabled` INTEGER NOT NULL, `isReminderSent` INTEGER NOT NULL, `distanceMeters` REAL, `duration` INTEGER)",
         "fields": [
           {
             "fieldPath": "id",
@@ -61,6 +61,33 @@
             "columnName": "isFavorite",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "scheduledAt",
+            "columnName": "scheduledAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isReminderEnabled",
+            "columnName": "isReminderEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isReminderSent",
+            "columnName": "isReminderSent",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "distanceMeters",
+            "columnName": "distanceMeters",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "duration",
+            "columnName": "duration",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -196,7 +223,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5dac02eefa4d060f40440cf562545f3c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f86732c781c0910db45d69490131002d')"
     ]
   }
 }

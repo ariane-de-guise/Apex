@@ -4,7 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -20,12 +24,16 @@ class SessionDetailsViewModel(
     private val repository: ISessionRepository,
     private val idSession: Int
 ) : ViewModel() {
-
-    private val _uiState =
-        MutableStateFlow(SessionDetailsUiState())
-
-    val uiState =
-        _uiState.asStateFlow()
+    val uiState: StateFlow<SessionDetailsUiState> = repository.observeSession(idSession)
+        .map { session -> SessionDetailsUiState(session = session, isLoading = false) }
+        .catch { e ->
+            emit(SessionDetailsUiState(error = e.message, isLoading = false))
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = SessionDetailsUiState(isLoading = true)
+        )
 
     /** Supprime la séance affichée. */
     fun deleteSession() {
@@ -42,45 +50,6 @@ class SessionDetailsViewModel(
     fun updateCompletion(completed: Boolean) {
         viewModelScope.launch {
             repository.updateCompletion(idSession, completed)
-            _uiState.update { state ->
-                state.copy(session = state.session?.copy(completed = completed))
-            }
-        }
-    }
-
-    /**
-     * Charge la séance depuis le repository à partir de [idSession]. Appelé à
-     * l'entrée sur l'écran (y compris au retour de la modification).
-     */
-    fun loadSession() {
-
-        viewModelScope.launch {
-
-            _uiState.update {
-                it.copy(isLoading = true)
-            }
-
-            try {
-
-                val session =
-                    repository.findSession(idSession)
-
-                _uiState.update {
-                    it.copy(
-                        session = session,
-                        isLoading = false
-                    )
-                }
-
-            } catch (e: Exception) {
-
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        error = e.message
-                    )
-                }
-            }
         }
     }
 }

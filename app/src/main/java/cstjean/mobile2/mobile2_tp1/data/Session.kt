@@ -1,5 +1,8 @@
 package cstjean.mobile2.mobile2_tp1.data
 
+import java.time.LocalDateTime
+import kotlin.time.Duration
+
 /**
  * Représente une séance d'entraînement planifiée.
  *
@@ -25,4 +28,9 @@ data class Session(
     val completed: Boolean = false,
     val isFavorite: Boolean = false,
     val exercises: List<Exercise> = emptyList(),
+    val scheduledAt: LocalDateTime? = null,
+    val isReminderEnabled: Boolean = false,
+    val isReminderSent: Boolean = false,
+    val distanceMeters: Double? = null,
+    val duration: Duration? = null
 )

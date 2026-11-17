@@ -101,6 +101,7 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
                     text = session.note,
                     style = MaterialTheme.typography.bodyMedium
                 )
+
             }
         }
 
@@ -131,6 +132,35 @@ fun SessionDetailContent(session: Session, modifier: Modifier = Modifier) {
                             ),
                             style = MaterialTheme.typography.bodyMedium
                         )
+                        // Affichage du muscle ciblé et de l'équipement
+                        val details = listOfNotNull(
+                            exercise.target?.ifBlank { null }?.let { "Cible : $it" },
+                            exercise.equipment?.ifBlank { null }?.let { "Équipement : $it" }
+                        )
+                        if (details.isNotEmpty()) {
+                            Text(
+                                text = details.joinToString(" • "),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
+
+// Consignes d'exécution (MoveBase en français)
+                        if (exercise.instructionSteps.isNotEmpty()) {
+                            Text(
+                                text = "Consignes :",
+                                style = MaterialTheme.typography.labelMedium,
+                                modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                            )
+                            exercise.instructionSteps.forEachIndexed { index, step ->
+                                Text(
+                                    text = "${index + 1}. $step",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                     }
                 }
             }
