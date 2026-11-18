@@ -12,6 +12,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.io.IOException
+import java.time.LocalDateTime
 
 /**
  * Implémente l'accès aux séances avec Room et la recherche d'exercices via MoveBase.
@@ -83,6 +84,16 @@ class RoomSessionRepository(
             sessionDao.updateCompletion(sessionId, exercises.all { it.completed })
         }
     }
+
+    override suspend fun loadSessionsToRemind(from: LocalDateTime, to: LocalDateTime): List<Session> =
+        sessionDao.getSessionsWithPendingReminder()
+            .map { it.toModel() }
+            .filter { session ->
+                val scheduledAt = session.scheduledAt
+                scheduledAt != null && scheduledAt.isAfter(from) && !scheduledAt.isAfter(to)
+            }
+
+    override suspend fun markReminderSent(id: Int) = sessionDao.markReminderSent(id)
 
     override suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>> {
         if (keyword.isBlank()) return Result.failure(IllegalArgumentException("Saisissez un mot-clé."))

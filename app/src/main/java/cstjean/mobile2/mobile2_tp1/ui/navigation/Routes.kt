@@ -2,6 +2,9 @@ package cstjean.mobile2.mobile2_tp1.ui.navigation
 
 import kotlinx.serialization.Serializable
 
+/** Début du lien profond menant à la fiche d'une séance (ex. : app://session/3). */
+const val DEEP_LINK_SESSION = "app://session"
+
 /**
  * Route vers la fiche détaillée d'une séance.
  *

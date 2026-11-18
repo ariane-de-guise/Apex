@@ -1,5 +1,10 @@
 package cstjean.mobile2.mobile2_tp1.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,11 +36,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.R
@@ -46,12 +53,15 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import cstjean.mobile2.mobile2_tp1.ui.components.BtnSave
 import cstjean.mobile2.mobile2_tp1.ui.components.ExerciseSearchBar
 import cstjean.mobile2.mobile2_tp1.ui.components.MenuDropDownActivity
+import cstjean.mobile2.mobile2_tp1.ui.components.NotificationPermissionDialog
+import cstjean.mobile2.mobile2_tp1.ui.components.ScheduledAtField
 import cstjean.mobile2.mobile2_tp1.ui.components.SessionExerciseItem
 import cstjean.mobile2.mobile2_tp1.ui.components.SliderIntensite
 import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchUiState
 import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseUiState
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseViewModel
+import java.time.LocalDateTime
 
 var minCharTitle : Int = 3
 
@@ -73,6 +83,28 @@ fun FormScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val searchState by searchViewModel.uiState.collectAsStateWithLifecycle()
 
+    val context = LocalContext.current
+    var showPermissionDialog by rememberSaveable { mutableStateOf(false) }
+    var isNotificationDenied by rememberSaveable { mutableStateOf(false) }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        isNotificationDenied = !granted
+    }
+
+    // Explication affichée avant la demande de permission du système
+    NotificationPermissionDialog(
+        show = showPermissionDialog,
+        onConfirm = {
+            showPermissionDialog = false
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        },
+        onDismiss = {
+            showPermissionDialog = false
+            isNotificationDenied = true
+        }
+    )
+
     if (uiState.isLoading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
@@ -92,6 +124,16 @@ fun FormScreen(
             onRepsChange = viewModel::updateReps,
             onLoadChange = viewModel::updateLoad,
             onRemoveExercise = viewModel::removeExercise,
+            isNotificationDenied = isNotificationDenied,
+            onReminderEnabled = {
+                // La permission n'existe qu'à partir d'Android 13
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED
+                ) {
+                    showPermissionDialog = true
+                }
+            },
             onSave = { session -> viewModel.saveSession(session, onSaveSuccess) }
         )
     }
@@ -112,6 +154,8 @@ fun FormScreen(
  * @param onRepsChange Action à exécuter lorsque les répétitions d'un exercice changent.
  * @param onLoadChange Action à exécuter lorsque la charge d'un exercice change.
  * @param onRemoveExercise Action à exécuter pour retirer un exercice.
+ * @param isNotificationDenied Indique si la permission de notification a été refusée.
+ * @param onReminderEnabled Action à exécuter lorsque le rappel est activé.
  * @param onSave Action à effectuer avec la séance du formulaire lorsque le bouton est appuyé.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -127,6 +171,8 @@ private fun FormContent(
     onRepsChange: (Int, String) -> Unit,
     onLoadChange: (Int, String) -> Unit,
     onRemoveExercise: (Int) -> Unit,
+    isNotificationDenied: Boolean,
+    onReminderEnabled: () -> Unit,
     onSave: (Session) -> Unit
 ){
     // En modification, les champs sont pré-remplis avec la séance chargée
@@ -138,8 +184,19 @@ private fun FormContent(
     var newNote by rememberSaveable { mutableStateOf(initial?.note ?: "") }
     var newOutsideField by rememberSaveable { mutableStateOf(initial?.isOutside ?: false) }
     var newIntensity by rememberSaveable { mutableIntStateOf(initial?.intensity ?: 0) }
+    var newScheduledAt by rememberSaveable { mutableStateOf(initial?.scheduledAt) }
+    var newReminderEnabled by rememberSaveable { mutableStateOf(initial?.isReminderEnabled ?: false) }
     var showSearch by rememberSaveable { mutableStateOf(false) }
     val isMusculation = newExerciseType == TypeActivity.MUSCILATION
+
+    // Si le rappel est actif, la date et l'heure sont obligatoires et doivent être dans le futur
+    val scheduledAt = newScheduledAt
+    val scheduledAtError = when {
+        !newReminderEnabled -> null
+        scheduledAt == null -> stringResource(R.string.error_scheduled_at_required)
+        !scheduledAt.isAfter(LocalDateTime.now()) -> stringResource(R.string.error_scheduled_at_past)
+        else -> null
+    }
 
     val isTitleTooShort = newTitle.isNotEmpty() && newTitle.length < minCharTitle
     // L'erreur du lieu s'affiche seulement après une tentative de sauvegarde
@@ -147,7 +204,8 @@ private fun FormContent(
     val isLocationEmpty = triedToSave && newLocation.isEmpty()
 
     val isFormValide = newTitle.length >= minCharTitle &&
-        (!isMusculation || uiState.areExercisesValid)
+        (!isMusculation || uiState.areExercisesValid) &&
+        scheduledAtError == null
 
     Surface{
         Scaffold(
@@ -219,6 +277,39 @@ private fun FormContent(
                         Switch(
                             checked = newOutsideField,
                             onCheckedChange = { newOutsideField = it }
+                        )
+                    }
+
+                    ScheduledAtField(
+                        scheduledAt = newScheduledAt,
+                        error = scheduledAtError,
+                        onScheduledAtChange = { newScheduledAt = it }
+                    )
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            stringResource(R.string.title_reminder),
+                            fontSize = 20.sp)
+
+                        Switch(
+                            checked = newReminderEnabled,
+                            onCheckedChange = {
+                                newReminderEnabled = it
+                                if (it) onReminderEnabled()
+                            }
+                        )
+                    }
+
+                    if (newReminderEnabled && isNotificationDenied) {
+                        Text(
+                            stringResource(R.string.txt_notification_denied),
+                            color = MaterialTheme.colorScheme.error
                         )
                     }
 
@@ -299,7 +390,9 @@ private fun FormContent(
                                 place = newLocation,
                                 isOutside = newOutsideField,
                                 intensity = newIntensity,
-                                note = newNote
+                                note = newNote,
+                                scheduledAt = newScheduledAt,
+                                isReminderEnabled = newReminderEnabled
                             )
                         )
                     }
@@ -327,6 +420,8 @@ fun FormScreenPreview(){
             onRepsChange = { _, _ -> },
             onLoadChange = { _, _ -> },
             onRemoveExercise = {},
+            isNotificationDenied = false,
+            onReminderEnabled = {},
             onSave = {}
         )
     }

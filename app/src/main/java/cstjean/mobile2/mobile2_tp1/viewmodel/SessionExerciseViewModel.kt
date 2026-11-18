@@ -101,13 +101,19 @@ class SessionExerciseViewModel (
                 if (idSession == null) {
                     repository.addSession(session.copy(exercises = exercises))
                 } else {
-                    // On garde le statut complété/favori de la séance existante
+                    // On garde le statut complété/favori et les résultats du suivi de la séance existante
                     val existing = _uiState.value.session
+                    // Le rappel redevient « non envoyé » si la date change ou si le rappel est réactivé
+                    val isReminderReset = session.scheduledAt != existing?.scheduledAt ||
+                        (session.isReminderEnabled && existing?.isReminderEnabled != true)
                     repository.updateSession(
                         session.copy(
                             id = idSession,
                             completed = existing?.completed ?: false,
                             isFavorite = existing?.isFavorite ?: false,
+                            isReminderSent = !isReminderReset && existing?.isReminderSent == true,
+                            distanceMeters = existing?.distanceMeters,
+                            duration = existing?.duration,
                             exercises = exercises
                         )
                     )
