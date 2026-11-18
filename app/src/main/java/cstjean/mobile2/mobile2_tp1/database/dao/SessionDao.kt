@@ -56,4 +56,13 @@ interface SessionDao {
     /** Définit le statut de complétion de la séance identifiée. */
     @Query("UPDATE sessions SET completed = :completed WHERE id = :id")
     suspend fun updateCompletion(id: Int, completed: Boolean)
+
+    /** Charge les séances avec rappel actif, non complétées et dont le rappel n'a pas été envoyé. */
+    @Transaction
+    @Query("SELECT * FROM sessions WHERE isReminderEnabled = 1 AND completed = 0 AND isReminderSent = 0")
+    suspend fun getSessionsWithPendingReminder(): List<SessionWithExercises>
+
+    /** Indique que le rappel de la séance identifiée a été envoyé. */
+    @Query("UPDATE sessions SET isReminderSent = 1 WHERE id = :id")
+    suspend fun markReminderSent(id: Int)
 }

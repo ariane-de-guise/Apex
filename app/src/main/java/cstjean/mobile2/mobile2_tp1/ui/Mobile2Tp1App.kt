@@ -15,11 +15,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
 import cstjean.mobile2.mobile2_tp1.MyApplication
 import cstjean.mobile2.mobile2_tp1.ui.components.AppBottomNavigationBar
 import cstjean.mobile2.mobile2_tp1.ui.components.BottomNavDestination
 import cstjean.mobile2.mobile2_tp1.ui.navigation.CreateExerciseRoute
+import cstjean.mobile2.mobile2_tp1.ui.navigation.DEEP_LINK_SESSION
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DashboardRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.EditSessionRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.NextSessionRoute
@@ -135,7 +137,10 @@ private fun Mobile2Tp1NavHost(
                 })
             )
         }
-        composable<NextSessionRoute> { backStackEntry ->
+        // Le lien profond app://session/{idSession} (notification de rappel) ouvre aussi la fiche
+        composable<NextSessionRoute>(
+            deepLinks = listOf(navDeepLink<NextSessionRoute>(basePath = DEEP_LINK_SESSION))
+        ) { backStackEntry ->
             val route: NextSessionRoute = backStackEntry.toRoute()
             SessionDetailScreen(
                 viewModel = viewModel(factory = viewModelFactory {

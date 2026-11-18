@@ -3,6 +3,7 @@ package cstjean.mobile2.mobile2_tp1.repository
 import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDateTime
 
 /**
  * Définit les opérations disponibles pour obtenir et modifier les séances
@@ -85,6 +86,23 @@ interface ISessionRepository {
      * @param completed Nouveau statut de l'exercice.
      */
     suspend fun updateExerciseCompletion(sessionId: Int, exerciseId: Int, completed: Boolean)
+
+    /**
+     * Charge les séances à rappeler : rappel actif, non complétées, non notifiées
+     * et qui débutent entre [from] (exclu) et [to] (inclus).
+     *
+     * @param from Début de la période, habituellement l'heure actuelle.
+     * @param to Fin de la période.
+     * @return Les séances à rappeler.
+     */
+    suspend fun loadSessionsToRemind(from: LocalDateTime, to: LocalDateTime): List<Session>
+
+    /**
+     * Indique que le rappel d'une séance a été envoyé.
+     *
+     * @param id Identifiant de la séance.
+     */
+    suspend fun markReminderSent(id: Int)
 
     /**
      * Recherche des exercices dans le catalogue MoveBase (résultats en français).
