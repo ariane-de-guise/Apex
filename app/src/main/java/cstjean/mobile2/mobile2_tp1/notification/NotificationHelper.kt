@@ -10,9 +10,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.app.TaskStackBuilder
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import cstjean.mobile2.mobile2_tp1.MainActivity
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DEEP_LINK_SESSION
@@ -64,18 +64,18 @@ class NotificationHelper(private val context: Context) {
      * @return Vrai si la notification a été affichée, faux si les notifications sont désactivées.
      */
     fun showReminder(session: Session): Boolean {
-        val openSession = PendingIntent.getActivity(
-            context, session.id,
-            Intent(
-                Intent.ACTION_VIEW,
-                "$DEEP_LINK_SESSION/${session.id}".toUri(),
-                context,
-                MainActivity::class.java
-            ).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            },
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        val link = Intent(
+            Intent.ACTION_VIEW,
+            "$DEEP_LINK_SESSION/${session.id}".toUri()
         )
+        // TaskStackBuilder reconstruit la pile de navigation pour que le bouton Retour se comporte normalement
+        val openSession = TaskStackBuilder.create(context).run {
+            addNextIntentWithParentStack(link)
+            getPendingIntent(
+                session.id,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        }
         val time = session.scheduledAt
             ?.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
             .orEmpty()
