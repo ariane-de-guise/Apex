@@ -60,5 +60,19 @@
     <string name="txt_remove_exercise_content_description">Retirer l\'exercice</string>
     <string name="btn_tracking_label">Démarrer le suivi</string>
     <string name="title_course">Course</string>
+    <string name="title_scheduled_at">Date et heure prévues</string>
+    <string name="txt_choose_date_content_description">Choisir la date et l\'heure</string>
+    <string name="title_reminder">Me rappeler</string>
+    <string name="error_scheduled_at_required">*La date et l\'heure sont obligatoires lorsque le rappel est actif.</string>
+    <string name="error_scheduled_at_past">*La date et l\'heure doivent être dans le futur.</string>
+    <string name="txt_btn_ok">OK</string>
+    <string name="txt_btn_cancel">Annuler</string>
+    <string name="title_notification_permission">Autoriser les notifications</string>
+    <string name="txt_notification_permission">Les rappels sont affichés sous forme de notification dans l\'heure qui précède la séance. Autorisez les notifications pour les recevoir.</string>
+    <string name="txt_btn_continue">Continuer</string>
+    <string name="txt_notification_denied">Les notifications sont refusées : les rappels n\'apparaîtront pas.</string>
+    <string name="notification_channel_reminder_name">Rappels</string>
+    <string name="notification_channel_reminder_description">Rappels des séances d\'entraînement planifiées</string>
+    <string name="notification_reminder_text">%1$s à %2$s · %3$s</string>
 
 </resources>
