@@ -58,5 +58,7 @@
     <string name="txt_reps">Répétitions</string>
     <string name="txt_load">Charge (kg)</string>
     <string name="txt_remove_exercise_content_description">Retirer l\'exercice</string>
+    <string name="btn_tracking_label">Démarrer le suivi</string>
+    <string name="title_course">Course</string>
 
 </resources>

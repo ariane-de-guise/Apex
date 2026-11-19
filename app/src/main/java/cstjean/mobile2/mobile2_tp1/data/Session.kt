@@ -32,5 +32,6 @@ data class Session(
     val isReminderEnabled: Boolean = false,
     val isReminderSent: Boolean = false,
     val distanceMeters: Double? = null,
-    val duration: Duration? = null
+    val duration: Duration? = null,
+    val travelledDistance: Double? = null
 )
