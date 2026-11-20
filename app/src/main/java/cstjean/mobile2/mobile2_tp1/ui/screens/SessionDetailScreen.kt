@@ -1,10 +1,10 @@
 package cstjean.mobile2.mobile2_tp1.ui.screens
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,12 +36,8 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 
 /**
- * Assemble la fiche détaillée à partir des composants ci-dessus (titre +
- * icône de suppression dans la barre supérieure, détails de la séance,
- * commutateur de complétion). La séance est chargée par
- * [SessionDetailsViewModel] à partir de l'identifiant reçu via la
- * navigation, ce qui permet de retrouver n'importe quelle séance (pas
- * seulement celles d'un jeu de données de test limitado).
+ * Assemble la fiche détaillée à partir des composants (barre supérieure,
+ * détails de la séance, suivi GPS et commutateur de complétion).
  *
  * @param idSession Identifiant de la séance à afficher.
  * @param modifier Modificateur appliqué à l'écran.
@@ -59,7 +55,6 @@ fun SessionDetailScreen(
     onEditClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
     val session = uiState.session
 
     Surface {
@@ -111,7 +106,10 @@ fun SessionDetailScreen(
                     )
                 }
                 if (session != null) {
-                    SessionDetailContent(session)
+                    SessionDetailContent(
+                        session = session,
+                        viewModel = viewModel
+                    )
                     CompletionSwitch(
                         completed = session.completed,
                         onCompletedChange = {
@@ -134,6 +132,8 @@ fun SessionDetailScreen(
 @Composable
 fun SessionDetailScreenPreview() {
     Mobile2TP1Theme {
-        SessionDetailContent(Session(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0", false))
+        SessionDetailContent(
+            session = Session(1, "Course à pied", TypeActivity.COURSE, "À l'extérieur", true, 5, "2.0", false)
+        )
     }
 }

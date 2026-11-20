@@ -16,6 +16,12 @@ import kotlin.time.Duration
  * @property completed Indique si la séance a été complétée.
  * @property isFavorite Indique si la séance est marquée comme favorite (faux par défaut).
  * @property exercises Exercices MoveBase de la séance (musculation seulement, vide par défaut).
+ * @property scheduledAt Date et heure prévues pour la séance.
+ * @property isReminderEnabled Indique si le rappel pour la séance est activé.
+ * @property isReminderSent Indique si la notification de rappel a déjà été envoyée.
+ * @property distanceMeters Distance enregistrée lors du suivi GPS (en mètres).
+ * @property duration Durée enregistrée lors du suivi GPS.
+ * @property travelledDistance Distance parcourue (en kilomètres).
  */
 data class Session(
     val id: Int = 0,

@@ -54,23 +54,45 @@ class Converters {
     fun toTypeActivity(value: String?): TypeActivity? {
         return value?.let { TypeActivity.valueOf(it) }
     }
+    /**
+     * Convertit une date et heure en chaîne ISO-8601 pour le stockage.
+     *
+     * @param value Date et heure à convertir, ou null.
+     * @return Représentation sous forme de chaîne, ou null.
+     */
     @TypeConverter
     fun fromLocalDateTime(value: LocalDateTime?): String? {
         return value?.toString()
     }
 
+    /**
+     * Reconstitue une date et heure à partir de sa chaîne enregistrée.
+     *
+     * @param value Chaîne ISO-8601 enregistrée, ou null.
+     * @return Date et heure réhydratée, ou null.
+     */
     @TypeConverter
     fun toLocalDateTime(value: String?): LocalDateTime? {
         return value?.let { LocalDateTime.parse(it) }
     }
 
-
-    // 2. Duration <-> Long (stored as seconds)
+    /**
+     * Convertit une durée en nombre de secondes pour le stockage dans la base de données.
+     *
+     * @param duration Durée à convertir, ou null.
+     * @return Durée en secondes, ou null.
+     */
     @TypeConverter
     fun fromDuration(duration: Duration?): Long? {
         return duration?.inWholeSeconds
     }
 
+    /**
+     * Reconstitue une durée à partir d'un nombre de secondes enregistré.
+     *
+     * @param seconds Nombre de secondes enregistrées, ou null.
+     * @return Instance de [Duration], ou null.
+     */
     @TypeConverter
     fun toDuration(seconds: Long?): Duration? {
         return seconds?.seconds

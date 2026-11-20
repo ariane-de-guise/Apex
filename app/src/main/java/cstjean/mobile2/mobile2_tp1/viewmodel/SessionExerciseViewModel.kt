@@ -64,12 +64,16 @@ class SessionExerciseViewModel (
         _uiState.update { it.copy(exercises = it.exercises.filterIndexed { i, _ -> i != index }) }
     }
 
+    /** Met à jour le nombre de séries de l'exercice à la position [index]. */
     fun updateSets(index: Int, sets: String) = updateInput(index) { it.copy(sets = sets) }
 
+    /** Met à jour le nombre de répétitions de l'exercice à la position [index]. */
     fun updateReps(index: Int, reps: String) = updateInput(index) { it.copy(reps = reps) }
 
+    /** Met à jour la charge de l'exercice à la position [index]. */
     fun updateLoad(index: Int, load: String) = updateInput(index) { it.copy(load = load) }
 
+    /** Applique une transformation aux données de l'exercice à la position [index]. */
     private fun updateInput(index: Int, transform: (ExerciseInput) -> ExerciseInput) {
         _uiState.update {
             it.copy(exercises = it.exercises.mapIndexed { i, input -> if (i == index) transform(input) else input })
@@ -122,7 +126,7 @@ class SessionExerciseViewModel (
             } catch (e: Exception) {
                 _uiState.update { state ->
                     state.copy(
-                        error = e.message ?: "Une erreur est survenue lors de l'enregistrement."
+                        error = e.message ?: e.localizedMessage
                     )
                 }
             }

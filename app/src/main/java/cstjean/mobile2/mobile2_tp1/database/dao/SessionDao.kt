@@ -65,4 +65,7 @@ interface SessionDao {
     /** Indique que le rappel de la séance identifiée a été envoyé. */
     @Query("UPDATE sessions SET isReminderSent = 1 WHERE id = :id")
     suspend fun markReminderSent(id: Int)
+    /** Met à jour les résultats de suivi GPS de la séance identifiée. */
+    @Query("UPDATE sessions SET distanceMeters = :distanceMeters, duration = :durationSeconds WHERE id = :id")
+    suspend fun updateTrackingResult(id: Int, distanceMeters: Double, durationSeconds: Long)
 }

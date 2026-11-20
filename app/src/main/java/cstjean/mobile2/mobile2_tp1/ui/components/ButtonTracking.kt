@@ -12,11 +12,21 @@ import androidx.compose.ui.unit.dp
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
+/**
+ * Affiche le bouton permettant de démarrer ou d'arrêter le suivi.
+ *
+ * @param onClick Action exécutée lors du clic.
+ * @param enabled Indique si le bouton est activé.
+ */
 @Composable
-fun ButtonTracking(onClick: () -> Unit) {
+fun ButtonTracking(
+    onClick: () -> Unit,
+    enabled: Boolean = true
+) {
     Button(
         onClick = onClick,
-        modifier = Modifier.padding(0.dp,20.dp)
+        enabled = enabled,
+        modifier = Modifier.padding(0.dp, 20.dp)
     ) {
         Text(text = stringResource(R.string.btn_tracking_label))
     }

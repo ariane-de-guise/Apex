@@ -4,9 +4,11 @@ import android.app.Application
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.google.android.gms.location.LocationServices
 import cstjean.mobile2.mobile2_tp1.database.AppDatabase
 import cstjean.mobile2.mobile2_tp1.network.RetrofitInstance
 import cstjean.mobile2.mobile2_tp1.notification.NotificationHelper
+import cstjean.mobile2.mobile2_tp1.repository.FusedLocationRepository
 import cstjean.mobile2.mobile2_tp1.repository.RoomSessionRepository
 import cstjean.mobile2.mobile2_tp1.worker.ReminderWorker
 import java.util.concurrent.TimeUnit
@@ -19,7 +21,12 @@ import java.util.concurrent.TimeUnit
 class MyApplication : Application() {
     val database by lazy { AppDatabase.getInstance(this) }
     val moveBaseApiService by lazy { RetrofitInstance.api }
-    val repository by lazy { RoomSessionRepository(database, moveBaseApiService) }
+    val repository by lazy { RoomSessionRepository(database, moveBaseApiService, this) }
+
+
+    val locationRepository: FusedLocationRepository by lazy {
+        FusedLocationRepository(LocationServices.getFusedLocationProviderClient(this))
+    }
 
     override fun onCreate() {
         super.onCreate()

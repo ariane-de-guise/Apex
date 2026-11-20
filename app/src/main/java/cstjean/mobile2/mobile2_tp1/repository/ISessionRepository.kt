@@ -112,4 +112,13 @@ interface ISessionRepository {
      * @return Les exercices trouvés, ou un échec (ex. : absence de connexion).
      */
     suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>>
+
+    /**
+     * Enregistre la distance parcourue et la durée du suivi GPS d'une séance.
+     *
+     * @param id Identifiant de la séance.
+     * @param distanceMeters Distance parcourue, en mètres.
+     * @param durationSeconds Durée du suivi, en secondes.
+     */
+    suspend fun updateTrackingResult(id: Int, distanceMeters: Double, durationSeconds: Long)
 }

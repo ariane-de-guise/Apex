@@ -75,4 +75,41 @@
     <string name="notification_channel_reminder_description">Rappels des séances d\'entraînement planifiées</string>
     <string name="notification_reminder_text">%1$s à %2$s · %3$s</string>
 
+    <string name="txt_detail_distance_traveled">Distance parcourue : </string>
+    <string name="txt_detail_duration_recorded">Durée enregistrée : </string>
+    <string name="txt_distance_km">%1$.2f km</string>
+    <string name="txt_duration_time">%1$02d:%2$02d:%3$02d</string>
+    <string name="title_gps_tracking">Suivi GPS</string>
+    <string name="txt_tracking_in_progress">Suivi en cours&#8230;</string>
+    <string name="txt_duration_formatted">Durée : %1$s</string>
+    <string name="txt_distance_formatted">Distance : %1$s</string>
+    <string name="txt_stop_tracking">Arrêter le suivi</string>
+    <string name="title_fine_location_required">Localisation précise requise</string>
+    <string name="txt_fine_location_message">Le suivi exige la position précise pour calculer la distance. Souhaitez-vous réessayer ?</string>
+    <string name="txt_btn_retry">Réessayer</string>
+    <string name="title_permission_denied">Permission refusée</string>
+    <string name="txt_location_permission_message">La localisation est requise pour démarrer le suivi de votre séance à l\'extérieur.</string>
+    <string name="title_tracking_completed">Suivi terminé</string>
+    <string name="txt_tracking_completed_message">Souhaitez-vous marquer cette séance comme complétée ?</string>
+    <string name="txt_btn_yes">Oui</string>
+    <string name="txt_btn_no">Non</string>
+    <string name="txt_no_load">-</string>
+    <string name="txt_target_formatted">Cible : %1$s</string>
+    <string name="txt_equipment_formatted">Équipement : %1$s</string>
+    <string name="title_instructions">Consignes :</string>
+    <string name="txt_step_formatted">%1$d. %2$s</string>
+
+    <string name="notification_channel_tracking_name">Suivi</string>
+    <string name="notification_channel_tracking_description">Notification affichée pendant le suivi d\'une séance extérieure</string>
+    <string name="notification_tracking_title">Suivi de séance en cours</string>
+    <string name="notification_tracking_text">Durée : %1$s | Distance : %2$s</string>
+    <string name="txt_btn_stop">Arrêter</string>
+
+    <string name="error_keyword_blank">Saisissez un mot-clé.</string>
+    <string name="error_api_key_missing">Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l\'application.</string>
+    <string name="error_no_internet">Aucune connexion Internet. Vos séances enregistrées restent accessibles.</string>
+    <string name="error_search_failed">Erreur lors de la recherche.</string>
+    <string name="error_save_failed">Une erreur est survenue lors de l\'enregistrement.</string>
+    <string name="title_location_rationale">Autorisation de localisation</string>
+    <string name="txt_location_rationale">Pour calculer la distance de votre séance, l’application doit accéder à votre position précise pendant le suivi. Les positions précise et approximative seront demandées ensemble. Seules la distance et la durée seront conservées.</string>
 </resources>

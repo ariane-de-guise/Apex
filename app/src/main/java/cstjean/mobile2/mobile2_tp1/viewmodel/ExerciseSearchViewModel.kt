@@ -23,10 +23,12 @@ class ExerciseSearchViewModel(
     private val _uiState = MutableStateFlow(ExerciseSearchUiState())
     val uiState: StateFlow<ExerciseSearchUiState> = _uiState.asStateFlow()
 
+    /** Met à jour le mot-clé recherché et efface l'erreur précédente. */
     fun onQueryChange(query: String) {
         _uiState.update { it.copy(query = query, error = null) }
     }
 
+    /** Recherche les exercices correspondant au mot-clé courant et publie le résultat dans l'état. */
     fun searchExercises() {
         val query = _uiState.value.query.trim()
         if (query.isEmpty() || _uiState.value.isSearching) return
@@ -36,17 +38,18 @@ class ExerciseSearchViewModel(
                 // Récupération de la clé du fichier local.properties
                 repository.searchExercises(query, BuildConfig.RAPIDAPI_KEY)
                     .onSuccess { exercises -> _uiState.update { it.copy(results = exercises) } }
-                    .onFailure { e -> _uiState.update { it.copy(error = e.message ?: "Erreur lors de la recherche.") } }
+                    .onFailure { e -> _uiState.update { it.copy(error = e.message ?: e.localizedMessage) } }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = e.message ?: "Erreur lors de la recherche.") }
+                _uiState.update { it.copy(error = e.message ?: e.localizedMessage) }
             } finally {
                 _uiState.update { it.copy(isSearching = false) }
             }
         }
     }
 
+    /** Efface l'erreur de recherche actuellement affichée. */
     fun clearError() {
         _uiState.update { it.copy(error = null) }
     }

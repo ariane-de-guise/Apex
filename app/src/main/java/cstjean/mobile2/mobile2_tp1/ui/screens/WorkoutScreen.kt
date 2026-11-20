@@ -108,7 +108,7 @@ private fun WorkoutContent(
                             R.string.txt_sets_reps_load,
                             exercise.sets ?: 0,
                             exercise.reps ?: 0,
-                            exercise.load?.toString() ?: "-"
+                            exercise.load?.toString() ?: stringResource(R.string.txt_no_load)
                         )
                     )
                 }

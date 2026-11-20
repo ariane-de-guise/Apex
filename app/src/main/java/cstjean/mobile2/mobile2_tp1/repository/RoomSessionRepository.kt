@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalDateTime
 
+import android.content.Context
+import cstjean.mobile2.mobile2_tp1.R
+
 /**
  * Implémente l'accès aux séances avec Room et la recherche d'exercices via MoveBase.
  *
@@ -22,7 +25,8 @@ import java.time.LocalDateTime
  */
 class RoomSessionRepository(
     private val database: AppDatabase,
-    private val apiService: MoveBaseApiService = RetrofitInstance.api
+    private val apiService: MoveBaseApiService = RetrofitInstance.api,
+    private val context: Context? = null
 ) : ISessionRepository {
     private val sessionDao = database.sessionDao()
     private val exerciseDao = database.exerciseDao()
@@ -96,25 +100,29 @@ class RoomSessionRepository(
     override suspend fun markReminderSent(id: Int) = sessionDao.markReminderSent(id)
 
     override suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>> {
-        if (keyword.isBlank()) return Result.failure(IllegalArgumentException("Saisissez un mot-clé."))
-        if (apiKey.isBlank()) return Result.failure(
-            IllegalStateException(
-                "Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l'application."
-            )
-        )
+        if (keyword.isBlank()) {
+            val msg = context?.getString(R.string.error_keyword_blank) ?: "Saisissez un mot-clé."
+            return Result.failure(IllegalArgumentException(msg))
+        }
+        if (apiKey.isBlank()) {
+            val msg = context?.getString(R.string.error_api_key_missing)
+                ?: "Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l'application."
+            return Result.failure(IllegalStateException(msg))
+        }
         return try {
             val response = apiService.searchExercises(keyword.trim(), apiKey.trim())
             Result.success(response.data.map { it.toModel() })
         } catch (e: CancellationException) {
             throw e
         } catch (e: IOException) {
-            Result.failure(
-                IOException(
-                    "Aucune connexion Internet. Vos séances enregistrées restent accessibles.", e
-                )
-            )
+            val msg = context?.getString(R.string.error_no_internet)
+                ?: "Aucune connexion Internet. Vos séances enregistrées restent accessibles."
+            Result.failure(IOException(msg, e))
         } catch (e: Exception) {
             Result.failure(e)
         }
+    }
+    override suspend fun updateTrackingResult(id: Int, distanceMeters: Double, durationSeconds: Long) {
+        sessionDao.updateTrackingResult(id, distanceMeters, durationSeconds)
     }
 }

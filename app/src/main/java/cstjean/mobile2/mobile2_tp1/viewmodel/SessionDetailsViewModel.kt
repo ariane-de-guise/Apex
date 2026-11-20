@@ -1,9 +1,15 @@
 package cstjean.mobile2.mobile2_tp1.viewmodel
 
+import android.content.Context
+import android.content.Intent
 import android.location.Location
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cstjean.mobile2.mobile2_tp1.repository.FusedLocationRepository
 import cstjean.mobile2.mobile2_tp1.repository.ISessionRepository
+import cstjean.mobile2.mobile2_tp1.repository.TrackingState
+import cstjean.mobile2.mobile2_tp1.service.TrackingService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,29 +34,8 @@ class SessionDetailsViewModel(
     private val repository: ISessionRepository,
     private val idSession: Int
 ) : ViewModel() {
-    private val _permissionAccordee = MutableStateFlow(false)
 
-    fun setPermissionAccordee(accordee: Boolean) {
-        _permissionAccordee.value = accordee
-    }
-
-    private val _erreur = MutableStateFlow<String?>(null)
-
-    private val positions: Flow<Location?> = _permissionAccordee
-        .flatMapLatest { accordee ->
-            if (accordee) {
-                locationRepository.positions()
-                    .map<Location, Location?> { it }
-                    .onStart { emit(null) }
-                    .catch { e ->
-                        _erreur.value = "Position indisponible"
-                        emit(null)
-                    }
-            } else {
-                flowOf(null)
-            }
-        }
-
+    val trackingState: StateFlow<TrackingState> = FusedLocationRepository.state
     val uiState: StateFlow<SessionDetailsUiState> = repository.observeSession(idSession)
         .map { session -> SessionDetailsUiState(session = session, isLoading = false) }
         .catch { e ->
@@ -80,17 +65,33 @@ class SessionDetailsViewModel(
         }
     }
 
-}
+    /** Démarre le service de suivi GPS pour cette séance, si aucun autre suivi n'est actif. */
+    fun startTracking(context: Context) {
+        val currentState = FusedLocationRepository.state.value
+        if (currentState.isTracking && currentState.sessionId != idSession) return
 
-private fun distanceKm(
-    position: Location,
-    cinema: cstjean.mobile2.demofilms.data.cinema.Cinema
-): Double {
-    val resultat = FloatArray(1)
-    Location.distanceBetween(
-        position.latitude, position.longitude,
-        cinema.latitude, cinema.longitude,
-        resultat
-    )
-    return resultat[0] / 1000.0
+        val intent = Intent(context, TrackingService::class.java).apply {
+            putExtra(TrackingService.EXTRA_SESSION_ID, idSession)
+        }
+        ContextCompat.startForegroundService(context, intent)
+    }
+
+    /**
+     * Arrête le suivi, enregistre son résultat pour cette séance et appelle [onStopped].
+     *
+     * @param context Contexte utilisé pour arrêter le service.
+     * @param onStopped Action exécutée après l'enregistrement du résultat.
+     */
+    fun stopTracking(context: Context, onStopped: () -> Unit) {
+        val intent = Intent(context, TrackingService::class.java).apply {
+            action = TrackingService.ACTION_STOP
+        }
+        context.startService(intent)
+
+        val result = FusedLocationRepository.stopTracking()
+        viewModelScope.launch {
+            repository.updateTrackingResult(idSession, result.distanceMeters, result.elapsedSeconds)
+            onStopped()
+        }
+    }
 }
