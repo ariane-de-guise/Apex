@@ -74,7 +74,6 @@
     <string name="notification_channel_reminder_name">Rappels</string>
     <string name="notification_channel_reminder_description">Rappels des séances d\'entraînement planifiées</string>
     <string name="notification_reminder_text">%1$s à %2$s · %3$s</string>
-
     <string name="txt_detail_distance_traveled">Distance parcourue : </string>
     <string name="txt_detail_duration_recorded">Durée enregistrée : </string>
     <string name="txt_distance_km">%1$.2f km</string>
@@ -98,13 +97,11 @@
     <string name="txt_equipment_formatted">Équipement : %1$s</string>
     <string name="title_instructions">Consignes :</string>
     <string name="txt_step_formatted">%1$d. %2$s</string>
-
     <string name="notification_channel_tracking_name">Suivi</string>
     <string name="notification_channel_tracking_description">Notification affichée pendant le suivi d\'une séance extérieure</string>
     <string name="notification_tracking_title">Suivi de séance en cours</string>
     <string name="notification_tracking_text">Durée : %1$s | Distance : %2$s</string>
     <string name="txt_btn_stop">Arrêter</string>
-
     <string name="error_keyword_blank">Saisissez un mot-clé.</string>
     <string name="error_api_key_missing">Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l\'application.</string>
     <string name="error_no_internet">Aucune connexion Internet. Vos séances enregistrées restent accessibles.</string>
@@ -112,4 +109,14 @@
     <string name="error_save_failed">Une erreur est survenue lors de l\'enregistrement.</string>
     <string name="title_location_rationale">Autorisation de localisation</string>
     <string name="txt_location_rationale">Pour calculer la distance de votre séance, l’application doit accéder à votre position précise pendant le suivi. Les positions précise et approximative seront demandées ensemble. Seules la distance et la durée seront conservées.</string>
+    <string name="btn_lock_label">Verrouiller l\'application</string>
+    <string name="param_nav_bar">Paramètres</string>
+    <string name="biometric_prompt_title">Vérification Biométrique</string>
+    <string name="biometric_prompt_subtitle">Sécurité de l\'application</string>
+    <string name="error_biometric_not_available">Biométrie non disponible sur cet appareil.</string>
+    <string name="error_authentication_not_available">Authentification non disponible sur cet appareil.</string>
+    <string name="lock_screen_title">Application Verrouillée</string>
+    <string name="lock_screen_message">Veuillez vous authentifier pour continuer.</string>
+    <string name="lock_screen_button">Déverrouiller avec la biométrie</string>
+    <string name="error_biometric_not_configured">L\'authentification biométrique ou le verrouillage d\'écran (PIN/NIP) ne sont pas configurés sur cet appareil.</string>
 </resources>

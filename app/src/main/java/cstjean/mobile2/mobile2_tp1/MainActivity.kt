@@ -1,11 +1,18 @@
 package cstjean.mobile2.mobile2_tp1
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.util.Log
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.ProcessLifecycleOwner
 import cstjean.mobile2.mobile2_tp1.ui.Mobile2Tp1App
+import cstjean.mobile2.mobile2_tp1.ui.screens.LockScreen
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
+import cstjean.mobile2.mobile2_tp1.util.BiometricAuthManager
+import cstjean.mobile2.mobile2_tp1.util.LockManager
 
 /**
  * Activité principale et unique point d'entrée de l'application. Elle ne fait
@@ -16,14 +23,49 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
  * @author Ariane De Guise
  * @author Laurianne Loiselle
  */
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
+    private val biometricAuthManager by lazy { BiometricAuthManager(this) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        ProcessLifecycleOwner.get().lifecycle.addObserver(LockManager)
         setContent {
             Mobile2TP1Theme {
-                Mobile2Tp1App()
+                val estVerrouille by LockManager.locked.collectAsState()
+
+                LaunchedEffect(estVerrouille) {
+                    if (estVerrouille) {
+                        lancerVerificationBiometrique()
+                    }
+                }
+
+                if (estVerrouille) {
+                    LockScreen(
+                        onRetryClick = { lancerVerificationBiometrique() }
+                    )
+                } else {
+                    Mobile2Tp1App()
+                }
             }
+        }
+    }
+    private fun lancerVerificationBiometrique() {
+        if (biometricAuthManager.canAuthenticate()) {
+            biometricAuthManager.authenticate(
+                title = getString(R.string.biometric_prompt_title),
+                subtitle = getString(R.string.biometric_prompt_subtitle),
+                onSuccess = {
+                    Log.d("BIOMETRIC", "Succès depuis le manager !")
+                    LockManager.unlock()
+                },
+                onFailed = {
+                    Log.d("BIOMETRIC", "Échec ponctuel")
+                },
+                onError = { code, msg ->
+                    Log.e("BIOMETRIC", "Erreur [$code] : $msg")
+                }
+            )
+        } else {
+            Log.w("BIOMETRIC", "Biométrie non configurée.")
         }
     }
 }

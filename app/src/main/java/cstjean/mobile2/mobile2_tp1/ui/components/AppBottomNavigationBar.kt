@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -18,7 +19,7 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /** Destinations accessibles depuis la barre de navigation inférieure. */
 enum class BottomNavDestination {
-    LIST, DASHBOARD, CREATE
+    LIST, DASHBOARD, CREATE, SETTINGS
 }
 
 /**
@@ -39,6 +40,7 @@ fun AppBottomNavigationBar(
     onListClick: () -> Unit,
     onDashboardClick: () -> Unit,
     onCreateClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     NavigationBar(modifier = modifier) {
@@ -75,6 +77,17 @@ fun AppBottomNavigationBar(
             },
             label = { Text(stringResource(R.string.txt_bottom_nav_create)) }
         )
+        NavigationBarItem(
+            selected = selected == BottomNavDestination.SETTINGS,
+            onClick = onSettingsClick,
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = null
+                )
+            },
+            label = { Text(stringResource(R.string.param_nav_bar)) }
+        )
     }
 }
 
@@ -91,7 +104,8 @@ fun AppBottomNavigationBarPreview() {
             selected = BottomNavDestination.DASHBOARD,
             onListClick = {},
             onDashboardClick = {},
-            onCreateClick = {}
+            onCreateClick = {},
+            onSettingsClick = {}
         )
     }
 }

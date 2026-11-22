@@ -39,6 +39,9 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionListViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.WorkoutViewModel
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import cstjean.mobile2.mobile2_tp1.ui.navigation.SettingsRoute
+import cstjean.mobile2.mobile2_tp1.ui.screens.SettingScreen
+import cstjean.mobile2.mobile2_tp1.util.LockManager
 
 
 /**
@@ -62,6 +65,8 @@ fun Mobile2Tp1App() {
                         BottomNavDestination.LIST
                     currentDestination?.hasRoute<CreateExerciseRoute>() == true ->
                         BottomNavDestination.CREATE
+                    currentDestination?.hasRoute<SettingsRoute>() == true ->
+                        BottomNavDestination.SETTINGS
                     else -> null
                 },
                 onListClick = {
@@ -78,6 +83,12 @@ fun Mobile2Tp1App() {
                 },
                 onCreateClick = {
                     navController.navigate(CreateExerciseRoute){
+                        popUpTo<DashboardRoute>()
+                        launchSingleTop = true
+                    }
+                },
+                onSettingsClick = {
+                    navController.navigate(SettingsRoute){
                         popUpTo<DashboardRoute>()
                         launchSingleTop = true
                     }
@@ -191,6 +202,13 @@ private fun Mobile2Tp1NavHost(
                 }),
                 onSaveSuccess = {
                     navController.popBackStack()
+                }
+            )
+        }
+        composable<SettingsRoute> {
+            SettingScreen(
+                onLockClick = {
+                    LockManager.lock()
                 }
             )
         }

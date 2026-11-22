@@ -40,3 +40,5 @@ data class EditSessionRoute(val idSession: Int)
 /** Route vers l'écran de création d'un exercice. */
 @Serializable
 object CreateExerciseRoute
+@Serializable
+object SettingsRoute

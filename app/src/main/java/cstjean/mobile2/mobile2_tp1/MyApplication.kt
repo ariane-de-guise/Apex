@@ -5,6 +5,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.google.android.gms.location.LocationServices
+import cstjean.mobile2.mobile2_tp1.auth.SessionManager
 import cstjean.mobile2.mobile2_tp1.database.AppDatabase
 import cstjean.mobile2.mobile2_tp1.network.RetrofitInstance
 import cstjean.mobile2.mobile2_tp1.notification.NotificationHelper
@@ -30,6 +31,7 @@ class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        SessionManager.initialize(this)
         NotificationHelper(this).createReminderChannel()
         scheduleReminders()
     }
