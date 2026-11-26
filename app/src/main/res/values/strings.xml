@@ -119,4 +119,10 @@
     <string name="lock_screen_message">Veuillez vous authentifier pour continuer.</string>
     <string name="lock_screen_button">Déverrouiller avec la biométrie</string>
     <string name="error_biometric_not_configured">L\'authentification biométrique ou le verrouillage d\'écran (PIN/NIP) ne sont pas configurés sur cet appareil.</string>
+    <string name="txt_btn_surprise_me">Surprenez-moi</string>
+    <string name="title_suggestion">Suggestion de séance</string>
+    <string name="txt_suggestion_message">%1$s (%2$s)</string>
+    <string name="txt_btn_view_session">Voir la fiche</string>
+    <string name="txt_btn_close">Fermer</string>
+    <string name="txt_no_suggestion">Aucune séance à suggérer</string>
 </resources>
