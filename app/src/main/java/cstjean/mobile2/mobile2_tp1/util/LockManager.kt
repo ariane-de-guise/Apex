@@ -18,7 +18,8 @@ import kotlinx.coroutines.flow.StateFlow
 object LockManager : DefaultLifecycleObserver {
     private const val CLE_VERROUILLAGE_ACTIF = "verrouillage_actif"
     private const val DELAI_VERROUILLAGE_MS = 30_000L
-
+    var authenticationInProgress = false
+    var autoPromptShown = false
     private var nbMillisecondsBackground = 0L
 
     // Paramètre « Verrouiller l'application »
@@ -50,6 +51,7 @@ object LockManager : DefaultLifecycleObserver {
             (SystemClock.elapsedRealtime() - nbMillisecondsBackground > DELAI_VERROUILLAGE_MS)
         ) {
             _locked.value = true
+            autoPromptShown = false
         }
     }
 
@@ -67,6 +69,7 @@ object LockManager : DefaultLifecycleObserver {
 
     /** Déverrouille l'application après une authentification réussie. */
     fun unlock() {
+        authenticationInProgress = false
         _locked.value = false
     }
 }

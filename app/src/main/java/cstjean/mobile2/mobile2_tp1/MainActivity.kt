@@ -33,7 +33,8 @@ class MainActivity : FragmentActivity() {
                 val estVerrouille by LockManager.locked.collectAsState()
 
                 LaunchedEffect(estVerrouille) {
-                    if (estVerrouille) {
+                    if (estVerrouille && !LockManager.autoPromptShown) {
+                        LockManager.autoPromptShown = true
                         lancerVerificationBiometrique()
                     }
                 }
@@ -49,7 +50,10 @@ class MainActivity : FragmentActivity() {
         }
     }
     private fun lancerVerificationBiometrique() {
+        if (LockManager.authenticationInProgress) return
+
         if (biometricAuthManager.canAuthenticate()) {
+            LockManager.authenticationInProgress = true
             biometricAuthManager.authenticate(
                 title = getString(R.string.biometric_prompt_title),
                 subtitle = getString(R.string.biometric_prompt_subtitle),
@@ -62,6 +66,7 @@ class MainActivity : FragmentActivity() {
                 },
                 onError = { code, msg ->
                     Log.e("BIOMETRIC", "Erreur [$code] : $msg")
+                    LockManager.authenticationInProgress = false
                 }
             )
         } else {
