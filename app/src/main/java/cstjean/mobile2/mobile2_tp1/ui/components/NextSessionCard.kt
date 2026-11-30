@@ -4,12 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.SignalCellularAlt
-import androidx.compose.material.icons.outlined.Sports
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -23,6 +23,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
@@ -46,102 +48,87 @@ fun NextSessionCard(
     modifier: Modifier = Modifier,
     onNextSessionClick: (Session) -> Unit,
 ) {
-
     Card(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.tertiaryContainer,
             contentColor = MaterialTheme.colorScheme.onTertiaryContainer
         )
     ) {
-        Row(
-            modifier = Modifier
-                .padding(8.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Timer,
-                contentDescription = null,
-                modifier = Modifier.padding(0.dp, 0.dp, 8.dp, 0.dp)
-            )
-            Text(
-                stringResource(R.string.txt_title_next_session),
-                style = MaterialTheme.typography.headlineLarge
-                    .copy(color = MaterialTheme.colorScheme.primary),
-            )
-        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.Sports,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.txt_title_card) + session.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.MonitorHeart,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.txt_type_card) + session.type.display,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.LocationOn,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.txt_place_card) + session.place,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.SignalCellularAlt,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.txt_intensity_card) + session.intensity,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Outlined.Timer,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(end = 8.dp)
+                )
+                Text(
+                    stringResource(R.string.txt_title_next_session),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
+            Text(
+                text = session.title,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            NextSessionInfo(
+                icon = Icons.Outlined.MonitorHeart,
+                label = stringResource(R.string.txt_type_card),
+                value = stringResource(session.type.labelRes)
+            )
+            NextSessionInfo(
+                icon = Icons.Outlined.LocationOn,
+                label = stringResource(R.string.txt_place_card),
+                value = session.place
+            )
+            NextSessionInfo(
+                icon = Icons.Outlined.SignalCellularAlt,
+                label = stringResource(R.string.txt_intensity_card),
+                value = stringResource(R.string.txt_intensity_value, session.intensity)
+            )
         }
+        // Cible tactile d'au moins 48 dp, sans marge autour du bouton collé au bas de la carte
         CompositionLocalProvider(
             LocalMinimumInteractiveComponentSize provides 0.dp
-        )
-        {
+        ) {
             Button(
                 onClick = { onNextSessionClick(session) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(0.dp, 0.dp),
+                    .heightIn(min = 48.dp),
                 shape = RectangleShape
             ) {
                 Text(stringResource(R.string.txt_voir_plus))
             }
         }
+    }
+}
+
+/**
+ * Ligne d'information de la carte : icône décorative, libellé et valeur.
+ *
+ * @param icon Icône décorative de la ligne.
+ * @param label Libellé de l'information.
+ * @param value Valeur de l'information.
+ */
+@Composable
+private fun NextSessionInfo(icon: ImageVector, label: String, value: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.padding(end = 12.dp)
+        )
+        DetailField(label = label, value = value)
     }
 }
 

@@ -21,7 +21,6 @@ import kotlin.time.Duration
  * @property isReminderSent Indique si la notification de rappel a déjà été envoyée.
  * @property distanceMeters Distance enregistrée lors du suivi GPS (en mètres).
  * @property duration Durée enregistrée lors du suivi GPS.
- * @property travelledDistance Distance parcourue (en kilomètres).
  */
 data class Session(
     val id: Int = 0,
@@ -38,6 +37,5 @@ data class Session(
     val isReminderEnabled: Boolean = false,
     val isReminderSent: Boolean = false,
     val distanceMeters: Double? = null,
-    val duration: Duration? = null,
-    val travelledDistance: Double? = null
+    val duration: Duration? = null
 )

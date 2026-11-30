@@ -57,7 +57,8 @@ fun CompletionSwitch(
         ) {
             Text(
                 text = stringResource(R.string.txt_completed_switch),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f)
             )
             Switch(
                 checked = completed,

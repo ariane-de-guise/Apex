@@ -1,14 +1,13 @@
 <resources>
-    <string name="app_name">mobile2-TP1</string>
-    <string name="txt_counter_completed">Terminé: %1$d/%2$d</string>
-    <string name="txt_title_card">"Titre: "</string>
-    <string name="txt_type_card">"Type: "</string>
-    <string name="txt_place_card">"Lieu: "</string>
-    <string name="txt_intensity_card">"Intensité: "</string>
+    <string name="app_name" translatable="false">mobile2-TP1</string>
+        <string name="txt_title_card">"Titre : "</string>
+    <string name="txt_type_card">"Type : "</string>
+    <string name="txt_place_card">"Lieu : "</string>
+    <string name="txt_intensity_card">"Intensité : "</string>
     <string name="txt_notes_label">Notes/Consignes</string>
     <string name="txt_outside">Extérieur</string>
     <string name="txt_inside">Intérieur</string>
-    <string name="txt_intensity_value">%1$d/10</string>
+    <string name="txt_intensity_value" translatable="false">%1$d/10</string>
     <string name="txt_completed_switch">Séance complétée</string>
     <string name="txt_delete_content_description">Supprimer la séance</string>
     <string name="txt_delete_dialog_title">Supprimer la séance</string>
@@ -25,7 +24,8 @@
     <string name="txt_search_placeholder">Rechercher une séance</string>
     <string name="txt_filter_favorites">Favoris</string>
     <string name="txt_filter_all">Tous</string>
-    <string name="txt_favorite_content_description">Favori</string>
+    <string name="txt_add_favorite_content_description">Ajouter aux favoris</string>
+    <string name="txt_remove_favorite_content_description">Retirer des favoris</string>
     <string name="txt_no_session_found">Aucune séance ne correspond à la recherche</string>
     <string name="txt_fab_create_session_content_description">Créer une séance</string>
     <string name="txt_bottom_nav_list">Entraînements</string>
@@ -34,12 +34,11 @@
     <string name="txt_voir_plus">Voir plus</string>
     <string name="txt_save">Sauvegarder</string>
     <string name="txt_intensite">Intensité</string>
-    <string name="result_intensite">%1$d/ 10</string>
     <string name="title_activityType">Type d\'activité</string>
     <string name="txt_activityType">Sélectionner une activité</string>
-    <string name="title_page">Nouvel entrainement</string>
-    <string name="title_newTrainingTitle">Nouvel entrainement</string>
-    <string name="txt_newTraining">Nouvel entrainement</string>
+    <string name="title_page">Nouvel entraînement</string>
+    <string name="title_newTrainingTitle">Titre</string>
+    <string name="txt_newTraining">Nouvel entraînement</string>
     <string name="error_title">*Le titre doit contenir au moins %1$d caractères.</string>
     <string name="title_place">Lieu</string>
     <string name="txt_place">30, Bd du Séminaire N, St-Jean-sur-Richelieu</string>
@@ -47,9 +46,17 @@
     <string name="title_outside">Activité extérieure</string>
     <string name="title_note">Notes/Consignes</string>
     <string name="txt_no_exercise">Aucun exercice dans cette séance</string>
-    <string name="txt_sets_reps_load">%1$d séries × %2$d répétitions · %3$s kg</string>
+    <string name="txt_sets_reps_load">%1$s × %2$s · %3$s kg</string>
     <string name="title_edit_page">Modifier la séance</string>
     <string name="txt_edit_content_description">Modifier la séance</string>
+    <string name="txt_back_content_description">Retour</string>
+    <string name="txt_view_exercise_details">Voir les consignes</string>
+    <string name="title_exercise_instructions">Consignes</string>
+    <string name="txt_no_instructions">Aucune consigne pour cet exercice.</string>
+    <string name="txt_target_label">"Cible : "</string>
+    <string name="txt_muscle_group_label">"Groupe musculaire : "</string>
+    <string name="txt_equipment_label">"Équipement : "</string>
+    <string name="txt_secondary_muscles_label">"Muscles secondaires : "</string>
     <string name="title_exercises">Exercices</string>
     <string name="txt_btn_add_exercise">Ajouter un exercice</string>
     <string name="txt_search_exercise">Rechercher un exercice (ex. : squat)</string>
@@ -74,10 +81,10 @@
     <string name="notification_channel_reminder_name">Rappels</string>
     <string name="notification_channel_reminder_description">Rappels des séances d\'entraînement planifiées</string>
     <string name="notification_reminder_text">%1$s à %2$s · %3$s</string>
-    <string name="txt_detail_distance_traveled">Distance parcourue : </string>
-    <string name="txt_detail_duration_recorded">Durée enregistrée : </string>
-    <string name="txt_distance_km">%1$.2f km</string>
-    <string name="txt_duration_time">%1$02d:%2$02d:%3$02d</string>
+    <string name="txt_detail_distance_traveled">"Distance parcourue : "</string>
+    <string name="txt_detail_duration_recorded">"Durée enregistrée : "</string>
+    <string name="txt_distance_km">%1$s km</string>
+    <string name="txt_distance_mi">%1$s mi</string>
     <string name="title_gps_tracking">Suivi GPS</string>
     <string name="txt_tracking_in_progress">Suivi en cours&#8230;</string>
     <string name="txt_duration_formatted">Durée : %1$s</string>
@@ -92,11 +99,11 @@
     <string name="txt_tracking_completed_message">Souhaitez-vous marquer cette séance comme complétée ?</string>
     <string name="txt_btn_yes">Oui</string>
     <string name="txt_btn_no">Non</string>
-    <string name="txt_no_load">-</string>
+    <string name="txt_sets_reps">%1$s × %2$s</string>
     <string name="txt_target_formatted">Cible : %1$s</string>
     <string name="txt_equipment_formatted">Équipement : %1$s</string>
     <string name="title_instructions">Consignes :</string>
-    <string name="txt_step_formatted">%1$d. %2$s</string>
+    <string name="txt_step_formatted" translatable="false">%1$d. %2$s</string>
     <string name="notification_channel_tracking_name">Suivi</string>
     <string name="notification_channel_tracking_description">Notification affichée pendant le suivi d\'une séance extérieure</string>
     <string name="notification_tracking_title">Suivi de séance en cours</string>
@@ -110,19 +117,46 @@
     <string name="title_location_rationale">Autorisation de localisation</string>
     <string name="txt_location_rationale">Pour calculer la distance de votre séance, l’application doit accéder à votre position précise pendant le suivi. Les positions précise et approximative seront demandées ensemble. Seules la distance et la durée seront conservées.</string>
     <string name="btn_lock_label">Verrouiller l\'application</string>
+    <string name="txt_lock_setting_description">Demander la biométrie ou le code de l\'appareil au lancement et après 30 secondes en arrière-plan.</string>
     <string name="param_nav_bar">Paramètres</string>
-    <string name="biometric_prompt_title">Vérification Biométrique</string>
+    <string name="biometric_prompt_title">Vérification biométrique</string>
     <string name="biometric_prompt_subtitle">Sécurité de l\'application</string>
     <string name="error_biometric_not_available">Biométrie non disponible sur cet appareil.</string>
     <string name="error_authentication_not_available">Authentification non disponible sur cet appareil.</string>
-    <string name="lock_screen_title">Application Verrouillée</string>
+    <string name="lock_screen_title">Application verrouillée</string>
     <string name="lock_screen_message">Veuillez vous authentifier pour continuer.</string>
     <string name="lock_screen_button">Déverrouiller avec la biométrie</string>
     <string name="error_biometric_not_configured">L\'authentification biométrique ou le verrouillage d\'écran (PIN/NIP) ne sont pas configurés sur cet appareil.</string>
     <string name="txt_btn_surprise_me">Surprenez-moi</string>
     <string name="title_suggestion">Suggestion de séance</string>
-    <string name="txt_suggestion_message">%1$s (%2$s)</string>
+    <string name="txt_suggestion_message" translatable="false">%1$s (%2$s)</string>
     <string name="txt_btn_view_session">Voir la fiche</string>
     <string name="txt_btn_close">Fermer</string>
     <string name="txt_no_suggestion">Aucune séance à suggérer</string>
+    <string name="txt_exercise_state_done">Complété</string>
+    <string name="txt_exercise_state_todo">À faire</string>
+
+    <!-- Types d'activités -->
+    <string name="type_musculation">Musculation</string>
+    <string name="type_course">Course</string>
+    <string name="type_velo">Vélo</string>
+    <string name="type_natation">Natation</string>
+
+    <!-- Pluriels -->
+    <plurals name="txt_counter_completed">
+        <item quantity="one">%1$d séance complétée sur %2$d</item>
+        <item quantity="other">%1$d séances complétées sur %2$d</item>
+    </plurals>
+    <plurals name="txt_nb_session_displayed">
+        <item quantity="one">%d séance affichée</item>
+        <item quantity="other">%d séances affichées</item>
+    </plurals>
+    <plurals name="txt_nb_sets">
+        <item quantity="one">%d série</item>
+        <item quantity="other">%d séries</item>
+    </plurals>
+    <plurals name="txt_nb_reps">
+        <item quantity="one">%d répétition</item>
+        <item quantity="other">%d répétitions</item>
+    </plurals>
 </resources>

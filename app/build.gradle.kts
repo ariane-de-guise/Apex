@@ -50,6 +50,10 @@ android {
         compose = true
         buildConfig = true
     }
+    // Permet de choisir la langue de l'application dans les paramètres d'Android 13+
+    androidResources {
+        generateLocaleConfig = true
+    }
 }
 
 ksp {
@@ -57,6 +61,12 @@ ksp {
 }
 
 dependencies {
+    constraints {
+        // Les services Google apportent Fragment : sa version doit prendre en charge Activity Result.
+        implementation(libs.androidx.fragment) {
+            because("La demande de permission utilise les API Activity Result")
+        }
+    }
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -83,6 +93,7 @@ dependencies {
     implementation(libs.androidx.security.crypto)
     ksp(libs.androidx.room.compiler)
     testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

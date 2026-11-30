@@ -11,6 +11,7 @@ import cstjean.mobile2.mobile2_tp1.network.RetrofitInstance
 import cstjean.mobile2.mobile2_tp1.notification.NotificationHelper
 import cstjean.mobile2.mobile2_tp1.repository.FusedLocationRepository
 import cstjean.mobile2.mobile2_tp1.repository.RoomSessionRepository
+import cstjean.mobile2.mobile2_tp1.util.LockManager
 import cstjean.mobile2.mobile2_tp1.worker.ReminderWorker
 import java.util.concurrent.TimeUnit
 
@@ -32,6 +33,8 @@ class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         SessionManager.initialize(this)
+        // Lit le paramètre « Verrouiller l'application » conservé localement
+        LockManager.initialize()
         NotificationHelper(this).createReminderChannel()
         scheduleReminders()
     }

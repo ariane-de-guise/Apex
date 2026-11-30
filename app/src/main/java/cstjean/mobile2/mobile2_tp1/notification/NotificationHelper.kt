@@ -16,8 +16,7 @@ import androidx.core.net.toUri
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DEEP_LINK_SESSION
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import cstjean.mobile2.mobile2_tp1.util.FormatUtils
 
 /**
  * Centralise la création des canaux et l'affichage des notifications de l'application.
@@ -76,12 +75,13 @@ class NotificationHelper(private val context: Context) {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
         }
+        // Le texte est construit au moment de l'affichage, dans la langue courante
         val time = session.scheduledAt
-            ?.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+            ?.let { FormatUtils.formatTime(it, FormatUtils.locale(context)) }
             .orEmpty()
         val text = context.getString(
             R.string.notification_reminder_text,
-            session.type.display,
+            context.getString(session.type.labelRes),
             time,
             session.place
         )
@@ -157,16 +157,8 @@ class NotificationHelper(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val timeFormatted = context.getString(
-            R.string.txt_duration_time,
-            seconds / 3600,
-            (seconds % 3600) / 60,
-            seconds % 60
-        )
-        val distanceFormatted = context.getString(
-            R.string.txt_distance_km,
-            distanceMeters / 1000.0
-        )
+        val timeFormatted = FormatUtils.formatDuration(seconds)
+        val distanceFormatted = FormatUtils.formatDistance(context, distanceMeters)
 
         return NotificationCompat.Builder(context, CHANNEL_TRACKING_ID)
             .setContentTitle(context.getString(R.string.notification_tracking_title))

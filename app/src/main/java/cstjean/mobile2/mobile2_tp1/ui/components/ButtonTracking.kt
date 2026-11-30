@@ -1,5 +1,6 @@
 package cstjean.mobile2.mobile2_tp1.ui.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -26,7 +27,9 @@ fun ButtonTracking(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier.padding(0.dp, 20.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
     ) {
         Text(text = stringResource(R.string.btn_tracking_label))
     }

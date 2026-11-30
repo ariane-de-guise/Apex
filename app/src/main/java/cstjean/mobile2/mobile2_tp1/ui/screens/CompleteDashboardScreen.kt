@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -87,7 +90,7 @@ fun CompleteDashboardScreen(
         AlertDialog(
             onDismissRequest = { suggestionId = null },
             title = { Text(stringResource(R.string.title_suggestion)) },
-            text = { Text(stringResource(R.string.txt_suggestion_message, suggestion.title, suggestion.type.display)) },
+            text = { Text(stringResource(R.string.txt_suggestion_message, suggestion.title, stringResource(suggestion.type.labelRes))) },
             confirmButton = {
                 TextButton(onClick = {
                     suggestionId = null
@@ -135,10 +138,16 @@ fun CompleteDashboardScreen(
                 // Toujours présent : même suggestion sans secousse (ou sans accéléromètre)
                 Button(
                     onClick = { suggestSession() },
+                    // Même largeur que les cartes du tableau de bord (marges de 16 dp)
                     modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(top = 8.dp)
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp, top = 16.dp)
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.Shuffle,
+                        contentDescription = null,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
                     Text(stringResource(R.string.txt_btn_surprise_me))
                 }
                 if (uiState.isLoading) {

@@ -2,6 +2,8 @@ package cstjean.mobile2.mobile2_tp1.database
 
 import androidx.room.TypeConverter
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import java.time.LocalDateTime
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -12,25 +14,35 @@ import kotlin.time.Duration.Companion.seconds
  */
 class Converters {
     /**
-     * Convertit une liste de chaînes en une valeur séparée par des virgules.
+     * Convertit une liste de chaînes en JSON. Le JSON conserve les virgules
+     * contenues dans les éléments (ex. : une consigne d'exercice).
      *
      * @param value Liste à convertir, ou null.
-     * @return Chaîne représentant la liste, ou null.
+     * @return Chaîne JSON représentant la liste, ou null.
      */
     @TypeConverter
     fun fromStringList(value: List<String>?): String? {
-        return value?.joinToString(",")
+        return value?.let { Json.encodeToString(it) }
     }
 
     /**
-     * Reconstitue une liste à partir de sa représentation séparée par des virgules.
+     * Reconstitue une liste à partir de sa représentation JSON. Les valeurs
+     * enregistrées avant ce format (séparées par des virgules) restent lisibles.
      *
      * @param value Chaîne enregistrée, ou null.
-     * @return Liste découpée, ou liste vide si la valeur est nulle ou vide.
+     * @return Liste reconstituée, ou liste vide si la valeur est nulle ou vide.
      */
     @TypeConverter
     fun toStringList(value: String?): List<String> {
-        return if (value.isNullOrBlank()) emptyList() else value.split(",")
+        if (value.isNullOrBlank()) return emptyList()
+        return try {
+            Json.decodeFromString<List<String>>(value)
+        } catch (e: SerializationException) {
+            // Ancien format : éléments séparés par des virgules
+            value.split(",")
+        } catch (e: IllegalArgumentException) {
+            value.split(",")
+        }
     }
 
     /**

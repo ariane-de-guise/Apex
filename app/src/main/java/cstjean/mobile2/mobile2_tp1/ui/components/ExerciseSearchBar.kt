@@ -99,14 +99,19 @@ fun ExerciseSearchBar(
         }
 
         results.forEach { exercise ->
-            Text(
-                text = exercise.title,
-                style = MaterialTheme.typography.bodyLarge,
+            // Nom de l'exercice et première consigne (dans la langue de l'application)
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onExerciseSelected(exercise) }
                     .padding(vertical = 12.dp)
-            )
+            ) {
+                Text(
+                    text = exercise.title,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                ExerciseDescription(exercise)
+            }
             HorizontalDivider()
         }
     }

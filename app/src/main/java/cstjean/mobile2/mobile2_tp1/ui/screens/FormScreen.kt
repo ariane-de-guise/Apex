@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -35,13 +38,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -199,11 +200,13 @@ private fun FormContent(
     }
 
     val isTitleTooShort = newTitle.isNotEmpty() && newTitle.length < minCharTitle
-    // L'erreur du lieu s'affiche seulement après une tentative de sauvegarde
-    var triedToSave by rememberSaveable { mutableStateOf(false) }
-    val isLocationEmpty = triedToSave && newLocation.isEmpty()
+    // Validation en temps réel : l'erreur du lieu s'affiche dès que le champ a été modifié
+    var isLocationTouched by rememberSaveable { mutableStateOf(false) }
+    val isLocationEmpty = isLocationTouched && newLocation.isBlank()
 
+    // Le bouton reste désactivé tant qu'une règle n'est pas respectée (lieu obligatoire inclus)
     val isFormValide = newTitle.length >= minCharTitle &&
+        newLocation.isNotBlank() &&
         (!isMusculation || uiState.areExercisesValid) &&
         scheduledAtError == null
 
@@ -224,7 +227,9 @@ private fun FormContent(
                     .padding(innerPadding)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp)) {
+                    .padding(16.dp),
+                    // Espacement régulier entre tous les champs du formulaire
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = newTitle,
                         onValueChange = { newTitle = it },
@@ -235,10 +240,12 @@ private fun FormContent(
                             if (isTitleTooShort) {
                                 Text(
                                     stringResource(R.string.error_title, minCharTitle),
-                                    color = Color.Red)
+                                    color = MaterialTheme.colorScheme.error)
                             }
                         },
-                        shape = RoundedCornerShape(10.dp)
+                        singleLine = true,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     MenuDropDownActivity(
@@ -248,7 +255,10 @@ private fun FormContent(
 
                     OutlinedTextField(
                         value = newLocation,
-                        onValueChange = { newLocation = it },
+                        onValueChange = {
+                            newLocation = it
+                            isLocationTouched = true
+                        },
                         label = { Text(stringResource(R.string.title_place)) },
                         placeholder = {Text(stringResource(R.string.txt_place))},
                         isError = isLocationEmpty,
@@ -256,23 +266,26 @@ private fun FormContent(
                             if (isLocationEmpty) {
                                 Text(
                                     stringResource(R.string.error_place),
-                                    color = Color.Red)
+                                    color = MaterialTheme.colorScheme.error)
                             }
                         },
-                        shape = RoundedCornerShape(10.dp)
+                        singleLine = true,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     //switch
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = 4.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             stringResource(R.string.title_outside),
-                            fontSize = 20.sp)
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.weight(1f))
 
                         Switch(
                             checked = newOutsideField,
@@ -283,19 +296,21 @@ private fun FormContent(
                     ScheduledAtField(
                         scheduledAt = newScheduledAt,
                         error = scheduledAtError,
-                        onScheduledAtChange = { newScheduledAt = it }
+                        onScheduledAtChange = { newScheduledAt = it },
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = 4.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             stringResource(R.string.title_reminder),
-                            fontSize = 20.sp)
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.weight(1f))
 
                         Switch(
                             checked = newReminderEnabled,
@@ -362,8 +377,16 @@ private fun FormContent(
                         } else {
                             Button(
                                 onClick = { showSearch = true },
-                                modifier = Modifier.padding(top = 8.dp)
+                                // Même largeur que les champs du formulaire
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 8.dp)
                             ) {
+                                Icon(
+                                    imageVector = Icons.Default.Add,
+                                    contentDescription = null,
+                                    modifier = Modifier.padding(end = 8.dp)
+                                )
                                 Text(stringResource(R.string.txt_btn_add_exercise))
                             }
                         }
@@ -381,8 +404,6 @@ private fun FormContent(
                         enabled = isFormValide
 
                     ) {
-                        triedToSave = true
-                        if (newLocation.isEmpty()) return@BtnSave
                         onSave(
                             Session(
                                 title = newTitle,

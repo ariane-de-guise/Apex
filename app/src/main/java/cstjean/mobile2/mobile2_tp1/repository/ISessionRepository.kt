@@ -105,13 +105,14 @@ interface ISessionRepository {
     suspend fun markReminderSent(id: Int)
 
     /**
-     * Recherche des exercices dans le catalogue MoveBase (résultats en français).
+     * Recherche des exercices dans le catalogue MoveBase.
      *
      * @param keyword Mot-clé fourni par l'utilisateur.
      * @param apiKey Clé RapidAPI.
+     * @param lang Langue des résultats (« fr » ou « en »).
      * @return Les exercices trouvés, ou un échec (ex. : absence de connexion).
      */
-    suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>>
+    suspend fun searchExercises(keyword: String, apiKey: String, lang: String): Result<List<Exercise>>
 
     /**
      * Enregistre la distance parcourue et la durée du suivi GPS d'une séance.

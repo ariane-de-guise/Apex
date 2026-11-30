@@ -17,10 +17,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -38,6 +41,7 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
+import cstjean.mobile2.mobile2_tp1.util.FormatUtils
 
 /**
  * Ligne réutilisable "label + valeur".
@@ -72,12 +76,16 @@ fun SessionDetailContent(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    // Lu depuis LocalConfiguration (observable) : un changement de langue recompose
+    val locale = configuration.locales[0]
     val trackingState = viewModel?.trackingState?.collectAsStateWithLifecycle()?.value
 
-    var showLocationRationaleDialog by remember { mutableStateOf(false) }
-    var showCoarseWarningDialog by remember { mutableStateOf(false) }
-    var showDeniedDialog by remember { mutableStateOf(false) }
-    var showCompletionDialog by remember { mutableStateOf(false) }
+    // rememberSaveable : une rotation de l'écran ne ferme pas les boîtes de dialogue
+    var showLocationRationaleDialog by rememberSaveable { mutableStateOf(false) }
+    var showCoarseWarningDialog by rememberSaveable { mutableStateOf(false) }
+    var showDeniedDialog by rememberSaveable { mutableStateOf(false) }
+    var showCompletionDialog by rememberSaveable { mutableStateOf(false) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -124,6 +132,14 @@ fun SessionDetailContent(
     val isTrackingActive = trackingState?.isTracking == true
     val isCurrentSessionTracking = isTrackingActive && trackingState?.sessionId == session.id
 
+    // Fin du suivi de cette séance (depuis la fiche ou la notification) : on propose
+    // de marquer la séance comme complétée
+    var wasTracking by rememberSaveable { mutableStateOf(isCurrentSessionTracking) }
+    LaunchedEffect(isCurrentSessionTracking) {
+        if (wasTracking && !isCurrentSessionTracking) showCompletionDialog = true
+        wasTracking = isCurrentSessionTracking
+    }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -135,7 +151,7 @@ fun SessionDetailContent(
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 8.dp)
         )
-        DetailField(stringResource(R.string.txt_type_card), session.type.display)
+        DetailField(stringResource(R.string.txt_type_card), stringResource(session.type.labelRes))
         DetailField(
             stringResource(R.string.txt_place_card),
             session.place + " (" +
@@ -151,39 +167,35 @@ fun SessionDetailContent(
         if (session.distanceMeters != null && session.distanceMeters > 0) {
             DetailField(
                 stringResource(R.string.txt_detail_distance_traveled),
-                stringResource(R.string.txt_distance_km, session.distanceMeters / 1000.0)
+                FormatUtils.formatDistance(context, session.distanceMeters, locale)
             )
         }
         if (session.duration != null) {
-            val seconds = session.duration.inWholeSeconds
-            val formattedDuration = stringResource(
-                R.string.txt_duration_time,
-                seconds / 3600,
-                (seconds % 3600) / 60,
-                seconds % 60
-            )
+            val formattedDuration = FormatUtils.formatDuration(session.duration.inWholeSeconds)
             DetailField(stringResource(R.string.txt_detail_duration_recorded), formattedDuration)
         }
 
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Text(
-                    text = stringResource(R.string.txt_notes_label),
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+        // La carte des notes n'est affichée que s'il y a des notes
+        if (session.note.isNotBlank()) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                 )
-                Text(
-                    text = session.note,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.txt_notes_label),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                    )
+                    Text(
+                        text = session.note,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
         }
 
@@ -210,17 +222,8 @@ fun SessionDetailContent(
 
             if (isCurrentSessionTracking && trackingState != null) {
                 // Affichage direct pendant le suivi en cours
-                val seconds = trackingState.elapsedSeconds
-                val timeFormatted = stringResource(
-                    R.string.txt_duration_time,
-                    seconds / 3600,
-                    (seconds % 3600) / 60,
-                    seconds % 60
-                )
-                val distanceFormatted = stringResource(
-                    R.string.txt_distance_km,
-                    trackingState.distanceMeters / 1000.0
-                )
+                val timeFormatted = FormatUtils.formatDuration(trackingState.elapsedSeconds)
+                val distanceFormatted = FormatUtils.formatDistance(context, trackingState.distanceMeters, locale)
 
                 Card(
                     modifier = Modifier
@@ -248,12 +251,10 @@ fun SessionDetailContent(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Button(
-                            onClick = {
-                                viewModel.stopTracking(context) {
-                                    showCompletionDialog = true
-                                }
-                            },
-                            modifier = Modifier.padding(top = 12.dp)
+                            onClick = { viewModel.stopTracking(context) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp)
                         ) {
                             Text(stringResource(R.string.txt_stop_tracking))
                         }
@@ -342,6 +343,31 @@ fun SessionDetailContent(
     }
 }
 
+/**
+ * Construit le résumé « séries × répétitions · charge » d'un exercice, avec les
+ * pluriels et le séparateur décimal propres à la langue de l'appareil.
+ *
+ * @param exercise Exercice à résumer.
+ * @return Le résumé traduit (ex. : « 4 séries × 10 répétitions · 62,5 kg »).
+ */
+@Composable
+fun exerciseSummary(exercise: Exercise): String {
+    val configuration = LocalConfiguration.current
+    // Lu depuis LocalConfiguration (observable) : un changement de langue recompose
+    val locale = configuration.locales[0]
+    val sets = exercise.sets ?: 0
+    val reps = exercise.reps ?: 0
+    val setsText = pluralStringResource(R.plurals.txt_nb_sets, sets, sets)
+    val repsText = pluralStringResource(R.plurals.txt_nb_reps, reps, reps)
+    val load = exercise.load
+    // Sans charge (exercice au poids du corps), on n'affiche pas « - kg »
+    return if (load == null) {
+        stringResource(R.string.txt_sets_reps, setsText, repsText)
+    } else {
+        stringResource(R.string.txt_sets_reps_load, setsText, repsText, FormatUtils.formatNumber(load, locale))
+    }
+}
+
 /** Affiche le titre, le nombre de séries et de répétitions ainsi que la charge d'un exercice. */
 @Composable
 private fun MusculationContent(exercise: Exercise) {
@@ -353,12 +379,7 @@ private fun MusculationContent(exercise: Exercise) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(exercise.title, style = MaterialTheme.typography.titleMedium)
             Text(
-                stringResource(
-                    R.string.txt_sets_reps_load,
-                    exercise.sets ?: 0,
-                    exercise.reps ?: 0,
-                    exercise.load?.toString() ?: stringResource(R.string.txt_no_load)
-                ),
+                text = exerciseSummary(exercise),
                 style = MaterialTheme.typography.bodyMedium
             )
             val targetLabel = stringResource(R.string.txt_target_formatted, exercise.target.orEmpty())

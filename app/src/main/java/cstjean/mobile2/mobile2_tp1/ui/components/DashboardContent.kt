@@ -51,7 +51,7 @@ fun DashboardContent(
         item {
             CounterIndicator(
                 sessions,
-                modifier = Modifier.padding(0.dp, 16.dp)
+                modifier = Modifier.padding(bottom = 8.dp)
             )
         }
         item {

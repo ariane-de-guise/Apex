@@ -65,7 +65,10 @@ class MainActivity : FragmentActivity() {
                 }
             )
         } else {
+            // L'appareil n'offre plus d'authentification (ex. : code retiré) : la protection
+            // est impossible, on désactive donc le paramètre au lieu de bloquer l'utilisateur.
             Log.w("BIOMETRIC", "Biométrie non configurée.")
+            LockManager.setLockEnabled(false)
         }
     }
 }

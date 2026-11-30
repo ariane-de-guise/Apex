@@ -2,12 +2,12 @@ package cstjean.mobile2.mobile2_tp1.ui.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.ProgressIndicatorDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,14 +39,16 @@ fun ProgressIndicator(
             .padding(8.dp),
     ) {
         LinearProgressIndicator(
-            color = ProgressIndicatorDefaults.linearColor,
-            trackColor = Color(240,200,200),
+            color = MaterialTheme.colorScheme.primary,
+            // Piste aux couleurs du thème pour rester lisible en clair comme en sombre
+            trackColor = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.2f),
             progress = { progression },
             gapSize = 0.dp,
-            strokeCap = StrokeCap.Square,
+            strokeCap = StrokeCap.Round,
             drawStopIndicator = {},
             modifier = Modifier
-                .fillMaxWidth())
+                .fillMaxWidth()
+                .height(8.dp))
     }
 }
 

@@ -56,7 +56,7 @@ fun SessionListItemCard(
                     text = session.title,
                     style = MaterialTheme.typography.titleMedium
                 )
-                Text(text = session.type.display)
+                Text(text = stringResource(session.type.labelRes))
                 Text(text = session.place)
             }
             IconButton(onClick = { onFavoriteClick(session) }) {
@@ -66,7 +66,14 @@ fun SessionListItemCard(
                     } else {
                         Icons.Filled.FavoriteBorder
                     },
-                    contentDescription = stringResource(R.string.txt_favorite_content_description),
+                    // Une icône qui agit : on décrit l'ACTION
+                    contentDescription = stringResource(
+                        if (session.isFavorite) {
+                            R.string.txt_remove_favorite_content_description
+                        } else {
+                            R.string.txt_add_favorite_content_description
+                        }
+                    ),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
