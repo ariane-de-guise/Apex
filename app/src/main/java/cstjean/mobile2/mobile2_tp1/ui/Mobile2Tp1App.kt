@@ -24,14 +24,17 @@ import cstjean.mobile2.mobile2_tp1.ui.navigation.CreateExerciseRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DEEP_LINK_SESSION
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DashboardRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.EditSessionRoute
+import cstjean.mobile2.mobile2_tp1.ui.navigation.ExerciseDetailRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.NextSessionRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.SessionListRoute
 import cstjean.mobile2.mobile2_tp1.ui.navigation.WorkoutRoute
 import cstjean.mobile2.mobile2_tp1.ui.screens.CompleteDashboardScreen
+import cstjean.mobile2.mobile2_tp1.ui.screens.ExerciseDetailScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.FormScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.SessionDetailScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.SessionListScreen
 import cstjean.mobile2.mobile2_tp1.ui.screens.WorkoutScreen
+import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseDetailViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseViewModel
@@ -41,7 +44,6 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.WorkoutViewModel
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
 import cstjean.mobile2.mobile2_tp1.ui.navigation.SettingsRoute
 import cstjean.mobile2.mobile2_tp1.ui.screens.SettingScreen
-import cstjean.mobile2.mobile2_tp1.util.LockManager
 
 
 /**
@@ -145,7 +147,23 @@ private fun Mobile2Tp1NavHost(
             WorkoutScreen(
                 viewModel = viewModel(factory = viewModelFactory {
                     initializer { WorkoutViewModel(repository, route.idSession) }
-                })
+                }),
+                onBackClick = { navController.popBackStack() },
+                onEditClick = { navController.navigate(EditSessionRoute(idSession = route.idSession)) },
+                onExerciseClick = { exercise ->
+                    navController.navigate(
+                        ExerciseDetailRoute(idSession = route.idSession, idExercise = exercise.id)
+                    )
+                }
+            )
+        }
+        composable<ExerciseDetailRoute> { backStackEntry ->
+            val route: ExerciseDetailRoute = backStackEntry.toRoute()
+            ExerciseDetailScreen(
+                viewModel = viewModel(factory = viewModelFactory {
+                    initializer { ExerciseDetailViewModel(repository, route.idSession, route.idExercise) }
+                }),
+                onBackClick = { navController.popBackStack() }
             )
         }
         // Le lien profond app://session/{idSession} (notification de rappel) ouvre aussi la fiche
@@ -206,11 +224,7 @@ private fun Mobile2Tp1NavHost(
             )
         }
         composable<SettingsRoute> {
-            SettingScreen(
-                onLockClick = {
-                    LockManager.lock()
-                }
-            )
+            SettingScreen()
         }
     }
 }

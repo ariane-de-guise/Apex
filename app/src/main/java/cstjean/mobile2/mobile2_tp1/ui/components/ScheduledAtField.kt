@@ -22,8 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import android.text.format.DateFormat
+import cstjean.mobile2.mobile2_tp1.util.FormatUtils
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -33,8 +37,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 /**
  * Champ « Date et heure prévues » du formulaire. L'icône ouvre un sélecteur de
@@ -58,9 +60,16 @@ fun ScheduledAtField(
     // Date choisie dans le 1er sélecteur, en attente de l'heure
     var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
 
+    // Locale de l'appareil, pour formater la date et l'heure selon la langue et la région
+    val configuration = LocalConfiguration.current
+    // Lu depuis LocalConfiguration (observable) : un changement de langue recompose
+    val locale = configuration.locales[0]
+    // Format 12 h ou 24 h selon les paramètres de l'appareil
+    val est24h = DateFormat.is24HourFormat(LocalContext.current)
+
     OutlinedTextField(
         value = scheduledAt
-            ?.format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT))
+            ?.let { FormatUtils.formatDateTime(it, locale) }
             .orEmpty(),
         onValueChange = {},
         readOnly = true,
@@ -76,7 +85,7 @@ fun ScheduledAtField(
         isError = error != null,
         supportingText = {
             if (error != null) {
-                Text(error, color = Color.Red)
+                Text(error, color = MaterialTheme.colorScheme.error)
             }
         },
         shape = RoundedCornerShape(10.dp),
@@ -114,7 +123,8 @@ fun ScheduledAtField(
     selectedDate?.let { date ->
         val timePickerState = rememberTimePickerState(
             initialHour = scheduledAt?.hour ?: 12,
-            initialMinute = scheduledAt?.minute ?: 0
+            initialMinute = scheduledAt?.minute ?: 0,
+            is24Hour = est24h
         )
         AlertDialog(
             onDismissRequest = { selectedDate = null },

@@ -26,7 +26,7 @@ import cstjean.mobile2.mobile2_tp1.R
 class RoomSessionRepository(
     private val database: AppDatabase,
     private val apiService: MoveBaseApiService = RetrofitInstance.api,
-    private val context: Context? = null
+    private val context: Context
 ) : ISessionRepository {
     private val sessionDao = database.sessionDao()
     private val exerciseDao = database.exerciseDao()
@@ -99,24 +99,22 @@ class RoomSessionRepository(
 
     override suspend fun markReminderSent(id: Int) = sessionDao.markReminderSent(id)
 
-    override suspend fun searchExercises(keyword: String, apiKey: String): Result<List<Exercise>> {
+    override suspend fun searchExercises(keyword: String, apiKey: String, lang: String): Result<List<Exercise>> {
         if (keyword.isBlank()) {
-            val msg = context?.getString(R.string.error_keyword_blank) ?: "Saisissez un mot-clé."
+            val msg = context.getString(R.string.error_keyword_blank)
             return Result.failure(IllegalArgumentException(msg))
         }
         if (apiKey.isBlank()) {
-            val msg = context?.getString(R.string.error_api_key_missing)
-                ?: "Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l'application."
+            val msg = context.getString(R.string.error_api_key_missing)
             return Result.failure(IllegalStateException(msg))
         }
         return try {
-            val response = apiService.searchExercises(keyword.trim(), apiKey.trim())
+            val response = apiService.searchExercises(keyword.trim(), apiKey.trim(), lang = lang)
             Result.success(response.data.map { it.toModel() })
         } catch (e: CancellationException) {
             throw e
         } catch (e: IOException) {
-            val msg = context?.getString(R.string.error_no_internet)
-                ?: "Aucune connexion Internet. Vos séances enregistrées restent accessibles."
+            val msg = context.getString(R.string.error_no_internet)
             Result.failure(IOException(msg, e))
         } catch (e: Exception) {
             Result.failure(e)

@@ -47,7 +47,7 @@ fun MenuDropDownActivity(
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable),
 
         readOnly = true,
-            value = selectedActivity.display,
+            value = stringResource(selectedActivity.labelRes),
             onValueChange = {},
             label = { Text(stringResource(R.string.title_activityType)) },
             placeholder = { Text(stringResource(R.string.txt_activityType)) },
@@ -62,7 +62,7 @@ fun MenuDropDownActivity(
         ) {
             TypeActivity.entries.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(text = option.display) },
+                    text = { Text(text = stringResource(option.labelRes)) },
                     onClick = {
                         onActivitySelected(option)
                         expanded = false

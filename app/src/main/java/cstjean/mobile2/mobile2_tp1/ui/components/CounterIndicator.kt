@@ -9,7 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,12 +42,15 @@ fun CounterIndicator(
             modifier = Modifier
                 .fillMaxWidth().padding(16.dp),
         ) {
+            val completedCount = countCompletedSessions(sessions)
             Text(
-                stringResource(
-                    R.string.txt_counter_completed,
-                    countCompletedSessions(sessions),
+                pluralStringResource(
+                    R.plurals.txt_counter_completed,
+                    completedCount,
+                    completedCount,
                     sessions.size
                 ),
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(8.dp)
             )
             ProgressIndicator(sessions)

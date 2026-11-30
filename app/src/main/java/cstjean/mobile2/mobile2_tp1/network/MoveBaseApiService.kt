@@ -14,7 +14,7 @@ interface MoveBaseApiService {
      * @param keyword Mot-clé de recherche.
      * @param apiKey Clé d'accès RapidAPI.
      * @param host Hôte RapidAPI associé au service.
-     * @param lang Langue des résultats (français par défaut).
+     * @param lang Langue des résultats (« fr » ou « en »), qui suit la langue de l'application.
      * @return Réponse contenant les exercices trouvés.
      */
     @GET("api/v1/exercises")
@@ -22,6 +22,6 @@ interface MoveBaseApiService {
         @Query("search") keyword: String,
         @Header("X-RapidAPI-Key") apiKey: String,
         @Header("X-RapidAPI-Host") host: String = "movebase.p.rapidapi.com",
-        @Query("lang") lang: String = "fr"
+        @Query("lang") lang: String
     ): MoveBaseResponseDto
 }

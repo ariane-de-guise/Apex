@@ -21,6 +21,9 @@ data class NextSessionRoute(val idSession: Int)
 @Serializable
 data class WorkoutRoute(val idSession: Int)
 
+@Serializable
+data class ExerciseDetailRoute(val idSession: Int, val idExercise: Int)
+
 /** Route vers l'écran du tableau de bord (écran de démarrage de l'application). */
 @Serializable
 object DashboardRoute

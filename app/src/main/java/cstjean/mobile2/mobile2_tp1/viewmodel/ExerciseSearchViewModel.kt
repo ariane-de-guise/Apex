@@ -36,7 +36,7 @@ class ExerciseSearchViewModel(
         viewModelScope.launch {
             try {
                 // Récupération de la clé du fichier local.properties
-                repository.searchExercises(query, BuildConfig.RAPIDAPI_KEY)
+                repository.searchExercises(query, BuildConfig.RAPIDAPI_KEY, apiLanguage())
                     .onSuccess { exercises -> _uiState.update { it.copy(results = exercises) } }
                     .onFailure { e -> _uiState.update { it.copy(error = e.message ?: e.localizedMessage) } }
             } catch (e: CancellationException) {
@@ -47,6 +47,17 @@ class ExerciseSearchViewModel(
                 _uiState.update { it.copy(isSearching = false) }
             }
         }
+    }
+
+    /**
+     * Langue demandée à l'API MoveBase : elle suit la langue de l'application
+     * (anglais si l'appareil est en anglais, français sinon).
+     *
+     * @return Le code de langue « en » ou « fr ».
+     */
+    private fun apiLanguage(): String {
+        val locale = java.util.Locale.getDefault()
+        return if (locale.language == "en") "en" else "fr"
     }
 
     /** Efface l'erreur de recherche actuellement affichée. */

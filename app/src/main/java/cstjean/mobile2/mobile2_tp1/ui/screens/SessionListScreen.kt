@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
@@ -143,6 +144,12 @@ private fun SessionListContent(
         if (!uiState.isLoading) {
             if (uiState.filteredSessions.isEmpty()) {
                 Text(text = stringResource(R.string.txt_no_session_found))
+            } else {
+                val nbSessions = uiState.filteredSessions.count()
+                Text(
+                    text = pluralStringResource(R.plurals.txt_nb_session_displayed, nbSessions, nbSessions),
+                    style = MaterialTheme.typography.labelLarge
+                )
             }
             LazyColumn(
                 contentPadding = PaddingValues(bottom = 70.dp),

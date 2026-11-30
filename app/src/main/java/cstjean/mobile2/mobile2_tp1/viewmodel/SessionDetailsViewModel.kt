@@ -77,21 +77,15 @@ class SessionDetailsViewModel(
     }
 
     /**
-     * Arrête le suivi, enregistre son résultat pour cette séance et appelle [onStopped].
+     * Demande l'arrêt du suivi. Le service enregistre lui-même la durée et la distance
+     * dans Room, que l'arrêt vienne de la fiche ou du bouton « Arrêter » de la notification.
      *
      * @param context Contexte utilisé pour arrêter le service.
-     * @param onStopped Action exécutée après l'enregistrement du résultat.
      */
-    fun stopTracking(context: Context, onStopped: () -> Unit) {
+    fun stopTracking(context: Context) {
         val intent = Intent(context, TrackingService::class.java).apply {
             action = TrackingService.ACTION_STOP
         }
         context.startService(intent)
-
-        val result = FusedLocationRepository.stopTracking()
-        viewModelScope.launch {
-            repository.updateTrackingResult(idSession, result.distanceMeters, result.elapsedSeconds)
-            onStopped()
-        }
     }
 }

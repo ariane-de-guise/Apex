@@ -24,14 +24,17 @@ class TrackingService : Service() {
         }
 
         val sessionId = intent?.getIntExtra(EXTRA_SESSION_ID, -1) ?: -1
-        if (sessionId != -1) {
-            FusedLocationRepository.startTracking(sessionId)
-            startForegroundServiceNotification()
-            startLocationUpdates()
-            startTimer()
+        if (sessionId == -1) {
+            // Le suivi n'est démarré que par une action de l'utilisateur : sans séance, on s'arrête
+            stopSelf()
+            return START_NOT_STICKY
         }
+        FusedLocationRepository.startTracking(sessionId)
+        startForegroundServiceNotification()
+        startLocationUpdates()
+        startTimer()
 
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     /** Démarre le service au premier plan avec la notification persistante du suivi. */
@@ -87,12 +90,28 @@ class TrackingService : Service() {
         )
     }
 
-    /** Annule les tâches du suivi et arrête le service au premier plan. */
+    /**
+     * Arrête les mises à jour de position et le chronomètre, enregistre la durée et
+     * la distance dans Room, puis arrête le service au premier plan. Le résultat est
+     * enregistré ici pour que l'arrêt fonctionne autant depuis la fiche que depuis
+     * le bouton « Arrêter » de la notification.
+     */
     private fun stopTrackingAndSelf() {
         locationJob?.cancel()
         timerJob?.cancel()
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        val result = FusedLocationRepository.stopTracking()
+        val sessionId = result.sessionId
+        serviceScope.launch {
+            if (result.isTracking && sessionId != null) {
+                (application as MyApplication).repository.updateTrackingResult(
+                    sessionId,
+                    result.distanceMeters,
+                    result.elapsedSeconds
+                )
+            }
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
     }
 
     override fun onDestroy() {
