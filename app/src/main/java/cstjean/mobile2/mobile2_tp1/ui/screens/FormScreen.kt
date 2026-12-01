@@ -210,215 +210,217 @@ private fun FormContent(
         (!isMusculation || uiState.areExercisesValid) &&
         scheduledAtError == null
 
-    Surface{
+    Surface {
         Scaffold(
             topBar = {
-            TopAppBar(
-                title = { Text(stringResource(if (isEditing) R.string.title_edit_page else R.string.title_page)) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                TopAppBar(
+                    title = { Text(stringResource(if (isEditing) R.string.title_edit_page else R.string.title_page)) },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 )
-            )
-        }){ innerPadding ->
-                Column(modifier = Modifier
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
-                    // Espacement régulier entre tous les champs du formulaire
-                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = newTitle,
-                        onValueChange = { newTitle = it },
-                        label = { Text(stringResource(R.string.title_newTrainingTitle)) },
-                        placeholder = {Text(stringResource(R.string.txt_newTraining))},
-                        isError = isTitleTooShort,
-                        supportingText = {
-                            if (isTitleTooShort) {
-                                Text(
-                                    stringResource(R.string.error_title, minCharTitle),
-                                    color = MaterialTheme.colorScheme.error)
-                            }
-                        },
-                        singleLine = true,
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    MenuDropDownActivity(
-                        selectedActivity = newExerciseType,
-                        onActivitySelected = { newExerciseType = it }
-                    )
-
-                    OutlinedTextField(
-                        value = newLocation,
-                        onValueChange = {
-                            newLocation = it
-                            isLocationTouched = true
-                        },
-                        label = { Text(stringResource(R.string.title_place)) },
-                        placeholder = {Text(stringResource(R.string.txt_place))},
-                        isError = isLocationEmpty,
-                        supportingText = {
-                            if (isLocationEmpty) {
-                                Text(
-                                    stringResource(R.string.error_place),
-                                    color = MaterialTheme.colorScheme.error)
-                            }
-                        },
-                        singleLine = true,
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    //switch
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            stringResource(R.string.title_outside),
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.weight(1f))
-
-                        Switch(
-                            checked = newOutsideField,
-                            onCheckedChange = { newOutsideField = it }
-                        )
-                    }
-
-                    ScheduledAtField(
-                        scheduledAt = newScheduledAt,
-                        error = scheduledAtError,
-                        onScheduledAtChange = { newScheduledAt = it },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            stringResource(R.string.title_reminder),
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.weight(1f))
-
-                        Switch(
-                            checked = newReminderEnabled,
-                            onCheckedChange = {
-                                newReminderEnabled = it
-                                if (it) onReminderEnabled()
-                            }
-                        )
-                    }
-
-                    if (newReminderEnabled && isNotificationDenied) {
-                        Text(
-                            stringResource(R.string.txt_notification_denied),
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
-
-                    SliderIntensite(
-                        intensity = newIntensity,
-                        onIntensityChange = {newIntensity = it}
-                    )
-
-                    OutlinedTextField(
-                        value = newNote,
-                        onValueChange = { newNote = it },
-                        label = { Text(stringResource(R.string.title_note)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        minLines = 5,
-                        maxLines = 8,
-                        shape = RoundedCornerShape(10.dp)
-                    )
-
-                    // Champs et fonctionnalités propres aux séances de musculation
-                    if (isMusculation) {
-                        Text(
-                            stringResource(R.string.title_exercises),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
-                        )
-                        uiState.exercises.forEachIndexed { index, input ->
-                            SessionExerciseItem(
-                                input = input,
-                                onSetsChange = { onSetsChange(index, it) },
-                                onRepsChange = { onRepsChange(index, it) },
-                                onLoadChange = { onLoadChange(index, it) },
-                                onRemoveClick = { onRemoveExercise(index) },
-                                modifier = Modifier.padding(vertical = 4.dp)
-                            )
+                // Espacement régulier entre tous les champs du formulaire
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedTextField(
+                    value = newTitle,
+                    onValueChange = { newTitle = it },
+                    label = { Text(stringResource(R.string.title_newTrainingTitle)) },
+                    placeholder = {Text(stringResource(R.string.txt_newTraining))},
+                    isError = isTitleTooShort,
+                    supportingText = {
+                        if (isTitleTooShort) {
+                            Text(
+                                stringResource(R.string.error_title, minCharTitle),
+                                color = MaterialTheme.colorScheme.error)
                         }
-                        if (showSearch) {
-                            ExerciseSearchBar(
-                                query = searchState.query,
-                                isSearching = searchState.isSearching,
-                                error = searchState.error,
-                                results = searchState.results,
-                                onQueryChange = onQueryChange,
-                                onSearchClick = onSearchClick,
-                                onExerciseSelected = {
-                                    onExerciseSelected(it)
-                                    showSearch = false
-                                },
-                                modifier = Modifier.padding(top = 8.dp)
-                            )
-                        } else {
-                            Button(
-                                onClick = { showSearch = true },
-                                // Même largeur que les champs du formulaire
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 8.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    contentDescription = null,
-                                    modifier = Modifier.padding(end = 8.dp)
-                                )
-                                Text(stringResource(R.string.txt_btn_add_exercise))
-                            }
-                        }
-                    }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-                    if (uiState.error != null) {
-                        Text(
-                            text = uiState.error,
-                            color = MaterialTheme.colorScheme.error,
+                MenuDropDownActivity(
+                    selectedActivity = newExerciseType,
+                    onActivitySelected = { newExerciseType = it }
+                )
+
+                OutlinedTextField(
+                    value = newLocation,
+                    onValueChange = {
+                        newLocation = it
+                        isLocationTouched = true
+                    },
+                    label = { Text(stringResource(R.string.title_place)) },
+                    placeholder = {Text(stringResource(R.string.txt_place))},
+                    isError = isLocationEmpty,
+                    supportingText = {
+                        if (isLocationEmpty) {
+                            Text(
+                                stringResource(R.string.error_place),
+                                color = MaterialTheme.colorScheme.error)
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                //switch
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        stringResource(R.string.title_outside),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f))
+
+                    Switch(
+                        checked = newOutsideField,
+                        onCheckedChange = { newOutsideField = it }
+                    )
+                }
+
+                ScheduledAtField(
+                    scheduledAt = newScheduledAt,
+                    error = scheduledAtError,
+                    onScheduledAtChange = { newScheduledAt = it },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        stringResource(R.string.title_reminder),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f))
+
+                    Switch(
+                        checked = newReminderEnabled,
+                        onCheckedChange = {
+                            newReminderEnabled = it
+                            if (it) onReminderEnabled()
+                        }
+                    )
+                }
+
+                if (newReminderEnabled && isNotificationDenied) {
+                    Text(
+                        stringResource(R.string.txt_notification_denied),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+
+                SliderIntensite(
+                    intensity = newIntensity,
+                    onIntensityChange = {newIntensity = it}
+                )
+
+                OutlinedTextField(
+                    value = newNote,
+                    onValueChange = { newNote = it },
+                    label = { Text(stringResource(R.string.title_note)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 5,
+                    maxLines = 8,
+                    shape = RoundedCornerShape(10.dp)
+                )
+
+                // Champs et fonctionnalités propres aux séances de musculation
+                if (isMusculation) {
+                    Text(
+                        stringResource(R.string.title_exercises),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                    )
+                    uiState.exercises.forEachIndexed { index, input ->
+                        SessionExerciseItem(
+                            input = input,
+                            onSetsChange = { onSetsChange(index, it) },
+                            onRepsChange = { onRepsChange(index, it) },
+                            onLoadChange = { onLoadChange(index, it) },
+                            onRemoveClick = { onRemoveExercise(index) },
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        )
+                    }
+                    if (showSearch) {
+                        ExerciseSearchBar(
+                            query = searchState.query,
+                            isSearching = searchState.isSearching,
+                            error = searchState.error,
+                            results = searchState.results,
+                            onQueryChange = onQueryChange,
+                            onSearchClick = onSearchClick,
+                            onExerciseSelected = {
+                                onExerciseSelected(it)
+                                showSearch = false
+                            },
                             modifier = Modifier.padding(top = 8.dp)
                         )
-                    }
-
-                    BtnSave(
-                        enabled = isFormValide
-
-                    ) {
-                        onSave(
-                            Session(
-                                title = newTitle,
-                                type = newExerciseType,
-                                place = newLocation,
-                                isOutside = newOutsideField,
-                                intensity = newIntensity,
-                                note = newNote,
-                                scheduledAt = newScheduledAt,
-                                isReminderEnabled = newReminderEnabled
+                    } else {
+                        Button(
+                            onClick = { showSearch = true },
+                            // Même largeur que les champs du formulaire
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 8.dp)
                             )
-                        )
+                            Text(stringResource(R.string.txt_btn_add_exercise))
+                        }
                     }
                 }
 
+                if (uiState.error != null) {
+                    Text(
+                        text = uiState.error,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+
+                BtnSave(
+                    enabled = isFormValide
+
+                ) {
+                    onSave(
+                        Session(
+                            title = newTitle,
+                            type = newExerciseType,
+                            place = newLocation,
+                            isOutside = newOutsideField,
+                            intensity = newIntensity,
+                            note = newNote,
+                            scheduledAt = newScheduledAt,
+                            isReminderEnabled = newReminderEnabled
+                        )
+                    )
+                }
+            }
         }
     }
 }

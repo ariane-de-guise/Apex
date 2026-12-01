@@ -43,41 +43,42 @@ class FusedLocationRepository(
             )
         }
 
-    /** Met à jour la durée écoulée du suivi. */
-    fun updateTick(seconds: Long) {
-        _state.value = _state.value.copy(elapsedSeconds = seconds)
+        /** Met à jour la durée écoulée du suivi. */
+        fun updateTick(seconds: Long) {
+            _state.value = _state.value.copy(elapsedSeconds = seconds)
+        }
+
+        /** Ajoute au suivi la distance séparant la position reçue de la précédente. */
+        fun onLocationReceived(newLocation: Location) {
+            lastLocation?.let { prev ->
+                val delta = prev.distanceTo(newLocation)
+                if (delta > 0.5) {
+                    _state.value = _state.value.copy(
+                        distanceMeters = _state.value.distanceMeters + delta
+                    )
+                }
+            }
+            lastLocation = newLocation
+        }
+
+        /** Termine le suivi, réinitialise son état et retourne son dernier résultat. */
+        fun stopTracking(): TrackingState {
+            val finalState = _state.value
+            _state.value = TrackingState(isTracking = false)
+            lastLocation = null
+            return finalState
+        }
     }
 
-    /** Ajoute au suivi la distance séparant la position reçue de la précédente. */
-    fun onLocationReceived(newLocation: Location) {
-        lastLocation?.let { prev ->
-            val delta = prev.distanceTo(newLocation)
-            if (delta > 0.5) {
-                _state.value = _state.value.copy(
-                    distanceMeters = _state.value.distanceMeters + delta
-                )
-            } }
-        lastLocation = newLocation
-    }
-
-    /** Termine le suivi, réinitialise son état et retourne son dernier résultat. */
-    fun stopTracking(): TrackingState {
-        val finalState = _state.value
-        _state.value = TrackingState(isTracking = false)
-        lastLocation = null
-        return finalState
-    }
-}
-
-/** Émet les positions GPS et retire les mises à jour lorsque le flux est annulé. */
-@SuppressLint("MissingPermission")
-fun positions(): Flow<Location> = callbackFlow {
+    /** Émet les positions GPS et retire les mises à jour lorsque le flux est annulé. */
+    @SuppressLint("MissingPermission")
+    fun positions(): Flow<Location> = callbackFlow {
         // La haute précision aide à calculer la distance; 3 s entre les mises à jour,
         // avec un minimum de 2 s, garde le suivi réactif sans solliciter le GPS chaque seconde.
-    val requete = LocationRequest.Builder(
-        Priority.PRIORITY_HIGH_ACCURACY,
-        3_000L
-    )
+        val requete = LocationRequest.Builder(
+            Priority.PRIORITY_HIGH_ACCURACY,
+            3_000L
+        )
             .setMinUpdateIntervalMillis(2_000L)
             .setMinUpdateDistanceMeters(1f)
             .build()
