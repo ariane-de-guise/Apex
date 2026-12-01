@@ -44,7 +44,11 @@ import androidx.core.content.ContextCompat
 import cstjean.mobile2.mobile2_tp1.util.FormatUtils
 
 /**
- * Ligne réutilisable "label + valeur".
+ * Ligne réutilisable "libellé + valeur".
+ *
+ * @param label Libellé affiché en couleur secondaire.
+ * @param value Valeur affichée après le libellé.
+ * @param modifier Modificateur appliqué au texte.
  */
 @Composable
 fun DetailField(label: String, value: String, modifier: Modifier = Modifier) {
@@ -68,12 +72,16 @@ fun DetailField(label: String, value: String, modifier: Modifier = Modifier) {
 /**
  * Affiche les détails d'une séance : informations, exercices, ainsi que le suivi GPS
  * et les boutons de démarrage/arrêt pour les séances à l'extérieur non complétées.
+ *
+ * @param session Séance à afficher.
+ * @param modifier Modificateur appliqué au contenu.
+ * @param viewModel ViewModel utilisé pour le suivi GPS, ou `null` (ex. : aperçu).
  */
 @Composable
 fun SessionDetailContent(
     session: Session,
-    viewModel: SessionDetailsViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: SessionDetailsViewModel? = null
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
@@ -154,9 +162,11 @@ fun SessionDetailContent(
         DetailField(stringResource(R.string.txt_type_card), stringResource(session.type.labelRes))
         DetailField(
             stringResource(R.string.txt_place_card),
-            session.place + " (" +
-                    stringResource(if (session.isOutside) R.string.txt_outside else R.string.txt_inside) +
-                    ")"
+            stringResource(
+                R.string.txt_place_with_setting,
+                session.place,
+                stringResource(if (session.isOutside) R.string.txt_outside else R.string.txt_inside)
+            )
         )
         DetailField(
             stringResource(R.string.txt_intensity_card),
@@ -209,7 +219,7 @@ fun SessionDetailContent(
                 Text(stringResource(R.string.txt_no_exercise))
             }
             session.exercises.forEach { exercise ->
-                MusculationContent(exercise)
+                StrengthExerciseContent(exercise)
             }
         }
 
@@ -220,7 +230,7 @@ fun SessionDetailContent(
                 modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
             )
 
-            if (isCurrentSessionTracking && trackingState != null) {
+            if (isCurrentSessionTracking) {
                 // Affichage direct pendant le suivi en cours
                 val timeFormatted = FormatUtils.formatDuration(trackingState.elapsedSeconds)
                 val distanceFormatted = FormatUtils.formatDistance(context, trackingState.distanceMeters, locale)
@@ -265,6 +275,14 @@ fun SessionDetailContent(
                     onClick = { requestPermissionsAndStart() },
                     enabled = !isTrackingActive
                 )
+                // Un seul suivi à la fois : on explique pourquoi le bouton est désactivé
+                if (isTrackingActive) {
+                    Text(
+                        text = stringResource(R.string.txt_tracking_other_session),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
@@ -357,8 +375,8 @@ fun exerciseSummary(exercise: Exercise): String {
     val locale = configuration.locales[0]
     val sets = exercise.sets ?: 0
     val reps = exercise.reps ?: 0
-    val setsText = pluralStringResource(R.plurals.txt_nb_sets, sets, sets)
-    val repsText = pluralStringResource(R.plurals.txt_nb_reps, reps, reps)
+    val setsText = pluralStringResource(R.plurals.txt_sets_count, sets, sets)
+    val repsText = pluralStringResource(R.plurals.txt_reps_count, reps, reps)
     val load = exercise.load
     // Sans charge (exercice au poids du corps), on n'affiche pas « - kg »
     return if (load == null) {
@@ -370,7 +388,7 @@ fun exerciseSummary(exercise: Exercise): String {
 
 /** Affiche le titre, le nombre de séries et de répétitions ainsi que la charge d'un exercice. */
 @Composable
-private fun MusculationContent(exercise: Exercise) {
+private fun StrengthExerciseContent(exercise: Exercise) {
     Card(
         modifier = Modifier
             .fillMaxWidth()

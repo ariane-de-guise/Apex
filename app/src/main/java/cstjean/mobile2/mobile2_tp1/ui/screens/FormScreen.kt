@@ -57,14 +57,13 @@ import cstjean.mobile2.mobile2_tp1.ui.components.MenuDropDownActivity
 import cstjean.mobile2.mobile2_tp1.ui.components.NotificationPermissionDialog
 import cstjean.mobile2.mobile2_tp1.ui.components.ScheduledAtField
 import cstjean.mobile2.mobile2_tp1.ui.components.SessionExerciseItem
-import cstjean.mobile2.mobile2_tp1.ui.components.SliderIntensite
+import cstjean.mobile2.mobile2_tp1.ui.components.IntensitySlider
 import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchUiState
 import cstjean.mobile2.mobile2_tp1.viewmodel.ExerciseSearchViewModel
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseUiState
 import cstjean.mobile2.mobile2_tp1.viewmodel.SessionExerciseViewModel
-import java.time.LocalDateTime
-
-var minCharTitle : Int = 3
+import cstjean.mobile2.mobile2_tp1.viewmodel.ScheduledAtError
+import androidx.compose.ui.res.pluralStringResource
 
 /**
  * Écran de création/modification d'une séance.
@@ -188,27 +187,27 @@ private fun FormContent(
     var newScheduledAt by rememberSaveable { mutableStateOf(initial?.scheduledAt) }
     var newReminderEnabled by rememberSaveable { mutableStateOf(initial?.isReminderEnabled ?: false) }
     var showSearch by rememberSaveable { mutableStateOf(false) }
-    val isMusculation = newExerciseType == TypeActivity.MUSCILATION
-
-    // Si le rappel est actif, la date et l'heure sont obligatoires et doivent être dans le futur
-    val scheduledAt = newScheduledAt
-    val scheduledAtError = when {
-        !newReminderEnabled -> null
-        scheduledAt == null -> stringResource(R.string.error_scheduled_at_required)
-        !scheduledAt.isAfter(LocalDateTime.now()) -> stringResource(R.string.error_scheduled_at_past)
-        else -> null
-    }
-
-    val isTitleTooShort = newTitle.isNotEmpty() && newTitle.length < minCharTitle
+    val isStrengthTraining = newExerciseType == TypeActivity.MUSCILATION
     // Validation en temps réel : l'erreur du lieu s'affiche dès que le champ a été modifié
     var isLocationTouched by rememberSaveable { mutableStateOf(false) }
-    val isLocationEmpty = isLocationTouched && newLocation.isBlank()
 
-    // Le bouton reste désactivé tant qu'une règle n'est pas respectée (lieu obligatoire inclus)
-    val isFormValide = newTitle.length >= minCharTitle &&
-        newLocation.isNotBlank() &&
-        (!isMusculation || uiState.areExercisesValid) &&
-        scheduledAtError == null
+    // Les règles de validation sont dans l'état du ViewModel; l'écran ne fait qu'afficher le résultat
+    val validation = uiState.validate(
+        title = newTitle,
+        place = newLocation,
+        isPlaceTouched = isLocationTouched,
+        type = newExerciseType,
+        scheduledAt = newScheduledAt,
+        isReminderEnabled = newReminderEnabled
+    )
+    val isTitleTooShort = validation.isTitleTooShort
+    val isLocationEmpty = validation.isPlaceMissing
+    val isFormValid = validation.isValid
+    val scheduledAtError = when (validation.scheduledAtError) {
+        ScheduledAtError.REQUIRED -> stringResource(R.string.error_scheduled_at_required)
+        ScheduledAtError.PAST -> stringResource(R.string.error_scheduled_at_past)
+        null -> null
+    }
 
     Surface {
         Scaffold(
@@ -242,7 +241,11 @@ private fun FormContent(
                     supportingText = {
                         if (isTitleTooShort) {
                             Text(
-                                stringResource(R.string.error_title, minCharTitle),
+                                pluralStringResource(
+                                    R.plurals.error_title,
+                                    SessionExerciseUiState.MIN_TITLE_LENGTH,
+                                    SessionExerciseUiState.MIN_TITLE_LENGTH
+                                ),
                                 color = MaterialTheme.colorScheme.error)
                         }
                     },
@@ -331,7 +334,7 @@ private fun FormContent(
                     )
                 }
 
-                SliderIntensite(
+                IntensitySlider(
                     intensity = newIntensity,
                     onIntensityChange = {newIntensity = it}
                 )
@@ -347,7 +350,7 @@ private fun FormContent(
                 )
 
                 // Champs et fonctionnalités propres aux séances de musculation
-                if (isMusculation) {
+                if (isStrengthTraining) {
                     Text(
                         stringResource(R.string.title_exercises),
                         style = MaterialTheme.typography.titleMedium,
@@ -404,7 +407,7 @@ private fun FormContent(
                 }
 
                 BtnSave(
-                    enabled = isFormValide
+                    enabled = isFormValid
 
                 ) {
                     onSave(

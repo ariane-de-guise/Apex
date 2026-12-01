@@ -130,10 +130,10 @@ private fun WorkoutContent(
     onExerciseClick: (Exercise) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val libelleOuvrir = stringResource(R.string.txt_view_exercise_details)
+    val openLabel = stringResource(R.string.txt_view_exercise_details)
     LazyColumn(modifier = modifier.fillMaxSize().padding(16.dp)) {
         items(exercises, key = { it.id }) { exercise ->
-            val etatLisible = stringResource(
+            val stateLabel = stringResource(
                 if (exercise.completed) R.string.txt_exercise_state_done else R.string.txt_exercise_state_todo
             )
             Row(
@@ -148,7 +148,7 @@ private fun WorkoutContent(
                     onCheckedChange = { onExerciseCheck(exercise) },
                     modifier = Modifier.semantics {
                         contentDescription = exercise.title
-                        stateDescription = etatLisible
+                        stateDescription = stateLabel
                     }
                 )
                 // Le reste de la ligne ouvre la fiche détaillée de l'exercice
@@ -156,7 +156,7 @@ private fun WorkoutContent(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .weight(1f)
-                        .clickable(onClickLabel = libelleOuvrir) { onExerciseClick(exercise) }
+                        .clickable(onClickLabel = openLabel) { onExerciseClick(exercise) }
                         .padding(vertical = 4.dp)
                 ) {
                     Column(modifier = Modifier.weight(1f)) {

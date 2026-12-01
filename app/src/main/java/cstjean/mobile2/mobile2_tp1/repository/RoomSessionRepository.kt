@@ -1,6 +1,8 @@
 package cstjean.mobile2.mobile2_tp1.repository
 
+import android.content.Context
 import androidx.room.withTransaction
+import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Exercise
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.database.AppDatabase
@@ -14,14 +16,15 @@ import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalDateTime
 
-import android.content.Context
-import cstjean.mobile2.mobile2_tp1.R
-
 /**
  * Implémente l'accès aux séances avec Room et la recherche d'exercices via MoveBase.
  *
  * Les opérations qui modifient une séance et ses exercices sont exécutées dans
  * une transaction afin de conserver leur cohérence.
+ *
+ * @property database Base de données Room de l'application.
+ * @property apiService Service réseau MoveBase.
+ * @property context Contexte utilisé pour obtenir les messages d'erreur traduits.
  */
 class RoomSessionRepository(
     private val database: AppDatabase,
@@ -30,9 +33,6 @@ class RoomSessionRepository(
 ) : ISessionRepository {
     private val sessionDao = database.sessionDao()
     private val exerciseDao = database.exerciseDao()
-
-    override suspend fun loadSessions(): List<Session> =
-        sessionDao.getSessionsWithExercises().map { it.toModel() }
 
     override fun observeSessions(): Flow<List<Session>> =
         sessionDao.observeSessionsWithExercises().map { sessions -> sessions.map { it.toModel() } }
@@ -120,6 +120,7 @@ class RoomSessionRepository(
             Result.failure(e)
         }
     }
+
     override suspend fun updateTrackingResult(id: Int, distanceMeters: Double, durationSeconds: Long) {
         sessionDao.updateTrackingResult(id, distanceMeters, durationSeconds)
     }

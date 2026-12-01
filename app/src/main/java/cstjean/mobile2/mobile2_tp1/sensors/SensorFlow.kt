@@ -15,47 +15,51 @@ import kotlin.math.sqrt
  * Émet les valeurs brutes d'un capteur. L'écouteur est inscrit au début de la
  * collecte et désinscrit automatiquement quand la collecte est annulée.
  *
- * @param capteur Capteur à écouter.
- * @param delai Fréquence d'échantillonnage (constante `SENSOR_DELAY_*`).
+ * @param sensor Capteur à écouter.
+ * @param samplingPeriod Fréquence d'échantillonnage (constante `SENSOR_DELAY_*`).
  * @return Un [Flow] émettant une copie des valeurs à chaque changement.
  */
-fun SensorManager.valeurs(
-    capteur: Sensor,
-    delai: Int = SensorManager.SENSOR_DELAY_GAME
+fun SensorManager.sensorValues(
+    sensor: Sensor,
+    samplingPeriod: Int = SensorManager.SENSOR_DELAY_GAME
 ): Flow<FloatArray> = callbackFlow {
-    val ecouteur = object : SensorEventListener {
-        override fun onSensorChanged(evenement: SensorEvent) {
-            trySend(evenement.values.clone())
+    val listener = object : SensorEventListener {
+        override fun onSensorChanged(event: SensorEvent) {
+            trySend(event.values.clone())
         }
 
-        override fun onAccuracyChanged(capteur: Sensor, precision: Int) {}
+        override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
     }
-    registerListener(ecouteur, capteur, delai)
-    awaitClose { unregisterListener(ecouteur) }
+    registerListener(listener, sensor, samplingPeriod)
+    awaitClose { unregisterListener(listener) }
 }
 
 /**
  * Émet un événement chaque fois que l'appareil est secoué. Si l'appareil n'a
  * pas d'accéléromètre, le flux se termine aussitôt, sans erreur.
  *
- * @param delai Fréquence d'échantillonnage (constante `SENSOR_DELAY_*`).
- * @param seuilG Force minimale (en multiples de la gravité) pour compter une secousse.
- * @param delaiMs Délai minimal entre deux secousses, pour éviter les répétitions.
+ * @param samplingPeriod Fréquence d'échantillonnage (constante `SENSOR_DELAY_*`).
+ * @param thresholdG Force minimale (en multiples de la gravité) pour compter une secousse.
+ * @param minIntervalMs Délai minimal entre deux secousses, pour éviter les répétitions.
  * @return Un [Flow] émettant une valeur à chaque secousse détectée.
  */
-fun SensorManager.secousses(
-    delai: Int = SensorManager.SENSOR_DELAY_GAME,
-    seuilG: Float = 2.5f,
-    delaiMs: Long = 1000L
+fun SensorManager.shakes(
+    samplingPeriod: Int = SensorManager.SENSOR_DELAY_GAME,
+    thresholdG: Float = 2.5f,
+    minIntervalMs: Long = 1000L
 ): Flow<Unit> = flow {
-    val accelerometre = getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return@flow
-    var derniere = 0L
+    // Seuil de 2,5 g : au repos, l'accéléromètre mesure environ 1 g (la gravité) et les
+    // gestes ordinaires (marcher, poser le téléphone) restent sous 2 g. Il faut donc un
+    // mouvement vif et volontaire pour le dépasser, sans exiger une secousse violente.
+    // Le délai minimal (1 s) évite de compter plusieurs fois les pics d'une même secousse.
+    val accelerometer = getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return@flow
+    var lastShakeTime = 0L
 
-    valeurs(accelerometre, delai).collect { v ->
+    sensorValues(accelerometer, samplingPeriod).collect { v ->
         val force = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / SensorManager.GRAVITY_EARTH
-        val maintenant = SystemClock.elapsedRealtime()
-        if (force > seuilG && maintenant - derniere > delaiMs) {
-            derniere = maintenant
+        val now = SystemClock.elapsedRealtime()
+        if (force > thresholdG && now - lastShakeTime > minIntervalMs) {
+            lastShakeTime = now
             emit(Unit)
         }
     }

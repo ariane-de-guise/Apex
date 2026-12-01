@@ -16,11 +16,15 @@ import kotlinx.coroutines.flow.StateFlow
  * l'authentification.
  */
 object LockManager : DefaultLifecycleObserver {
-    private const val CLE_VERROUILLAGE_ACTIF = "verrouillage_actif"
-    private const val DELAI_VERROUILLAGE_MS = 30_000L
+    private const val KEY_LOCK_ENABLED = "verrouillage_actif"
+    private const val LOCK_DELAY_MS = 30_000L
+
+    /** Vrai pendant qu'une boîte d'authentification est affichée (évite les doublons). */
     var authenticationInProgress = false
+
+    /** Vrai si l'authentification a déjà été proposée automatiquement depuis le verrouillage. */
     var autoPromptShown = false
-    private var nbMillisecondsBackground = 0L
+    private var backgroundSinceMs = 0L
 
     // Paramètre « Verrouiller l'application »
     private val _lockEnabled = MutableStateFlow(false)
@@ -35,20 +39,20 @@ object LockManager : DefaultLifecycleObserver {
      * l'application démarre verrouillée. À appeler après l'initialisation de [SecureStorage].
      */
     fun initialize() {
-        val actif = SecureStorage.getKey(CLE_VERROUILLAGE_ACTIF) == true.toString()
-        _lockEnabled.value = actif
-        _locked.value = actif
+        val isEnabled = SecureStorage.getKey(KEY_LOCK_ENABLED) == true.toString()
+        _lockEnabled.value = isEnabled
+        _locked.value = isEnabled
     }
 
     override fun onStop(owner: LifecycleOwner) {
         // Enregistre l'instant précis où l'application quitte l'écran
-        nbMillisecondsBackground = SystemClock.elapsedRealtime()
+        backgroundSinceMs = SystemClock.elapsedRealtime()
     }
 
     override fun onStart(owner: LifecycleOwner) {
         // Au retour au premier plan, on vérifie si le délai de 30 secondes est dépassé
-        if (_lockEnabled.value && nbMillisecondsBackground > 0L &&
-            (SystemClock.elapsedRealtime() - nbMillisecondsBackground > DELAI_VERROUILLAGE_MS)
+        if (_lockEnabled.value && backgroundSinceMs > 0L &&
+            (SystemClock.elapsedRealtime() - backgroundSinceMs > LOCK_DELAY_MS)
         ) {
             _locked.value = true
             autoPromptShown = false
@@ -62,7 +66,7 @@ object LockManager : DefaultLifecycleObserver {
      * @param enabled Vrai pour activer le verrouillage.
      */
     fun setLockEnabled(enabled: Boolean) {
-        SecureStorage.saveKey(CLE_VERROUILLAGE_ACTIF, enabled.toString())
+        SecureStorage.saveKey(KEY_LOCK_ENABLED, enabled.toString())
         _lockEnabled.value = enabled
         if (!enabled) _locked.value = false
     }

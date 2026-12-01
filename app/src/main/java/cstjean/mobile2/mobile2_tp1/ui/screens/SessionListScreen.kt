@@ -145,9 +145,9 @@ private fun SessionListContent(
             if (uiState.filteredSessions.isEmpty()) {
                 Text(text = stringResource(R.string.txt_no_session_found))
             } else {
-                val nbSessions = uiState.filteredSessions.count()
+                val sessionCount = uiState.filteredSessions.count()
                 Text(
-                    text = pluralStringResource(R.plurals.txt_nb_session_displayed, nbSessions, nbSessions),
+                    text = pluralStringResource(R.plurals.txt_sessions_displayed_count, sessionCount, sessionCount),
                     style = MaterialTheme.typography.labelLarge
                 )
             }

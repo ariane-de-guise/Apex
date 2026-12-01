@@ -14,10 +14,10 @@ import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /**
- * Bouton sauvegarder pour la création d'un nouvel exercice.
+ * Bouton « Sauvegarder » du formulaire de création ou de modification d'une séance.
  *
- * @param enabled Permet de vérifier si le bouton est actif ou non.
- * @param onClick Action à exécuter lorsque le formulaire est complèté.
+ * @param enabled Indique si le bouton est actif (formulaire valide).
+ * @param onClick Action à exécuter lorsque le bouton est appuyé.
  */
 @Composable
 fun BtnSave(
@@ -44,7 +44,7 @@ fun BtnSavePreview(){
     Mobile2TP1Theme{
         BtnSave (
             enabled = true,
-            onClick = { println("save") }
+            onClick = {}
         )
     }
 }

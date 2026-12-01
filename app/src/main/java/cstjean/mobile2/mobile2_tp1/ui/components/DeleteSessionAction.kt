@@ -56,6 +56,6 @@ fun DeleteSessionAction(onDelete: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun DeleteSessionActionPreview() {
     Mobile2TP1Theme {
-        DeleteSessionAction(onDelete = { println("Delete action triggered") })
+        DeleteSessionAction(onDelete = {})
     }
 }

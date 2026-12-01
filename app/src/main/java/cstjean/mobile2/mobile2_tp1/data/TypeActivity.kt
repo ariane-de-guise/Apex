@@ -10,9 +10,9 @@ import kotlinx.serialization.Serializable
  * @property labelRes Ressource du nom du type affiché dans l'interface (traduit selon la langue).
  */
 @Serializable
-enum class TypeActivity(@StringRes val labelRes: Int) {
-    MUSCILATION(R.string.type_musculation),
-    COURSE(R.string.type_course),
-    VELO(R.string.type_velo),
-    NATATION(R.string.type_natation)
+enum class TypeActivity(@param:StringRes val labelRes: Int) {
+    MUSCILATION(R.string.type_strength_training),
+    COURSE(R.string.type_running),
+    VELO(R.string.type_cycling),
+    NATATION(R.string.type_swimming)
 }

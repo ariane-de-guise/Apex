@@ -21,6 +21,12 @@ data class NextSessionRoute(val idSession: Int)
 @Serializable
 data class WorkoutRoute(val idSession: Int)
 
+/**
+ * Route vers la fiche détaillée d'un exercice d'une séance.
+ *
+ * @property idSession Identifiant de la séance qui contient l'exercice.
+ * @property idExercise Identifiant de l'exercice à afficher.
+ */
 @Serializable
 data class ExerciseDetailRoute(val idSession: Int, val idExercise: Int)
 
@@ -40,8 +46,10 @@ object SessionListRoute
 @Serializable
 data class EditSessionRoute(val idSession: Int)
 
-/** Route vers l'écran de création d'un exercice. */
+/** Route vers l'écran de création d'une séance. */
 @Serializable
 object CreateExerciseRoute
+
+/** Route vers l'écran des paramètres. */
 @Serializable
 object SettingsRoute

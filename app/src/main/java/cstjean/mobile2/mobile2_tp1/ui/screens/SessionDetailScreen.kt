@@ -39,7 +39,6 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
  * Assemble la fiche détaillée à partir des composants (barre supérieure,
  * détails de la séance, suivi GPS et commutateur de complétion).
  *
- * @param idSession Identifiant de la séance à afficher.
  * @param modifier Modificateur appliqué à l'écran.
  * @param viewModel ViewModel fournissant les détails de la séance.
  * @param onBackClick Action à exécuter pour revenir à l'écran précédent.
@@ -48,7 +47,6 @@ import cstjean.mobile2.mobile2_tp1.viewmodel.SessionDetailsViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionDetailScreen(
-    idSession: Int?,
     modifier: Modifier = Modifier,
     viewModel: SessionDetailsViewModel,
     onBackClick: () -> Unit = {},
@@ -97,9 +95,9 @@ fun SessionDetailScreen(
                             .padding(top = 16.dp)
                     )
                 }
-                if (uiState.error != null) {
+                uiState.error?.let { error ->
                     Text(
-                        text = uiState.error!!,
+                        text = error,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .padding(top = 16.dp)

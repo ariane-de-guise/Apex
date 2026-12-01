@@ -60,11 +60,6 @@ class ExerciseSearchViewModel(
         return if (locale.language == "en") "en" else "fr"
     }
 
-    /** Efface l'erreur de recherche actuellement affichée. */
-    fun clearError() {
-        _uiState.update { it.copy(error = null) }
-    }
-
     /** Réinitialise la recherche (mot-clé, résultats et erreur). */
     fun reset() {
         _uiState.value = ExerciseSearchUiState()

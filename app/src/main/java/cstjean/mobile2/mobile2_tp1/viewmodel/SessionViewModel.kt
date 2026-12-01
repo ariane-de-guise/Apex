@@ -48,9 +48,4 @@ class SessionViewModel(
             repository.toggleFavorite(session.id)
         }
     }
-
-    /** Efface le message d'erreur actuellement affiché. */
-    fun eraseError() {
-        _errorMessage.value = null
-    }
 }

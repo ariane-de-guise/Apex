@@ -48,7 +48,7 @@ import cstjean.mobile2.mobile2_tp1.ui.screens.SettingScreen
 
 /**
  * Point d'entrée de l'interface de l'application. Met en place la barre de
- * navigation inférieure partagée (Entraînements / Accueil / Créer) ainsi que
+ * navigation inférieure partagée (Entraînements / Accueil / Créer / Paramètres) ainsi que
  * le graphe de navigation de l'application.
  */
 @Composable
@@ -139,6 +139,10 @@ private fun Mobile2Tp1NavHost(
                     } else {
                         navController.navigate(NextSessionRoute(idSession = session.id))
                     }
+                },
+                // « Voir la fiche » de la suggestion : toujours la fiche détaillée
+                onSuggestionClick = { session ->
+                    navController.navigate(NextSessionRoute(idSession = session.id))
                 }
             )
         }
@@ -175,7 +179,6 @@ private fun Mobile2Tp1NavHost(
                 viewModel = viewModel(factory = viewModelFactory {
                     initializer { SessionDetailsViewModel(repository, route.idSession) }
                 }),
-                idSession = route.idSession,
                 onBackClick = { navController.popBackStack() },
                 onEditClick = { navController.navigate(EditSessionRoute(idSession = route.idSession)) }
             )

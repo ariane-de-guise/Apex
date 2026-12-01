@@ -107,7 +107,7 @@ fun NextSessionCard(
                     .heightIn(min = 48.dp),
                 shape = RectangleShape
             ) {
-                Text(stringResource(R.string.txt_voir_plus))
+                Text(stringResource(R.string.txt_see_more))
             }
         }
     }

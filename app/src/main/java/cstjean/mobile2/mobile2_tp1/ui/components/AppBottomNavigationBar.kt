@@ -27,7 +27,7 @@ import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
 /** Espacement horizontal entre les onglets de la NavigationBar Material 3. */
-private val ESPACEMENT_ONGLETS = 8.dp
+private val TAB_SPACING = 8.dp
 
 /**
  * Calcule une taille de police commune à tous les libellés de la barre : la plus
@@ -36,36 +36,39 @@ private val ESPACEMENT_ONGLETS = 8.dp
  * Ainsi, avec une police agrandie, tous les mots ont la même grosseur et aucun
  * n'est coupé.
  *
- * @param libelles Libellés des onglets.
- * @param largeurOnglet Largeur disponible pour un onglet.
+ * @param labels Libellés des onglets.
+ * @param tabWidth Largeur disponible pour un onglet.
  * @return La taille de police à appliquer à tous les libellés.
  */
 @Composable
-private fun rememberTailleCommune(libelles: List<String>, largeurOnglet: Dp): TextUnit {
+private fun rememberCommonFontSize(labels: List<String>, tabWidth: Dp): TextUnit {
     val style = MaterialTheme.typography.labelMedium
-    val mesureur = rememberTextMeasurer()
+    val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    return remember(libelles, largeurOnglet, style, density) {
-        val largeurMax = with(density) { largeurOnglet.roundToPx() }
-        var taille = style.fontSize.value
-        while (taille > TAILLE_MIN_SP &&
-            libelles.any { libelle ->
-                mesureur.measure(
-                    text = libelle,
-                    style = style.copy(fontSize = taille.sp),
+    return remember(labels, tabWidth, style, density) {
+        val maxWidthPx = with(density) { tabWidth.roundToPx() }
+        var size = style.fontSize.value
+        while (size > MIN_FONT_SIZE_SP &&
+            labels.any { label ->
+                measurer.measure(
+                    text = label,
+                    style = style.copy(fontSize = size.sp),
                     maxLines = 1,
                     softWrap = false
-                ).size.width > largeurMax
+                ).size.width > maxWidthPx
             }
         ) {
-            taille -= PAS_SP
+            size -= FONT_SIZE_STEP_SP
         }
-        taille.sp
+        size.sp
     }
 }
 
-private const val TAILLE_MIN_SP = 6f
-private const val PAS_SP = 0.5f
+/** Taille de police minimale des libellés, en sp. */
+private const val MIN_FONT_SIZE_SP = 6f
+
+/** Pas de réduction de la taille de police, en sp. */
+private const val FONT_SIZE_STEP_SP = 0.5f
 
 /**
  * Libellé d'un onglet sur une seule ligne, à la taille commune calculée.
@@ -90,14 +93,15 @@ enum class BottomNavDestination {
 
 /**
  * Barre de navigation inférieure partagée par l'application, permettant
- * d'accéder à la liste des entraînements, au tableau de bord et (à terme) à
- * la création d'une séance.
+ * d'accéder à la liste des entraînements, au tableau de bord, à la création
+ * d'une séance et aux paramètres.
  *
- * @param selected Destination actuellement sélectionnée, ou `null` si aucune
- * des trois onglets ne correspond à l'écran affiché.
+ * @param selected Destination actuellement sélectionnée, ou `null` si aucun
+ * des quatre onglets ne correspond à l'écran affiché.
  * @param onListClick Action à exécuter lors d'un clic sur l'onglet "Entraînements".
  * @param onDashboardClick Action à exécuter lors d'un clic sur l'onglet "Accueil".
  * @param onCreateClick Action à exécuter lors d'un clic sur l'onglet "Créer".
+ * @param onSettingsClick Action à exécuter lors d'un clic sur l'onglet "Paramètres".
  * @param modifier Modificateur appliqué à la barre de navigation.
  */
 @Composable
@@ -109,16 +113,16 @@ fun AppBottomNavigationBar(
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val libelleListe = stringResource(R.string.txt_bottom_nav_list)
-    val libelleAccueil = stringResource(R.string.txt_bottom_nav_dashboard)
-    val libelleCreer = stringResource(R.string.txt_bottom_nav_create)
-    val libelleParametres = stringResource(R.string.param_nav_bar)
+    val listLabel = stringResource(R.string.txt_bottom_nav_list)
+    val dashboardLabel = stringResource(R.string.txt_bottom_nav_dashboard)
+    val createLabel = stringResource(R.string.txt_bottom_nav_create)
+    val settingsLabel = stringResource(R.string.txt_bottom_nav_settings)
 
     BoxWithConstraints(modifier = modifier) {
-        val largeurOnglet = (maxWidth - ESPACEMENT_ONGLETS * 3) / 4
-        val tailleCommune = rememberTailleCommune(
-            listOf(libelleListe, libelleAccueil, libelleCreer, libelleParametres),
-            largeurOnglet
+        val tabWidth = (maxWidth - TAB_SPACING * 3) / 4
+        val commonFontSize = rememberCommonFontSize(
+            listOf(listLabel, dashboardLabel, createLabel, settingsLabel),
+            tabWidth
         )
         NavigationBar {
             NavigationBarItem(
@@ -130,7 +134,7 @@ fun AppBottomNavigationBar(
                         contentDescription = null
                     )
                 },
-                label = { NavLabel(libelleListe, tailleCommune) }
+                label = { NavLabel(listLabel, commonFontSize) }
             )
             NavigationBarItem(
                 selected = selected == BottomNavDestination.DASHBOARD,
@@ -141,7 +145,7 @@ fun AppBottomNavigationBar(
                         contentDescription = null
                     )
                 },
-                label = { NavLabel(libelleAccueil, tailleCommune) }
+                label = { NavLabel(dashboardLabel, commonFontSize) }
             )
             NavigationBarItem(
                 selected = selected == BottomNavDestination.CREATE,
@@ -152,7 +156,7 @@ fun AppBottomNavigationBar(
                         contentDescription = null
                     )
                 },
-                label = { NavLabel(libelleCreer, tailleCommune) }
+                label = { NavLabel(createLabel, commonFontSize) }
             )
             NavigationBarItem(
                 selected = selected == BottomNavDestination.SETTINGS,
@@ -163,7 +167,7 @@ fun AppBottomNavigationBar(
                         contentDescription = null
                     )
                 },
-                label = { NavLabel(libelleParametres, tailleCommune) }
+                label = { NavLabel(settingsLabel, commonFontSize) }
             )
         }
     }
