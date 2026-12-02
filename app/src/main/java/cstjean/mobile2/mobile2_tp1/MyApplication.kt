@@ -5,7 +5,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.google.android.gms.location.LocationServices
-import cstjean.mobile2.mobile2_tp1.auth.SessionManager
+import cstjean.mobile2.mobile2_tp1.auth.SecureStorage
 import cstjean.mobile2.mobile2_tp1.database.AppDatabase
 import cstjean.mobile2.mobile2_tp1.network.RetrofitInstance
 import cstjean.mobile2.mobile2_tp1.notification.NotificationHelper
@@ -17,14 +17,14 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Classe Application lancée au démarrage. Rend disponibles la base de données
- * Room, le service MoveBase et le repository pour toute l'application, crée le
- * canal des rappels et planifie leur vérification.
+ * Room, le service MoveBase, le repository des séances et celui de la localisation
+ * pour toute l'application. Au démarrage, elle initialise le stockage sécurisé et le
+ * verrouillage, crée le canal des rappels et planifie leur vérification.
  */
 class MyApplication : Application() {
     val database by lazy { AppDatabase.getInstance(this) }
     val moveBaseApiService by lazy { RetrofitInstance.api }
     val repository by lazy { RoomSessionRepository(database, moveBaseApiService, this) }
-
 
     val locationRepository: FusedLocationRepository by lazy {
         FusedLocationRepository(LocationServices.getFusedLocationProviderClient(this))
@@ -32,7 +32,7 @@ class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        SessionManager.initialize(this)
+        SecureStorage.initialize(this)
         // Lit le paramètre « Verrouiller l'application » conservé localement
         LockManager.initialize()
         NotificationHelper(this).createReminderChannel()

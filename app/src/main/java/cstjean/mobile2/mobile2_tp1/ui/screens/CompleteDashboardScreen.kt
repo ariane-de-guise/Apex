@@ -40,7 +40,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
 import cstjean.mobile2.mobile2_tp1.data.TypeActivity
-import cstjean.mobile2.mobile2_tp1.sensors.secousses
+import cstjean.mobile2.mobile2_tp1.sensors.shakes
 import cstjean.mobile2.mobile2_tp1.ui.components.DashboardContent
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 
@@ -52,13 +52,15 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
  * @param modifier Modificateur appliqué à l'écran.
  * @param viewModel ViewModel fournissant les données des séances.
  * @param onSessionClick Action à exécuter lors d'un clic sur une séance.
+ * @param onSuggestionClick Action à exécuter pour ouvrir la fiche détaillée de la séance suggérée.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CompleteDashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: SessionViewModel = viewModel(),
-    onSessionClick: (Session) -> Unit = { }
+    onSessionClick: (Session) -> Unit = { },
+    onSuggestionClick: (Session) -> Unit = { }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -78,10 +80,10 @@ fun CompleteDashboardScreen(
     // repeatOnLifecycle : l'écoute n'est active que lorsque l'écran est visible (STARTED)
     // et le capteur est désinscrit automatiquement dès qu'il ne l'est plus.
     LaunchedEffect(lifecycleOwner) {
-        val gestionnaire = context.getSystemService(SensorManager::class.java)
+        val sensorManager = context.getSystemService(SensorManager::class.java)
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             // Sans accéléromètre, le flux se termine sans erreur : seul le bouton reste utilisable
-            gestionnaire?.secousses()?.collect { suggestSession() }
+            sensorManager?.shakes()?.collect { suggestSession() }
         }
     }
 
@@ -94,7 +96,7 @@ fun CompleteDashboardScreen(
             confirmButton = {
                 TextButton(onClick = {
                     suggestionId = null
-                    onSessionClick(suggestion)
+                    onSuggestionClick(suggestion)
                 }) { Text(stringResource(R.string.txt_btn_view_session)) }
             },
             dismissButton = {
@@ -157,9 +159,9 @@ fun CompleteDashboardScreen(
                             .padding(top = 16.dp)
                     )
                 }
-                if (uiState.error != null) {
+                uiState.error?.let { error ->
                     Text(
-                        text = uiState.error!!,
+                        text = error,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .padding(top = 16.dp)

@@ -12,13 +12,6 @@ import java.time.LocalDateTime
  */
 interface ISessionRepository {
     /**
-     * Charge la liste complète des séances.
-     *
-     * @return La liste des séances.
-     */
-    suspend fun loadSessions(): List<Session>
-
-    /**
      * Observe la liste des séances sous forme de flux continu.
      *
      * @return Un [Flow] émettant la liste des séances à chaque mise à jour.

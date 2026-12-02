@@ -16,11 +16,17 @@ import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 import androidx.activity.compose.BackHandler
 
+/**
+ * Écran affiché tant que l'application est verrouillée. Le bouton Retour est
+ * désactivé et le bouton permet de relancer l'authentification.
+ *
+ * @param onRetryClick Action à exécuter pour relancer l'authentification.
+ */
 @Composable
 fun LockScreen(onRetryClick: () -> Unit) {
     BackHandler(enabled = true) {
         // Ne rien faire au retour en arrière.
-        // Navhost innacessible depuis l'écran de verouillage,
+        // NavHost inaccessible depuis l'écran de verrouillage,
         // donc ne peut pas être géré par le navhost.
     }
     Surface(
@@ -61,7 +67,7 @@ fun LockScreen(onRetryClick: () -> Unit) {
 }
 
 @Preview(
-    name = "Écran de verouillage"
+    name = "Écran de verrouillage"
 )
 @Preview(
     uiMode = AndroidUiModes.UI_MODE_NIGHT_YES

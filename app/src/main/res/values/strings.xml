@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">mobile2-TP1</string>
-        <string name="txt_title_card">"Titre : "</string>
     <string name="txt_type_card">"Type : "</string>
     <string name="txt_place_card">"Lieu : "</string>
     <string name="txt_intensity_card">"Intensité : "</string>
@@ -14,10 +13,8 @@
     <string name="txt_delete_dialog_message">Êtes-vous sûr de vouloir supprimer cette séance? Cette action est irréversible.</string>
     <string name="txt_delete_confirm">Supprimer</string>
     <string name="txt_delete_cancel">Annuler</string>
-    <string name="txt_btn_create_session">Créer une séance</string>
     <string name="txt_no_upcoming_session">Aucune séance à venir</string>
     <string name="txt_no_session">Aucune séance enregistrée</string>
-    <string name="txt_all_trainings_link">Tous les entraînements</string>
     <string name="txt_title_next_session">Prochaine séance</string>
     <string name="txt_title_dashboard">Tableau de bord</string>
     <string name="txt_title_session_list">Entraînements</string>
@@ -31,15 +28,18 @@
     <string name="txt_bottom_nav_list">Entraînements</string>
     <string name="txt_bottom_nav_dashboard">Accueil</string>
     <string name="txt_bottom_nav_create">Créer</string>
-    <string name="txt_voir_plus">Voir plus</string>
+    <string name="txt_see_more">Voir plus</string>
     <string name="txt_save">Sauvegarder</string>
-    <string name="txt_intensite">Intensité</string>
+    <string name="txt_intensity">Intensité</string>
     <string name="title_activityType">Type d\'activité</string>
     <string name="txt_activityType">Sélectionner une activité</string>
     <string name="title_page">Nouvel entraînement</string>
     <string name="title_newTrainingTitle">Titre</string>
     <string name="txt_newTraining">Nouvel entraînement</string>
-    <string name="error_title">*Le titre doit contenir au moins %1$d caractères.</string>
+    <plurals name="error_title">
+        <item quantity="one">*Le titre doit contenir au moins %1$d caractère.</item>
+        <item quantity="other">*Le titre doit contenir au moins %1$d caractères.</item>
+    </plurals>
     <string name="title_place">Lieu</string>
     <string name="txt_place">30, Bd du Séminaire N, St-Jean-sur-Richelieu</string>
     <string name="error_place">*Le lieu est obligatoire.</string>
@@ -66,7 +66,6 @@
     <string name="txt_load">Charge (kg)</string>
     <string name="txt_remove_exercise_content_description">Retirer l\'exercice</string>
     <string name="btn_tracking_label">Démarrer le suivi</string>
-    <string name="title_course">Course</string>
     <string name="title_scheduled_at">Date et heure prévues</string>
     <string name="txt_choose_date_content_description">Choisir la date et l\'heure</string>
     <string name="title_reminder">Me rappeler</string>
@@ -112,16 +111,13 @@
     <string name="error_keyword_blank">Saisissez un mot-clé.</string>
     <string name="error_api_key_missing">Ajoutez votre clé RapidAPI dans local.properties (X-RapidAPI-Key), puis recompilez l\'application.</string>
     <string name="error_no_internet">Aucune connexion Internet. Vos séances enregistrées restent accessibles.</string>
-    <string name="error_search_failed">Erreur lors de la recherche.</string>
-    <string name="error_save_failed">Une erreur est survenue lors de l\'enregistrement.</string>
     <string name="title_location_rationale">Autorisation de localisation</string>
     <string name="txt_location_rationale">Pour calculer la distance de votre séance, l’application doit accéder à votre position précise pendant le suivi. Les positions précise et approximative seront demandées ensemble. Seules la distance et la durée seront conservées.</string>
     <string name="btn_lock_label">Verrouiller l\'application</string>
     <string name="txt_lock_setting_description">Demander la biométrie ou le code de l\'appareil au lancement et après 30 secondes en arrière-plan.</string>
-    <string name="param_nav_bar">Paramètres</string>
+    <string name="txt_bottom_nav_settings">Paramètres</string>
     <string name="biometric_prompt_title">Vérification biométrique</string>
     <string name="biometric_prompt_subtitle">Sécurité de l\'application</string>
-    <string name="error_biometric_not_available">Biométrie non disponible sur cet appareil.</string>
     <string name="error_authentication_not_available">Authentification non disponible sur cet appareil.</string>
     <string name="lock_screen_title">Application verrouillée</string>
     <string name="lock_screen_message">Veuillez vous authentifier pour continuer.</string>
@@ -137,26 +133,28 @@
     <string name="txt_exercise_state_todo">À faire</string>
 
     <!-- Types d'activités -->
-    <string name="type_musculation">Musculation</string>
-    <string name="type_course">Course</string>
-    <string name="type_velo">Vélo</string>
-    <string name="type_natation">Natation</string>
+    <string name="type_strength_training">Musculation</string>
+    <string name="type_running">Course</string>
+    <string name="type_cycling">Vélo</string>
+    <string name="type_swimming">Natation</string>
 
     <!-- Pluriels -->
     <plurals name="txt_counter_completed">
         <item quantity="one">%1$d séance complétée sur %2$d</item>
         <item quantity="other">%1$d séances complétées sur %2$d</item>
     </plurals>
-    <plurals name="txt_nb_session_displayed">
+    <plurals name="txt_sessions_displayed_count">
         <item quantity="one">%d séance affichée</item>
         <item quantity="other">%d séances affichées</item>
     </plurals>
-    <plurals name="txt_nb_sets">
+    <plurals name="txt_sets_count">
         <item quantity="one">%d série</item>
         <item quantity="other">%d séries</item>
     </plurals>
-    <plurals name="txt_nb_reps">
+    <plurals name="txt_reps_count">
         <item quantity="one">%d répétition</item>
         <item quantity="other">%d répétitions</item>
     </plurals>
+    <string name="txt_tracking_other_session">Un suivi est déjà en cours pour une autre séance.</string>
+    <string name="txt_place_with_setting">%1$s (%2$s)</string>
 </resources>

@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import cstjean.mobile2.mobile2_tp1.R
 import cstjean.mobile2.mobile2_tp1.data.Session
+import cstjean.mobile2.mobile2_tp1.service.TrackingService
 import cstjean.mobile2.mobile2_tp1.ui.navigation.DEEP_LINK_SESSION
 import cstjean.mobile2.mobile2_tp1.util.FormatUtils
 
@@ -147,8 +148,8 @@ class NotificationHelper(private val context: Context) {
     fun createTrackingNotification(seconds: Long, distanceMeters: Double): Notification {
         createTrackingChannel()
 
-        val stopIntent = Intent(context, cstjean.mobile2.mobile2_tp1.service.TrackingService::class.java).apply {
-            action = cstjean.mobile2.mobile2_tp1.service.TrackingService.ACTION_STOP
+        val stopIntent = Intent(context, TrackingService::class.java).apply {
+            action = TrackingService.ACTION_STOP
         }
         val stopPendingIntent = PendingIntent.getService(
             context,

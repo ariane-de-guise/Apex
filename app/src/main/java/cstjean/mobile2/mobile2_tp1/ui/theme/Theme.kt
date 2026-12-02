@@ -73,7 +73,7 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun Mobile2TP1Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color disabled so the pink/red brand palette is always used
+    // Couleurs dynamiques désactivées pour toujours utiliser la palette rose/rouge
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

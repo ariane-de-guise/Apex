@@ -16,6 +16,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 
+/**
+ * État du suivi GPS d'une séance.
+ *
+ * @property isTracking Indique si un suivi est en cours.
+ * @property sessionId Identifiant de la séance suivie, ou `null`.
+ * @property elapsedSeconds Durée écoulée du suivi, en secondes.
+ * @property distanceMeters Distance parcourue, en mètres.
+ */
 data class TrackingState(
     val isTracking: Boolean = false,
     val sessionId: Int? = null,
@@ -23,6 +31,12 @@ data class TrackingState(
     val distanceMeters: Double = 0.0
 )
 
+/**
+ * Fournit les positions GPS avec le Fused Location Provider. L'état du suivi est
+ * partagé (compagnon) entre le service de suivi et l'interface.
+ *
+ * @property client Client Google Play Services utilisé pour obtenir les positions.
+ */
 class FusedLocationRepository(
     private val client: FusedLocationProviderClient
 ) {
@@ -75,7 +89,7 @@ class FusedLocationRepository(
     fun positions(): Flow<Location> = callbackFlow {
         // La haute précision aide à calculer la distance; 3 s entre les mises à jour,
         // avec un minimum de 2 s, garde le suivi réactif sans solliciter le GPS chaque seconde.
-        val requete = LocationRequest.Builder(
+        val request = LocationRequest.Builder(
             Priority.PRIORITY_HIGH_ACCURACY,
             3_000L
         )
@@ -84,13 +98,13 @@ class FusedLocationRepository(
             .build()
 
         val callback = object : LocationCallback() {
-            override fun onLocationResult(resultat: LocationResult) {
-                resultat.lastLocation?.let { trySend(it) }
+            override fun onLocationResult(result: LocationResult) {
+                result.lastLocation?.let { trySend(it) }
             }
         }
 
         Log.d("Localisation", "Démarrage des mises à jour")
-        client.requestLocationUpdates(requete, callback, Looper.getMainLooper())
+        client.requestLocationUpdates(request, callback, Looper.getMainLooper())
 
         awaitClose {
             Log.d("Localisation", "Arrêt des mises à jour")

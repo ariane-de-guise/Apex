@@ -16,9 +16,9 @@ import java.util.Locale
  */
 object FormatUtils {
     /** Pays qui utilisent le système impérial pour les distances. */
-    private val PAYS_MILES = setOf("US", "LR", "MM")
-    private const val METRES_PAR_KM = 1000.0
-    private const val METRES_PAR_MILE = 1609.344
+    private val MILES_COUNTRIES = setOf("US", "LR", "MM")
+    private const val METERS_PER_KM = 1000.0
+    private const val METERS_PER_MILE = 1609.344
 
     /**
      * Obtient la locale courante d'un contexte (langue de l'application).
@@ -39,60 +39,60 @@ object FormatUtils {
      */
     fun formatDistance(context: Context, distanceMeters: Double, locale: Locale = locale(context)): String {
         // La conversion en miles pour les États-Unis s'effectue par le code
-        val enMiles = locale.country in PAYS_MILES
-        val valeur = distanceMeters / if (enMiles) METRES_PAR_MILE else METRES_PAR_KM
-        val nombre = NumberFormat.getNumberInstance(locale)
+        val useMiles = locale.country in MILES_COUNTRIES
+        val value = distanceMeters / if (useMiles) METERS_PER_MILE else METERS_PER_KM
+        val number = NumberFormat.getNumberInstance(locale)
             .apply {
                 minimumFractionDigits = 2
                 maximumFractionDigits = 2
             }
-            .format(valeur)
-        return context.getString(if (enMiles) R.string.txt_distance_mi else R.string.txt_distance_km, nombre)
+            .format(value)
+        return context.getString(if (useMiles) R.string.txt_distance_mi else R.string.txt_distance_km, number)
     }
 
     /**
      * Formate une durée sous la forme MM:SS ou H:MM:SS.
      *
-     * @param dureeSecondes Durée en secondes.
+     * @param durationSeconds Durée en secondes.
      * @return La durée formatée (ex. : « 42:07 » ou « 1:05:30 »).
      */
-    fun formatDuration(dureeSecondes: Long): String = DateUtils.formatElapsedTime(dureeSecondes)
+    fun formatDuration(durationSeconds: Long): String = DateUtils.formatElapsedTime(durationSeconds)
 
     /**
      * Formate un nombre décimal selon la locale (ex. : « 62,5 » (fr) · « 62.5 » (en)).
      *
-     * @param nombre Nombre à formater.
+     * @param number Nombre à formater.
      * @param locale Locale utilisée pour le séparateur décimal.
      * @return Le nombre formaté.
      */
-    fun formatNumber(nombre: Double, locale: Locale): String =
-        NumberFormat.getNumberInstance(locale).format(nombre)
+    fun formatNumber(number: Double, locale: Locale): String =
+        NumberFormat.getNumberInstance(locale).format(number)
 
     /**
      * Formate une date et une heure selon la locale (date moyenne, heure courte).
      *
-     * @param dateHeure Date et heure à formater.
+     * @param dateTime Date et heure à formater.
      * @param locale Locale utilisée pour le format.
      * @return La date et l'heure formatées.
      */
-    fun formatDateTime(dateHeure: LocalDateTime, locale: Locale): String {
-        val formateur = DateTimeFormatter
+    fun formatDateTime(dateTime: LocalDateTime, locale: Locale): String {
+        val formatter = DateTimeFormatter
             .ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
             .withLocale(locale)
-        return dateHeure.format(formateur)
+        return dateTime.format(formatter)
     }
 
     /**
      * Formate seulement l'heure selon la locale (format court).
      *
-     * @param dateHeure Date et heure dont on affiche l'heure.
+     * @param dateTime Date et heure dont on affiche l'heure.
      * @param locale Locale utilisée pour le format.
      * @return L'heure formatée (ex. : « 18 h 30 » (fr-CA) · « 6:30 PM » (en-US)).
      */
-    fun formatTime(dateHeure: LocalDateTime, locale: Locale): String {
-        val formateur = DateTimeFormatter
+    fun formatTime(dateTime: LocalDateTime, locale: Locale): String {
+        val formatter = DateTimeFormatter
             .ofLocalizedTime(FormatStyle.SHORT)
             .withLocale(locale)
-        return dateHeure.format(formateur)
+        return dateTime.format(formatter)
     }
 }

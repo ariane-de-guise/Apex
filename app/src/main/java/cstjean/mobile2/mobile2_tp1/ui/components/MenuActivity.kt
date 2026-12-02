@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.AndroidUiModes
@@ -26,8 +26,8 @@ import cstjean.mobile2.mobile2_tp1.ui.theme.Mobile2TP1Theme
 /**
  * Menu déroulant pour le choix du type d'activité.
  *
- * @param selectedActivity Activité choisi lors de la création.
- * @param onActivitySelected Action à exécuter lorque le choix du type d'activité est choisi.
+ * @param selectedActivity Type d'activité actuellement choisi.
+ * @param onActivitySelected Action à exécuter lorsqu'un type d'activité est choisi.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,7 +44,7 @@ fun MenuDropDownActivity(
         OutlinedTextField(
             modifier = Modifier
                 .fillMaxWidth()
-                .menuAnchor(MenuAnchorType.PrimaryNotEditable),
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
 
         readOnly = true,
             value = stringResource(selectedActivity.labelRes),

@@ -15,9 +15,9 @@ import cstjean.mobile2.mobile2_tp1.util.BiometricAuthManager
 import cstjean.mobile2.mobile2_tp1.util.LockManager
 
 /**
- * Activité principale et unique point d'entrée de l'application. Elle ne fait
- * qu'afficher le composable racine [Mobile2Tp1App] à l'intérieur du thème de
- * l'application.
+ * Activité principale et unique point d'entrée de l'application. Elle affiche
+ * le composable racine [Mobile2Tp1App] à l'intérieur du thème de l'application,
+ * ou l'écran [LockScreen] tant que l'application est verrouillée par [LockManager].
  *
  * @author Eva Beaulieu
  * @author Ariane De Guise
@@ -30,18 +30,18 @@ class MainActivity : FragmentActivity() {
         ProcessLifecycleOwner.get().lifecycle.addObserver(LockManager)
         setContent {
             Mobile2TP1Theme {
-                val estVerrouille by LockManager.locked.collectAsState()
+                val isLocked by LockManager.locked.collectAsState()
 
-                LaunchedEffect(estVerrouille) {
-                    if (estVerrouille && !LockManager.autoPromptShown) {
+                LaunchedEffect(isLocked) {
+                    if (isLocked && !LockManager.autoPromptShown) {
                         LockManager.autoPromptShown = true
-                        lancerVerificationBiometrique()
+                        startBiometricAuthentication()
                     }
                 }
 
-                if (estVerrouille) {
+                if (isLocked) {
                     LockScreen(
-                        onRetryClick = { lancerVerificationBiometrique() }
+                        onRetryClick = { startBiometricAuthentication() }
                     )
                 } else {
                     Mobile2Tp1App()
@@ -49,7 +49,12 @@ class MainActivity : FragmentActivity() {
             }
         }
     }
-    private fun lancerVerificationBiometrique() {
+    /**
+     * Demande l'authentification (biométrie ou code de l'appareil) pour déverrouiller
+     * l'application. Si l'appareil ne permet plus l'authentification, le verrouillage
+     * est désactivé pour ne pas bloquer l'utilisateur.
+     */
+    private fun startBiometricAuthentication() {
         if (LockManager.authenticationInProgress) return
 
         if (biometricAuthManager.canAuthenticate()) {

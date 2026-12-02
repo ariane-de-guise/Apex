@@ -66,6 +66,7 @@ class Converters {
     fun toTypeActivity(value: String?): TypeActivity? {
         return value?.let { TypeActivity.valueOf(it) }
     }
+
     /**
      * Convertit une date et heure en chaîne ISO-8601 pour le stockage.
      *

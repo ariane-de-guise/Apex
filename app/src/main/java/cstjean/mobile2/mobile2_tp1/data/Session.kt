@@ -11,7 +11,7 @@ import kotlin.time.Duration
  * @property type Type d'activité de la séance.
  * @property place Lieu où se déroule la séance.
  * @property isOutside Indique si la séance se déroule à l'extérieur.
- * @property intensity Niveau d'intensité de la séance (ex. : 1 à 10).
+ * @property intensity Niveau d'intensité de la séance (de 0 à 10).
  * @property note Notes ou consignes supplémentaires pour la séance.
  * @property completed Indique si la séance a été complétée.
  * @property isFavorite Indique si la séance est marquée comme favorite (faux par défaut).

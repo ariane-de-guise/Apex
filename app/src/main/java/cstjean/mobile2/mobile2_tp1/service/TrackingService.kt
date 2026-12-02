@@ -5,12 +5,18 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import cstjean.mobile2.mobile2_tp1.MyApplication
 import cstjean.mobile2.mobile2_tp1.notification.NotificationHelper
 import cstjean.mobile2.mobile2_tp1.repository.FusedLocationRepository
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 
+/**
+ * Service au premier plan qui effectue le suivi GPS d'une séance : il cumule la
+ * distance et la durée, et les affiche dans une notification persistante.
+ * L'action [ACTION_STOP] arrête le suivi et enregistre son résultat.
+ */
 class TrackingService : Service() {
 
     private val serviceScope = CoroutineScope(Dispatchers.Default + Job())
@@ -65,14 +71,18 @@ class TrackingService : Service() {
         }
     }
 
-    /** Incrémente la durée du suivi chaque seconde et actualise sa notification. */
+    /**
+     * Actualise chaque seconde la durée du suivi et sa notification. La durée est
+     * calculée à partir de l'horloge [SystemClock.elapsedRealtime] (qui continue
+     * pendant la veille) plutôt qu'en comptant les itérations, qui peuvent dériver.
+     */
     private fun startTimer() {
         timerJob?.cancel()
+        val startTime = SystemClock.elapsedRealtime()
         timerJob = serviceScope.launch {
-            var seconds = 0L
             while (isActive) {
                 delay(1000L)
-                seconds++
+                val seconds = (SystemClock.elapsedRealtime() - startTime) / 1000L
                 FusedLocationRepository.updateTick(seconds)
                 updateNotification()
             }

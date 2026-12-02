@@ -74,8 +74,8 @@ class SessionListViewModel(
     }
 
     /**
-     * Inverse le statut favori d'une séance, à la fois dans le repository et
-     * dans l'état affiché.
+     * Inverse le statut favori d'une séance dans le repository. L'état affiché
+     * se met à jour automatiquement puisque les séances sont observées.
      *
      * @param session Séance dont le statut favori doit être inversé.
      */

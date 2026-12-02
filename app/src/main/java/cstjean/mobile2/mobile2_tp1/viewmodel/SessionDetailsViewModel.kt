@@ -23,9 +23,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /**
- * ViewModel de l'écran de détails d'une séance. Charge la séance à partir de
- * son identifiant et permet de la supprimer ou de modifier son statut de
- * complétion.
+ * ViewModel de l'écran de détails d'une séance. Observe la séance à partir de
+ * son identifiant, permet de la supprimer ou de modifier son statut de
+ * complétion, et démarre ou arrête son suivi GPS.
  *
  * @property repository Source de données utilisée pour charger et modifier la séance.
  * @property idSession Identifiant de la séance à afficher.
@@ -35,7 +35,10 @@ class SessionDetailsViewModel(
     private val idSession: Int
 ) : ViewModel() {
 
+    /** État courant du suivi GPS (durée, distance et séance suivie). */
     val trackingState: StateFlow<TrackingState> = FusedLocationRepository.state
+
+    /** État de l'écran, mis à jour à chaque modification de la séance dans Room. */
     val uiState: StateFlow<SessionDetailsUiState> = repository.observeSession(idSession)
         .map { session -> SessionDetailsUiState(session = session, isLoading = false) }
         .catch { e ->
@@ -65,7 +68,11 @@ class SessionDetailsViewModel(
         }
     }
 
-    /** Démarre le service de suivi GPS pour cette séance, si aucun autre suivi n'est actif. */
+    /**
+     * Démarre le service de suivi GPS pour cette séance, si aucun autre suivi n'est actif.
+     *
+     * @param context Contexte utilisé pour démarrer le service.
+     */
     fun startTracking(context: Context) {
         val currentState = FusedLocationRepository.state.value
         if (currentState.isTracking && currentState.sessionId != idSession) return

@@ -65,7 +65,7 @@ fun ScheduledAtField(
     // Lu depuis LocalConfiguration (observable) : un changement de langue recompose
     val locale = configuration.locales[0]
     // Format 12 h ou 24 h selon les paramètres de l'appareil
-    val est24h = DateFormat.is24HourFormat(LocalContext.current)
+    val is24Hour = DateFormat.is24HourFormat(LocalContext.current)
 
     OutlinedTextField(
         value = scheduledAt
@@ -124,7 +124,7 @@ fun ScheduledAtField(
         val timePickerState = rememberTimePickerState(
             initialHour = scheduledAt?.hour ?: 12,
             initialMinute = scheduledAt?.minute ?: 0,
-            is24Hour = est24h
+            is24Hour = is24Hour
         )
         AlertDialog(
             onDismissRequest = { selectedDate = null },

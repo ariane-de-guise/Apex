@@ -44,6 +44,6 @@ fun ButtonTracking(
 @Composable
 fun ButtonTrackingPreview() {
     Mobile2TP1Theme {
-        ButtonTracking(onClick = { println("tracking enabled!") })
+        ButtonTracking(onClick = {})
     }
 }

@@ -51,7 +51,7 @@ fun SettingScreen() {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(R.string.param_nav_bar)) },
+                    title = { Text(stringResource(R.string.txt_bottom_nav_settings)) },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -70,8 +70,8 @@ fun SettingScreen() {
                 LockSettingSwitch(
                     checked = lockEnabled,
                     enabled = canAuth,
-                    onCheckedChange = { actif ->
-                        if (actif) {
+                    onCheckedChange = { isEnabled ->
+                        if (isEnabled) {
                             // Activer le verrouillage exige une authentification réussie
                             biometricAuthManager?.authenticate(
                                 title = promptTitle,
